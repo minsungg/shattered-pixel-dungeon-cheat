@@ -22,10 +22,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.Image;
 
@@ -52,6 +54,22 @@ public class WndInfoBuff extends Window {
 		txtInfo.setPos(titlebar.left(), titlebar.bottom() + 2*GAP);
 		add( txtInfo );
 
-		resize( WIDTH, (int)txtInfo.bottom() + 2 );
+		float height = txtInfo.bottom() + 2;
+
+		if (CheatBuffEntry.canDelete(buff)) {
+			RedButton deleteButton = new RedButton("Delete") {
+				@Override
+				protected void onClick() {
+					if (CheatBuffEntry.delete(buff)) {
+						hide();
+					}
+				}
+			};
+			deleteButton.setRect(0, height, WIDTH, 18);
+			add(deleteButton);
+			height = deleteButton.bottom() + 2;
+		}
+
+		resize(WIDTH, (int) height);
 	}
 }
