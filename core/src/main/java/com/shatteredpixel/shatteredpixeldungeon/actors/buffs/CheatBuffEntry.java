@@ -61,7 +61,6 @@ public final class CheatBuffEntry {
 		// Simple timed buffs with no additional state to initialize.
 		addTimed(entries, Adrenaline.class);
 		addTimed(entries, Bless.class);
-		addTimed(entries, FireImbue.class);
 		addTimed(entries, FrostImbue.class);
 		addTimed(entries, Haste.class);
 		addTimed(entries, Invisibility.class);
@@ -69,10 +68,17 @@ public final class CheatBuffEntry {
 		addTimed(entries, MagicalSight.class);
 		addTimed(entries, MindVision.class);
 		addTimed(entries, Recharging.class);
-		addTimed(entries, ToxicImbue.class);
 		addTimed(entries, Vulnerable.class);
 
 		// Buffs requiring explicit initial state.
+		register(entries, FireImbue.class, true, hero -> {
+			FireImbue buff = Buff.affect(hero, FireImbue.class);
+			buff.set(DEFAULT_DURATION);
+		});
+		register(entries, ToxicImbue.class, true, hero -> {
+			ToxicImbue buff = Buff.affect(hero, ToxicImbue.class);
+			buff.set(DEFAULT_DURATION);
+		});
 		register(entries, Barkskin.class, true, hero -> {
 			Barkskin buff = Buff.affect(hero, Barkskin.class);
 			buff.set(5, (int) DEFAULT_DURATION);
