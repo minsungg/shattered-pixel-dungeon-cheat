@@ -51,6 +51,7 @@ public class StatusPane extends Component {
 	private NinePatch bg;
 	private Image avatar;
 	private Button heroInfo;
+	private IconButton cheatButton;
 	public static float talentBlink;
 	private float warning;
 
@@ -210,6 +211,14 @@ public class StatusPane extends Component {
 		counter = new CircleArc(18, 4.25f);
 		counter.color( 0x808080, true );
 		counter.show(this, busy.center(), 0f);
+
+		cheatButton = new IconButton(Icons.TALENT.get()) {
+			@Override
+			protected String hoverText() {
+				return "Cheats";
+			}
+		};
+		add(cheatButton);
 	}
 
 	@Override
@@ -310,6 +319,8 @@ public class StatusPane extends Component {
 			busy.x = x + 1;
 			busy.y = y + 37;
 		}
+
+		cheatButton.setRect(x + 31, y + (large ? 25 : 23), 15, 15);
 
 		counter.point(busy.center());
 	}
@@ -434,6 +445,7 @@ public class StatusPane extends Component {
 		compass.alpha(value);
 		busy.alpha(value);
 		counter.alpha(value);
+		cheatButton.alpha(value);
 	}
 
 	public void showStarParticles(){
