@@ -133,7 +133,12 @@ public class Buff extends Actor {
 	}
 
 	//to handle the common case of showing how many turns are remaining in a buff description.
+	protected static final float INFINITE_DURATION_THRESHOLD = 10_000f;
+
 	protected String dispTurns(float input){
+		if (input >= INFINITE_DURATION_THRESHOLD) {
+			return "infinity";
+		}
 		return Messages.decimalFormat("#.##", input);
 	}
 
