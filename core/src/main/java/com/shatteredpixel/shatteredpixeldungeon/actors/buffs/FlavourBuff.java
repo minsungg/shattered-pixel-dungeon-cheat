@@ -44,6 +44,10 @@ public class FlavourBuff extends Buff {
 
 	@Override
 	public String iconTextDisplay() {
-		return Integer.toString((int)visualcooldown());
+		float turns = visualcooldown();
+		if (turns >= INFINITE_DURATION_THRESHOLD) {
+			return "infinity";
+		}
+		return Integer.toString((int)turns);
 	}
 }
