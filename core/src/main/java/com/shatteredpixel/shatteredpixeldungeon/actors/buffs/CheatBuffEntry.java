@@ -133,10 +133,6 @@ public final class CheatBuffEntry {
 		ALL = Collections.unmodifiableList(entries);
 	}
 
-	private CheatBuffEntry() {
-		throw new AssertionError();
-	}
-
 	private static <T extends FlavourBuff> void addTimed(List<CheatBuffEntry> entries, Class<T> type) {
 		register(entries, type, true, hero -> Buff.affect(hero, type, DEFAULT_DURATION));
 	}
