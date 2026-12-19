@@ -83,6 +83,12 @@ public class WndCheatBuffParams extends Window {
         add(cancel);
 
         resize(WIDTH, (int)(pos + 22));
+        // TextInput needs its bounds refreshed after the window camera is resized.
+        float inputY = title.bottom() + 5;
+        for (TextInput input : inputs) {
+            input.setRect(WIDTH - 54, inputY, 48, INPUT_HEIGHT);
+            inputY += ROW_HEIGHT;
+        }
     }
 
     private void applyBuff() {
