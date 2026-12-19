@@ -60,17 +60,36 @@ public final class CheatBuffEntry {
 
 		// Simple timed buffs with no additional state to initialize.
 		addTimed(entries, Adrenaline.class);
+		addTimed(entries, Awareness.class);
 		addTimed(entries, Bless.class);
+		addTimed(entries, BlobImmunity.class);
+		addTimed(entries, Foresight.class);
 		addTimed(entries, FrostImbue.class);
 		addTimed(entries, Haste.class);
+		addTimed(entries, HeroDisguise.class);
 		addTimed(entries, Invisibility.class);
 		addTimed(entries, Levitation.class);
+		addTimed(entries, Light.class);
+		addTimed(entries, MagicImmune.class);
 		addTimed(entries, MagicalSight.class);
 		addTimed(entries, MindVision.class);
 		addTimed(entries, Recharging.class);
+		addTimed(entries, Speed.class);
 		addTimed(entries, Vulnerable.class);
 
 		// Buffs requiring explicit initial state.
+		register(entries, AdrenalineSurge.class, true, hero -> {
+			AdrenalineSurge buff = Buff.affect(hero, AdrenalineSurge.class);
+			buff.reset(5, 1f);
+		});
+		register(entries, ArcaneArmor.class, true, hero -> {
+			ArcaneArmor buff = Buff.affect(hero, ArcaneArmor.class);
+			buff.set(5, 1);
+		});
+		register(entries, ArtifactRecharge.class, true, hero -> {
+			ArtifactRecharge buff = Buff.affect(hero, ArtifactRecharge.class);
+			buff.set(DEFAULT_DURATION);
+		});
 		register(entries, FireImbue.class, true, hero -> {
 			FireImbue buff = Buff.affect(hero, FireImbue.class);
 			buff.set(DEFAULT_DURATION);
@@ -91,9 +110,33 @@ public final class CheatBuffEntry {
 			Burning buff = Buff.affect(hero, Burning.class);
 			buff.reignite(hero, DEFAULT_DURATION);
 		});
+		register(entries, GreaterHaste.class, true, hero -> {
+			GreaterHaste buff = Buff.affect(hero, GreaterHaste.class);
+			buff.set(5);
+		});
+		register(entries, Healing.class, true, hero -> {
+			Healing buff = Buff.affect(hero, Healing.class);
+			buff.setHeal(20, 0f, 1);
+		});
+		register(entries, PhysicalEmpower.class, true, hero -> {
+			PhysicalEmpower buff = Buff.affect(hero, PhysicalEmpower.class);
+			buff.set(2, 5);
+		});
 		register(entries, Poison.class, true, hero -> {
 			Poison buff = Buff.affect(hero, Poison.class);
 			buff.set(DEFAULT_DURATION);
+		});
+		register(entries, PrismaticGuard.class, true, hero -> {
+			PrismaticGuard buff = Buff.affect(hero, PrismaticGuard.class);
+			buff.set(PrismaticGuard.maxHP(hero));
+		});
+		register(entries, ScrollEmpower.class, true, hero -> {
+			ScrollEmpower buff = Buff.affect(hero, ScrollEmpower.class);
+			buff.reset(3);
+		});
+		register(entries, WandEmpower.class, true, hero -> {
+			WandEmpower buff = Buff.affect(hero, WandEmpower.class);
+			buff.set(2, 3);
 		});
 		register(entries, Bleeding.class, true, hero -> {
 			Bleeding buff = Buff.affect(hero, Bleeding.class);
@@ -122,34 +165,23 @@ public final class CheatBuffEntry {
 		register(entries, Vertigo.class, true, null);
 		register(entries, Weakness.class, true, null);
 
-		// Other Hero effects with meaningful detach behavior or state.
-		register(entries, ArcaneArmor.class, true, null);
-		register(entries, ArtifactRecharge.class, true, null);
-		register(entries, Awareness.class, true, null);
+		// Effects with state or contextual behavior: removable, but not
+		// granted by the generic cheat action.
 		register(entries, Combo.class, true, null);
-		register(entries, Foresight.class, true, null);
 		register(entries, Fury.class, true, null);
-		register(entries, GreaterHaste.class, true, null);
-		register(entries, Healing.class, true, null);
-		register(entries, HeroDisguise.class, true, null);
 		register(entries, HoldFast.class, true, null);
-		register(entries, Light.class, true, null);
-		register(entries, MagicImmune.class, true, null);
 		register(entries, Momentum.class, true, null);
-		register(entries, PhysicalEmpower.class, true, null);
 		register(entries, PinCushion.class, true, null);
 		register(entries, Preparation.class, true, null);
-		register(entries, PrismaticGuard.class, true, null);
-		register(entries, ScrollEmpower.class, true, null);
 		register(entries, Shadows.class, true, null);
 		register(entries, SnipersMark.class, true, null);
 		register(entries, SoulMark.class, true, null);
-		register(entries, Speed.class, true, null);
 		register(entries, Stamina.class, true, null);
 		register(entries, TimeStasis.class, true, null);
-		register(entries, WandEmpower.class, true, null);
-		register(entries, WellFed.class, true, null);
 
+		// Intentionally absent: Hunger, Regeneration, LockedFloor,
+		// CheatInvulnerability, trackers, and effects requiring unsafe or
+		// unsupported initialization (including WellFed).
 		ALL = Collections.unmodifiableList(entries);
 	}
 
