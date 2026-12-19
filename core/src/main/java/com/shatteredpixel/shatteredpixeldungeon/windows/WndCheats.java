@@ -44,7 +44,7 @@ public class WndCheats extends WndTabbed {
         sandboxPanel.setSize(width, HEIGHT);
         super.add(sandboxPanel);
 
-        add(new LabeledTab("Character") {
+        add(new LabeledTab("Hero") {
             @Override
             protected void select(boolean value) {
                 super.select(value);
