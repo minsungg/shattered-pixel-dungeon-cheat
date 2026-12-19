@@ -124,7 +124,6 @@ public final class CheatBuffEntry {
 		register(entries, MonkEnergy.class, true, null);
 		register(entries, PinCushion.class, true, null);
 		register(entries, Preparation.class, true, null);
-		register(entries, ShieldBuff.class, true, null);
 		register(entries, SnipersMark.class, true, null);
 		register(entries, SoulMark.class, true, null);
 		register(entries, Stamina.class, true, null);
