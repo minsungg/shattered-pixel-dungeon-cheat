@@ -21,15 +21,17 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerability;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.watabou.noosa.ui.Component;
 
 public class WndCheats extends WndTabbed {
 
     private static final int WIDTH_P = 120;
     private static final int WIDTH_L = 180;
-    private static final int HEIGHT = 80;
+    private static final int HEIGHT = 90;
 
     public WndCheats() {
         super();
@@ -56,6 +58,15 @@ public class WndCheats extends WndTabbed {
         invincibility.checked(Dungeon.hero.buff(CheatInvulnerability.class) != null);
         invincibility.setRect(4, 4, width - 8, 18);
         characterPanel.add(invincibility);
+
+        RedButton giveBuff = new RedButton("Give Buff") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatBuffList());
+            }
+        };
+        giveBuff.setRect(4, 26, width - 8, 20);
+        characterPanel.add(giveBuff);
 
         super.add(characterPanel);
 
