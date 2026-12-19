@@ -23,8 +23,9 @@ public class WndCheatBuffList extends Window {
         super();
 
         ScrollingListPane list = new ScrollingListPane();
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        // Attach first so ScrollPane.layout() can resolve the parent window camera.
         add(list);
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
 
         for (CheatBuffEntry entry : CheatBuffEntry.addable()) {
             list.addItem(new BuffListItem(entry));
