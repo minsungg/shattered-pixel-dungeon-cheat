@@ -144,7 +144,7 @@ public final class CheatBuffEntry {
                 params(floatParam("Duration", 50, 1)),
                 (hero, v) -> Buff.affect(hero, Poison.class).set(v.get(0).floatValue()));
         register(entries, PrismaticGuard.class, true,
-                params(intParam("HP", PrismaticGuard.maxHP(Dungeon.hero), 1)),
+                params(intParam("HP", 10, 1)),
                 (hero, v) -> Buff.affect(hero, PrismaticGuard.class).set(v.get(0).intValue()));
         register(entries, ScrollEmpower.class, true,
                 params(intParam("Count", 3, 1)),
