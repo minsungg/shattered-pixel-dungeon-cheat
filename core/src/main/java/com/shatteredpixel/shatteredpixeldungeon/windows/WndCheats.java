@@ -60,7 +60,7 @@ public class WndCheats extends WndTabbed {
             }
         });
 
-        add(new LabeledTab("Sandbox") {
+        add(new LabeledTab("MISC") {
             @Override
             protected void select(boolean value) {
                 super.select(value);
