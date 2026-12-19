@@ -11,41 +11,46 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.watabou.noosa.ui.Component;
-
-import java.util.List;
 
 public class WndCheatBuffList extends Window {
+
     private static final int WIDTH = 140;
     private static final int HEIGHT = 150;
-    private static final int ROW_HEIGHT = 18;
 
     public WndCheatBuffList() {
         super();
-        List<CheatBuffEntry> entries = CheatBuffEntry.addable();
-        Component content = new Component();
-        content.setSize(WIDTH - 12, Math.max(1, entries.size() * ROW_HEIGHT));
 
-        for (int i = 0; i < entries.size(); i++) {
-            final CheatBuffEntry entry = entries.get(i);
-            RedButton button = new RedButton(entry.buffClass.getSimpleName()) {
-                @Override
-                protected void onClick() {
-                    hide();
-                    GameScene.show(new WndCheatBuffParams(entry));
-                }
-            };
-            button.leftJustify = true;
-            button.setRect(0, i * ROW_HEIGHT, WIDTH - 16, ROW_HEIGHT - 1);
-            content.add(button);
+        ScrollingListPane list = new ScrollingListPane();
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        add(list);
+
+        for (CheatBuffEntry entry : CheatBuffEntry.addable()) {
+            list.addItem(new BuffListItem(entry));
         }
 
-        ScrollPane list = new ScrollPane(content);
-        add(list);
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
         resize(WIDTH, HEIGHT);
+    }
+
+    private static class BuffListItem extends ScrollingListPane.ListItem {
+
+        private final CheatBuffEntry entry;
+
+        BuffListItem(CheatBuffEntry entry) {
+            super(null, entry.buffClass.getSimpleName());
+            this.entry = entry;
+        }
+
+        @Override
+        public boolean onClick(float x, float y) {
+            if (x < this.x || x > this.x + width()
+                    || y < this.y || y > this.y + height()) {
+                return false;
+            }
+
+            GameScene.show(new WndCheatBuffParams(entry));
+            return true;
+        }
     }
 }
