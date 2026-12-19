@@ -33,7 +33,7 @@ public class WndCheatBuffList extends Window {
         resize(WIDTH, HEIGHT);
     }
 
-    private static class BuffListItem extends ScrollingListPane.ListItem {
+    private class BuffListItem extends ScrollingListPane.ListItem {
 
         private final CheatBuffEntry entry;
 
@@ -49,6 +49,7 @@ public class WndCheatBuffList extends Window {
                 return false;
             }
 
+            WndCheatBuffList.this.hide();
             GameScene.show(new WndCheatBuffParams(entry));
             return true;
         }
