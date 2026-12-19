@@ -13,40 +13,56 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.ColorBlock;
 
 public class WndCheatBuffList extends Window {
 
     private static final int WIDTH = 140;
     private static final int HEIGHT = 150;
 
+    private final ScrollingListPane list;
+
     public WndCheatBuffList() {
         super();
 
-        ScrollingListPane list = new ScrollingListPane();
-        // Attach first so ScrollPane.layout() can resolve the parent window camera.
+        list = new ScrollingListPane();
         add(list);
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
 
         for (CheatBuffEntry entry : CheatBuffEntry.addable()) {
             list.addItem(new BuffListItem(entry));
         }
 
+        // Resize the window first, then lay out the scroll pane against its final camera.
         resize(WIDTH, HEIGHT);
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
     }
 
     private class BuffListItem extends ScrollingListPane.ListItem {
 
         private final CheatBuffEntry entry;
+        private final ColorBlock background;
 
         BuffListItem(CheatBuffEntry entry) {
             super(null, entry.buffClass.getSimpleName());
             this.entry = entry;
+
+            background = new ColorBlock(1, 1, 0xFF9B2525);
+            background.alpha(0.95f);
+            addToBack(background);
+            label.hardlight(0xFFFFFF);
+        }
+
+        @Override
+        protected void layout() {
+            super.layout();
+            background.size(width, height - 1);
+            background.x = x;
+            background.y = y + 1;
         }
 
         @Override
         public boolean onClick(float x, float y) {
-            if (x < this.x || x > this.x + width()
-                    || y < this.y || y > this.y + height()) {
+            if (!inside(x, y)) {
                 return false;
             }
 
