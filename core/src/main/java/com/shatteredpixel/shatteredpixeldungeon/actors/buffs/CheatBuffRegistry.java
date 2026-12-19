@@ -47,15 +47,31 @@ public final class CheatBuffRegistry {
 
 		// Ordinary status effects: safe to remove; creation can be enabled
 		// independently once the UI supplies an appropriate duration/config.
-		register(entries, false, true,
+		register(entries, true, true,
 				Adrenaline.class,
+				Bless.class,
+				Barkskin.class,
+				Barrier.class,
+				FireImbue.class,
+				FrostImbue.class,
+				Haste.class,
+				Invisibility.class,
+				Levitation.class,
+				MagicalSight.class,
+				MindVision.class,
+				Recharging.class,
+				Regeneration.class,
+				ToxicImbue.class,
+				Vulnerable.class
+		);
+
+		// Deletion-only entries. These effects need runtime state or more
+		// specialized setup before they can be safely created by the cheat UI.
+		register(entries, false, true,
 				AdrenalineSurge.class,
 				Amok.class,
 				Blindness.class,
 				Bleeding.class,
-				Bless.class,
-				Barkskin.class,
-				Barrier.class,
 				Burning.class,
 				Chill.class,
 				Charm.class,
@@ -65,28 +81,17 @@ public final class CheatBuffRegistry {
 				Doom.class,
 				Dread.class,
 				Drowsy.class,
-				FireImbue.class,
 				Frost.class,
-				FrostImbue.class,
-				Haste.class,
 				Hex.class,
-				Invisibility.class,
-				Levitation.class,
 				MagicalSleep.class,
-				MagicalSight.class,
-				MindVision.class,
 				Ooze.class,
 				Paralysis.class,
 				Poison.class,
-				Recharging.class,
-				Regeneration.class,
 				Roots.class,
 				Sleep.class,
 				Slow.class,
 				Terror.class,
-				ToxicImbue.class,
 				Vertigo.class,
-				Vulnerable.class,
 				Weakness.class
 		);
 
