@@ -100,15 +100,16 @@ public final class CheatBuffEntry {
 			buff.set(5);
 		});
 
-		// Deletion-only: present in the allowlist, but not safe to create
-		// without context supplied by the game's combat/item/ability systems.
+		// Deletion-only effects. These are safe to detach from the Hero,
+		// but need combat, item, or ability context to be initialized correctly.
 		register(entries, Blindness.class, true, null);
+		register(entries, Charm.class, true, null);
 		register(entries, Chill.class, true, null);
+		register(entries, Corrosion.class, true, null);
 		register(entries, Cripple.class, true, null);
 		register(entries, Daze.class, true, null);
 		register(entries, Degrade.class, true, null);
 		register(entries, Doom.class, true, null);
-		register(entries, Dread.class, true, null);
 		register(entries, Drowsy.class, true, null);
 		register(entries, Frost.class, true, null);
 		register(entries, Hex.class, true, null);
@@ -121,18 +122,32 @@ public final class CheatBuffEntry {
 		register(entries, Vertigo.class, true, null);
 		register(entries, Weakness.class, true, null);
 
-		// Stateful effects which can be safely detached, but should not be
-		// instantiated with default values by the generic cheat action.
-		register(entries, Berserk.class, true, null);
+		// Other Hero effects with meaningful detach behavior or state.
+		register(entries, ArcaneArmor.class, true, null);
+		register(entries, ArtifactRecharge.class, true, null);
+		register(entries, Awareness.class, true, null);
 		register(entries, Combo.class, true, null);
-		register(entries, LifeLink.class, true, null);
+		register(entries, Foresight.class, true, null);
+		register(entries, Fury.class, true, null);
+		register(entries, GreaterHaste.class, true, null);
+		register(entries, Healing.class, true, null);
+		register(entries, HeroDisguise.class, true, null);
+		register(entries, HoldFast.class, true, null);
+		register(entries, Light.class, true, null);
+		register(entries, MagicImmune.class, true, null);
 		register(entries, Momentum.class, true, null);
-		register(entries, MonkEnergy.class, true, null);
+		register(entries, PhysicalEmpower.class, true, null);
 		register(entries, PinCushion.class, true, null);
 		register(entries, Preparation.class, true, null);
+		register(entries, PrismaticGuard.class, true, null);
+		register(entries, ScrollEmpower.class, true, null);
+		register(entries, Shadows.class, true, null);
 		register(entries, SnipersMark.class, true, null);
 		register(entries, SoulMark.class, true, null);
+		register(entries, Speed.class, true, null);
 		register(entries, Stamina.class, true, null);
+		register(entries, TimeStasis.class, true, null);
+		register(entries, WandEmpower.class, true, null);
 		register(entries, WellFed.class, true, null);
 
 		ALL = Collections.unmodifiableList(entries);
