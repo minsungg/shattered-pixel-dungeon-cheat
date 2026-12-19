@@ -18,7 +18,11 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerability;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.watabou.noosa.ui.Component;
 
 public class WndCheats extends WndTabbed {
@@ -34,6 +38,25 @@ public class WndCheats extends WndTabbed {
 
         Component characterPanel = new Component();
         characterPanel.setSize(width, HEIGHT);
+
+        CheckBox invincibility = new CheckBox("Invincible") {
+            @Override
+            protected void onClick() {
+                super.onClick();
+
+                if (checked()) {
+                    Buff.affect(Dungeon.hero, CheatInvulnerability.class);
+                } else {
+                    Buff.detach(Dungeon.hero, CheatInvulnerability.class);
+                }
+
+                checked(Dungeon.hero.buff(CheatInvulnerability.class) != null);
+            }
+        };
+        invincibility.checked(Dungeon.hero.buff(CheatInvulnerability.class) != null);
+        invincibility.setRect(4, 4, width - 8, 18);
+        characterPanel.add(invincibility);
+
         super.add(characterPanel);
 
         Component itemsPanel = new Component();
