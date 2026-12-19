@@ -445,7 +445,7 @@ public class StatusPane extends Component {
 		compass.alpha(value);
 		busy.alpha(value);
 		counter.alpha(value);
-		cheatButton.alpha(value);
+		cheatButton.icon().alpha(value);
 	}
 
 	public void showStarParticles(){
