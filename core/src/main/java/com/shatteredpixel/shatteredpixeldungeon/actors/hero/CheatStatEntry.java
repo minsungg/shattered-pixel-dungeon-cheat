@@ -92,16 +92,32 @@ public final class CheatStatEntry {
         return hero.hasCheatStatOriginal(id);
     }
 
+    public float maxValue(Hero hero) {
+        if (id.equals("hp")) return hero.HT;
+        if (id.equals("exp")) return Math.max(0, hero.maxExp() - 1);
+        return max;
+    }
+
     public void apply(Hero hero, float value) {
         float current = this.value(hero);
         if (!changed(hero)) hero.setCheatStatOriginal(id, current);
-        if (cumulative) hero.addCheatStatDelta(id, value - current);
-        setter.accept(hero, value);
+        if (id.equals("max_hp")) {
+            int oldBoost = hero.HTBoost;
+            setter.accept(hero, value);
+            hero.addCheatStatDelta(id, hero.HTBoost - oldBoost);
+        } else {
+            if (cumulative) hero.addCheatStatDelta(id, value - current);
+            setter.accept(hero, value);
+        }
     }
 
     public void reset(Hero hero) {
         if (!changed(hero)) return;
-        if (cumulative) {
+        if (id.equals("max_hp")) {
+            hero.HTBoost -= Math.round(hero.cheatStatDelta(id));
+            hero.updateHT(false);
+            hero.HP = Math.min(hero.HP, hero.HT);
+        } else if (cumulative) {
             setter.accept(hero, value(hero) - hero.cheatStatDelta(id));
         } else {
             setter.accept(hero, hero.cheatStatOriginal(id));
