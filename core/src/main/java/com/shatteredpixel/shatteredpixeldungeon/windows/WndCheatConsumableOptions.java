@@ -30,6 +30,7 @@ public class WndCheatConsumableOptions extends Window {
     private final CheatConsumableEntry entry;
     private final boolean stackable;
     private final TextInput input;
+    private float inputY;
     private final CheckBox identified;
     private final RenderedTextBlock error;
 
@@ -57,14 +58,17 @@ public class WndCheatConsumableOptions extends Window {
             y = quantityLabel.bottom() + 4;
         }
 
-        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
-                (int) PixelScene.uiCamera.zoom * 9);
-        input.setMaxLength(8);
-        input.setText("1");
         if (stackable) {
+            input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                    (int) PixelScene.uiCamera.zoom * 9);
+            input.setMaxLength(8);
+            input.setText("1");
             add(input);
-            input.setRect(4, y, WIDTH - 8, 18);
+            inputY = y;
+            input.setRect(4, inputY, WIDTH - 8, 18);
             y = input.bottom() + 5;
+        } else {
+            input = null;
         }
 
         identified = new CheckBox("Identified");
@@ -94,7 +98,7 @@ public class WndCheatConsumableOptions extends Window {
 
         resize(WIDTH, (int) (y + 22));
         if (stackable) {
-            input.setRect(4, title.bottom() + 9 + 11, WIDTH - 8, 18);
+            input.setRect(4, inputY, WIDTH - 8, 18);
             PointerEvent.clearKeyboardThisPress = false;
         }
     }
