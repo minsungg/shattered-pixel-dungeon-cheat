@@ -30,11 +30,13 @@ public class WndCheatStatInput extends Window {
 
         RenderedTextBlock title = PixelScene.renderTextBlock(entry.label, 9);
         title.hardlight(TITLE_COLOR);
+        title.maxWidth(WIDTH - 8);
         title.setPos(4, 4);
         add(title);
 
         RenderedTextBlock current = PixelScene.renderTextBlock(
                 "Current: " + entry.displayValue(Dungeon.hero), 7);
+        current.maxWidth(WIDTH - 8);
         current.setPos(4, title.bottom() + 5);
         add(current);
 
@@ -43,11 +45,13 @@ public class WndCheatStatInput extends Window {
                         ? (entry.integer ? Integer.toString(Math.round(Dungeon.hero.cheatStatOriginal(entry.id)))
                         : String.format(java.util.Locale.US, "%.2f", Dungeon.hero.cheatStatOriginal(entry.id)))
                         : "—"), 6);
+        original.maxWidth(WIDTH - 8);
         original.setPos(4, current.bottom() + 3);
         add(original);
 
         RenderedTextBlock range = PixelScene.renderTextBlock(
                 "Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero), 6);
+        range.maxWidth(WIDTH - 8);
         range.setPos(4, original.bottom() + 2);
         add(range);
 
