@@ -119,6 +119,15 @@ public class WndCheats extends WndTabbed {
         armor.setRect(4, 48, width - 8, 18);
         itemsPanel.add(armor);
 
+        RedButton rings = new RedButton("Rings") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatRingList());
+            }
+        };
+        rings.setRect(4, 70, width - 8, 18);
+        itemsPanel.add(rings);
+
         super.add(itemsPanel);
 
         Component sandboxPanel = new Component();
