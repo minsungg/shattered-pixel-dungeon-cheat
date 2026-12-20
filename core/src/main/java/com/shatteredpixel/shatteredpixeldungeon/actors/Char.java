@@ -190,6 +190,9 @@ public abstract class Char extends Actor {
 	public Alignment alignment;
 	
 	public int viewDistance	= 8;
+
+	public float baseSpeed() { return baseSpeed; }
+	public void baseSpeed(float value) { baseSpeed = value; }
 	
 	public boolean[] fieldOfView = null;
 	
