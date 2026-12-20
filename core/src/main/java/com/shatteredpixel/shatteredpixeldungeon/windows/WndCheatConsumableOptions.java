@@ -1,0 +1,135 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License.
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.Chrome;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.items.CheatConsumableEntry;
+import com.shatteredpixel.shatteredpixeldungeon.items.CheatConsumableFactory;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.input.PointerEvent;
+import com.watabou.noosa.TextInput;
+import com.watabou.utils.Reflection;
+
+public class WndCheatConsumableOptions extends Window {
+
+    private static final int WIDTH = 160;
+    private static final int MAX_QUANTITY = 999;
+
+    private final CheatConsumableEntry entry;
+    private final boolean stackable;
+    private final TextInput input;
+    private final CheckBox identified;
+    private final RenderedTextBlock error;
+
+    public WndCheatConsumableOptions(CheatConsumableEntry entry) {
+        super();
+        this.entry = entry;
+
+        Item prototype = Reflection.newInstance(entry.itemClass);
+        stackable = prototype != null && prototype.stackable;
+
+        RenderedTextBlock title = PixelScene.renderTextBlock(
+                Messages.get(entry.itemClass, "name"), 9);
+        title.hardlight(TITLE_COLOR);
+        title.maxWidth(WIDTH - 8);
+        title.setPos(4, 4);
+        add(title);
+
+        float y = title.bottom() + 5;
+        if (stackable) {
+            RenderedTextBlock quantityLabel = PixelScene.renderTextBlock(
+                    "Quantity (1 - " + MAX_QUANTITY + ")", 7);
+            quantityLabel.maxWidth(WIDTH - 8);
+            quantityLabel.setPos(4, y);
+            add(quantityLabel);
+            y = quantityLabel.bottom() + 4;
+        }
+
+        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                (int) PixelScene.uiCamera.zoom * 9);
+        input.setMaxLength(8);
+        input.setText("1");
+        if (stackable) {
+            add(input);
+            input.setRect(4, y, WIDTH - 8, 18);
+            y = input.bottom() + 5;
+        }
+
+        identified = new CheckBox("Identified");
+        identified.checked(true);
+        identified.setRect(4, y, WIDTH - 8, 18);
+        add(identified);
+        y += 22;
+
+        error = PixelScene.renderTextBlock(6);
+        error.hardlight(0xFFFF4444);
+        error.maxWidth(WIDTH - 8);
+        error.setPos(4, y);
+        add(error);
+        y += 13;
+
+        RedButton give = new RedButton("Give") {
+            @Override protected void onClick() { giveItem(); }
+        };
+        give.setRect(4, y, 74, 18);
+        add(give);
+
+        RedButton cancel = new RedButton("Cancel") {
+            @Override protected void onClick() { hide(); }
+        };
+        cancel.setRect(82, y, 74, 18);
+        add(cancel);
+
+        resize(WIDTH, (int) (y + 22));
+        if (stackable) {
+            input.setRect(4, title.bottom() + 9 + 11, WIDTH - 8, 18);
+            PointerEvent.clearKeyboardThisPress = false;
+        }
+    }
+
+    private void giveItem() {
+        if (Dungeon.hero == null || Dungeon.level == null) {
+            error.text("No active hero or level.");
+            return;
+        }
+
+        int quantity = 1;
+        if (stackable) {
+            try {
+                String value = input.getText().trim();
+                if (!value.matches("[+-]?\\d+")) {
+                    error.text("Quantity must be an integer.");
+                    return;
+                }
+                long parsed = Long.parseLong(value);
+                if (parsed < 1 || parsed > MAX_QUANTITY) {
+                    error.text("Quantity range: 1 to " + MAX_QUANTITY);
+                    return;
+                }
+                quantity = (int) parsed;
+            } catch (NumberFormatException e) {
+                error.text("Invalid number.");
+                return;
+            }
+        }
+
+        if (!CheatConsumableFactory.give(entry, quantity, identified.checked())) {
+            error.text("Could not create item.");
+            return;
+        }
+
+        hide();
+    }
+}
