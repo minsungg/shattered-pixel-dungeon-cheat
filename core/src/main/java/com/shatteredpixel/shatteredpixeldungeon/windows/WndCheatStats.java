@@ -60,6 +60,7 @@ public class WndCheatStats extends Window {
         reset.active = hasChanges;
         add(reset);
         resize(WIDTH, HEIGHT);
+        list.camera = camera;
         list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
     }
 
