@@ -110,6 +110,15 @@ public class WndCheats extends WndTabbed {
         missileWeapons.setRect(4, 26, width - 8, 18);
         itemsPanel.add(missileWeapons);
 
+        RedButton armor = new RedButton("Armor") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatArmorList());
+            }
+        };
+        armor.setRect(4, 48, width - 8, 18);
+        itemsPanel.add(armor);
+
         super.add(itemsPanel);
 
         Component sandboxPanel = new Component();
