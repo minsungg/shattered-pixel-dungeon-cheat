@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.TextInput;
+import com.watabou.input.PointerEvent;
 
 public class WndCheatStatInput extends Window {
 
@@ -58,9 +59,10 @@ public class WndCheatStatInput extends Window {
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
                 (int) PixelScene.uiCamera.zoom * 9);
         input.setMaxLength(16);
-        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
         input.setText(entry.displayValue(Dungeon.hero));
+        // Add first, then lay out after the Window has its final camera size.
         add(input);
+        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
@@ -86,6 +88,11 @@ public class WndCheatStatInput extends Window {
         add(reset);
 
         resize(WIDTH, (int) (y + 22));
+
+        // TextInput computes its libGDX Stage coordinates from its parent camera.
+        // Re-layout now that resize() has finalized that camera.
+        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
+        PointerEvent.clearKeyboardThisPress = false;
     }
 
     private void applyValue() {
