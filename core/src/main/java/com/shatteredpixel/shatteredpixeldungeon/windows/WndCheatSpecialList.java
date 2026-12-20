@@ -1,0 +1,68 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License.
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.items.CheatSpecialEntry;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.ColorBlock;
+
+public class WndCheatSpecialList extends Window {
+
+    private static final int WIDTH = 160;
+    private static final int HEIGHT = 190;
+
+    private final ScrollingListPane list = new ScrollingListPane();
+
+    public WndCheatSpecialList(CheatSpecialEntry.Category category) {
+        super();
+
+        add(list);
+        list.addTitle(category.label);
+        for (CheatSpecialEntry entry : CheatSpecialEntry.all(category)) {
+            list.addItem(new SpecialItem(entry));
+        }
+
+        resize(WIDTH, HEIGHT);
+        list.camera = camera;
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+    }
+
+    private class SpecialItem extends ScrollingListPane.ListItem {
+
+        private final CheatSpecialEntry entry;
+        private final ColorBlock background;
+
+        SpecialItem(CheatSpecialEntry entry) {
+            super(null, Messages.get(entry.itemClass, "name"));
+            this.entry = entry;
+            background = new ColorBlock(1, 1, 0xFF783333);
+            background.alpha(0.95f);
+            addToBack(background);
+            label.hardlight(0xFFFFFF);
+        }
+
+        @Override
+        protected void layout() {
+            super.layout();
+            background.size(width, height - 1);
+            background.x = x;
+            background.y = y + 1;
+        }
+
+        @Override
+        public boolean onClick(float x, float y) {
+            if (!inside(x, y)) return false;
+            WndCheatSpecialList.this.hide();
+            GameScene.show(new WndCheatSpecialOptions(entry));
+            return true;
+        }
+    }
+}
