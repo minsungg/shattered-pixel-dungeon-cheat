@@ -88,6 +88,12 @@ public final class CheatStatEntry {
         return getter.apply(hero);
     }
 
+    public void restoreValue(Hero hero, float value) {
+        if (id.equals("base_speed") || id.equals("view_distance") || id.equals("awareness")) {
+            setter.accept(hero, value);
+        }
+    }
+
     public boolean changed(Hero hero) {
         return hero.hasCheatStatOriginal(id);
     }
