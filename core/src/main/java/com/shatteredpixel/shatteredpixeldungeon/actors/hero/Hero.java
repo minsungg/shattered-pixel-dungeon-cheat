@@ -216,6 +216,7 @@ public class Hero extends Char {
 	public HeroSubClass subClass = HeroSubClass.NONE;
 	public ArmorAbility armorAbility = null;
 	public ArrayList<LinkedHashMap<Talent, Integer>> talents = new ArrayList<>();
+	private final int[] cheatTalentBonus = new int[Talent.MAX_TALENT_TIERS];
 	public LinkedHashMap<Talent, Talent> metamorphedTalents = new LinkedHashMap<>();
 	
 	private int attackSkill = 10;
@@ -330,6 +331,21 @@ public class Hero extends Char {
 		
 		bundle.put( HTBOOST, HTBoost );
 
+		boolean hasCheatTalentBonus = false;
+		for (int bonus : cheatTalentBonus) {
+			if (bonus != 0) {
+				hasCheatTalentBonus = true;
+				break;
+			}
+		}
+		if (hasCheatTalentBonus) {
+			Bundle talentBonus = new Bundle();
+			for (int i = 0; i < cheatTalentBonus.length; i++) {
+				if (cheatTalentBonus[i] != 0) talentBonus.put(Integer.toString(i), cheatTalentBonus[i]);
+			}
+			bundle.put("cheat_talent_bonus", talentBonus);
+		}
+
 		belongings.storeInBundle( bundle );
 
 		if (!cheatStatOriginals.isEmpty()) {
@@ -365,6 +381,17 @@ public class Hero extends Char {
 		STR = bundle.getInt( STRENGTH );
 
 		belongings.restoreFromBundle( bundle );
+
+		java.util.Arrays.fill(cheatTalentBonus, 0);
+		if (bundle.contains("cheat_talent_bonus")) {
+			Bundle talentBonus = bundle.getBundle("cheat_talent_bonus");
+			for (int i = 0; i < cheatTalentBonus.length; i++) {
+				String key = Integer.toString(i);
+				if (talentBonus.contains(key)) {
+					cheatTalentBonus[i] = Math.max(0, Math.min(99, talentBonus.getInt(key)));
+				}
+			}
+		}
 
 		cheatStatOriginals.clear();
 		cheatStatDeltas.clear();
@@ -425,16 +452,40 @@ public class Hero extends Char {
 		return total;
 	}
 
-	public int talentPointsAvailable(int tier){
-		if (lvl < (Talent.tierLevelThresholds[tier] - 1)
-			|| (tier == 3 && subClass == HeroSubClass.NONE)
-			|| (tier == 4 && armorAbility == null)) {
-			return 0;
-		} else if (lvl >= Talent.tierLevelThresholds[tier+1]){
-			return Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
-		} else {
-			return 1 + lvl - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
+	public boolean isTalentTierUnlocked(int tier) {
+		return tier >= 1 && tier <= Talent.MAX_TALENT_TIERS
+				&& talents.size() >= tier
+					&& lvl >= Talent.tierLevelThresholds[tier] - 1
+					&& (tier != 3 || subClass != HeroSubClass.NONE)
+					&& (tier != 4 || armorAbility != null);
+	}
+
+	public int cheatTalentBonus(int tier) {
+		return tier >= 1 && tier <= cheatTalentBonus.length ? cheatTalentBonus[tier - 1] : 0;
+	}
+
+	public void cheatTalentBonus(int tier, int value) {
+		if (tier >= 1 && tier <= cheatTalentBonus.length) {
+			cheatTalentBonus[tier - 1] = Math.max(0, Math.min(99, value));
 		}
+	}
+
+	public void resetCheatTalentBonuses() {
+		java.util.Arrays.fill(cheatTalentBonus, 0);
+	}
+
+	public int talentPointsAvailable(int tier){
+		if (!isTalentTierUnlocked(tier)) return 0;
+
+		int available;
+		if (lvl >= Talent.tierLevelThresholds[tier+1]){
+			available = Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier]
+					- talentPointsSpent(tier) + bonusTalentPoints(tier);
+		} else {
+			available = 1 + lvl - Talent.tierLevelThresholds[tier]
+					- talentPointsSpent(tier) + bonusTalentPoints(tier);
+		}
+		return Math.max(0, available + cheatTalentBonus(tier));
 	}
 
 	public int bonusTalentPoints(int tier){
