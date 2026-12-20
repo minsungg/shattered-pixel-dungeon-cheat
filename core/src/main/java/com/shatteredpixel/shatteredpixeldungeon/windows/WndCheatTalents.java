@@ -21,7 +21,7 @@ import com.watabou.noosa.ColorBlock;
 public class WndCheatTalents extends Window {
 
     private static final int WIDTH = 160;
-    private static final int HEIGHT = 150;
+    private static final int HEIGHT = 110;
 
     private final ScrollingListPane list = new ScrollingListPane();
 
