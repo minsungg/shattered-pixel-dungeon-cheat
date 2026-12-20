@@ -73,7 +73,7 @@ public class WndCheatBuffList extends WndTabbed {
         positive.camera = camera;
         neutral.camera = camera;
         negative.camera = camera;
-        positive.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        positive.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
         neutral.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
         negative.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
         select(0);
@@ -88,7 +88,7 @@ public class WndCheatBuffList extends WndTabbed {
             super(null, entry.buffClass.getSimpleName());
             this.entry = entry;
 
-            background = new ColorBlock(1, 1, 0xFF9B2525);
+            background = new ColorBlock(1, 1, 0xFF783333);
             background.alpha(0.95f);
             addToBack(background);
             label.hardlight(0xFFFFFF);
