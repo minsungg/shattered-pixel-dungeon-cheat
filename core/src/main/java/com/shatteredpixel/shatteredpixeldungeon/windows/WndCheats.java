@@ -68,6 +68,15 @@ public class WndCheats extends WndTabbed {
         giveBuff.setRect(4, 26, width - 8, 20);
         characterPanel.add(giveBuff);
 
+        RedButton editStats = new RedButton("Edit Stats") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatStats());
+            }
+        };
+        editStats.setRect(4, 50, width - 8, 20);
+        characterPanel.add(editStats);
+
         super.add(characterPanel);
 
         Component itemsPanel = new Component();
