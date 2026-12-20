@@ -38,10 +38,11 @@ public class WndCheatTalents extends Window {
         super();
 
         Hero hero = Dungeon.hero;
+        // Attach before populating: ScrollPane layout needs its Window camera.
+        add(list);
         for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS; tier++) {
             list.addItem(new TierItem(tier, hero));
         }
-        add(list);
 
         RedButton reset = new RedButton("Reset All") {
             @Override
