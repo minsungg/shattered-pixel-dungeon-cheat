@@ -28,6 +28,8 @@ public class WndCheatWeaponList extends Window {
 
         // Attach before populating; ScrollPane layout needs its parent camera.
         add(list);
+        list.addTitle(category == CheatWeaponEntry.Category.MELEE
+                ? "Melee Weapons" : "Missile Weapons");
         for (CheatWeaponEntry entry : CheatWeaponEntry.all(category)) {
             list.addItem(new WeaponItem(entry));
         }
