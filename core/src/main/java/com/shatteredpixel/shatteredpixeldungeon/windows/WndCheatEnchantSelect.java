@@ -73,6 +73,7 @@ public class WndCheatEnchantSelect extends Window {
 
         private final int mode;
         private final Class<? extends Weapon.Enchantment> enchantClass;
+        private final String optionLabel;
         private final ColorBlock background;
 
         EnchantItem(String label, int mode,
@@ -80,6 +81,7 @@ public class WndCheatEnchantSelect extends Window {
             super(null, label);
             this.mode = mode;
             this.enchantClass = enchantClass;
+            this.optionLabel = label;
             background = new ColorBlock(1, 1, 0xFF783333);
             background.alpha(0.95f);
             addToBack(background);
