@@ -71,7 +71,6 @@ public class WndCheatEnchantSelect extends Window {
 
     private class EnchantItem extends ScrollingListPane.ListItem {
 
-        private final String optionLabel;
         private final int mode;
         private final Class<? extends Weapon.Enchantment> enchantClass;
         private final ColorBlock background;
@@ -79,7 +78,6 @@ public class WndCheatEnchantSelect extends Window {
         EnchantItem(String label, int mode,
                     Class<? extends Weapon.Enchantment> enchantClass) {
             super(null, label);
-            this.optionLabel = label;
             this.mode = mode;
             this.enchantClass = enchantClass;
             background = new ColorBlock(1, 1, 0xFF783333);
