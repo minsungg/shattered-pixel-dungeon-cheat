@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.Dart;
 import java.security.SecureRandom;
 import com.watabou.utils.Reflection;
 
@@ -39,9 +40,11 @@ public final class CheatWeaponFactory {
         if (weapon instanceof MissileWeapon) {
             MissileWeapon missile = (MissileWeapon) weapon;
             missile.quantity(quantity);
-            // Darts use setID=0 by default. Give every cheat-created missile its
-            // own stack identity so collect() cannot merge different cheat settings.
-            missile.setID = new SecureRandom().nextLong();
+            // All Dart variants use setID=0 by default. Give cheat-created darts
+            // a fresh identity so collect() cannot merge them into another stack.
+            if (missile instanceof Dart) {
+                missile.setID = new SecureRandom().nextLong();
+            }
         }
 
         if (weapon instanceof MeleeWeapon) {
