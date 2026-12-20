@@ -3,8 +3,8 @@
  * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License
- * as published by the Free Software Foundation, either version 3 of the License, or
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
@@ -23,12 +23,14 @@ import java.util.List;
 
 public class WndCheatBuffParams extends Window {
     private static final int WIDTH = 150;
-    private static final int ROW_HEIGHT = 24;
-    private static final int INPUT_HEIGHT = 16;
+    private static final int INPUT_HEIGHT = 18;
 
     private final CheatBuffEntry entry;
-    private final List<TextInput> inputs = new ArrayList<>();
+    private final List<String> values = new ArrayList<>();
+    private final TextInput input;
+    private final RenderedTextBlock parameterLabel;
     private final RenderedTextBlock error;
+    private int selected = 0;
 
     public WndCheatBuffParams(CheatBuffEntry entry) {
         super();
@@ -40,75 +42,95 @@ public class WndCheatBuffParams extends Window {
         title.setPos((WIDTH - title.width()) / 2f, 3);
         add(title);
 
-        float pos = title.bottom() + 5;
-        int textSize = (int)PixelScene.uiCamera.zoom * 9;
+        float pos = title.bottom() + 8;
+        parameterLabel = PixelScene.renderTextBlock(8);
+        parameterLabel.maxWidth(WIDTH - 8);
+        parameterLabel.setPos(4, pos);
+        add(parameterLabel);
+        pos += 14;
 
-        for (CheatBuffEntry.ParamSpec spec : entry.params) {
-            RenderedTextBlock label = PixelScene.renderTextBlock(spec.label, 8);
-            label.setPos(4, pos + 3);
-            add(label);
+        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                (int)PixelScene.uiCamera.zoom * 9);
+        input.setMaxLength(16);
+        input.setRect(4, pos, WIDTH - 8, INPUT_HEIGHT);
+        add(input);
+        pos += 24;
 
-            TextInput input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false, textSize);
-            input.setText(spec.defaultValue.toString());
-            input.setMaxLength(12);
-            input.setRect(WIDTH - 54, pos, 48, INPUT_HEIGHT);
-            add(input);
-            inputs.add(input);
-            pos += ROW_HEIGHT;
-        }
+        RedButton previous = new RedButton("Previous") {
+            @Override protected void onClick() { saveCurrent(); selected = Math.max(0, selected - 1); showCurrent(); }
+        };
+        previous.setRect(4, pos, 68, 18);
+        add(previous);
+
+        RedButton next = new RedButton("Next") {
+            @Override protected void onClick() { saveCurrent(); selected = Math.min(entry.params.size() - 1, selected + 1); showCurrent(); }
+        };
+        next.setRect(78, pos, 68, 18);
+        add(next);
+        pos += 22;
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFF4444);
         error.maxWidth(WIDTH - 8);
         error.setPos(4, pos);
         add(error);
-        pos += 10;
+        pos += 12;
 
         RedButton apply = new RedButton("Apply") {
-            @Override
-            protected void onClick() {
-                applyBuff();
-            }
+            @Override protected void onClick() { applyBuff(); }
         };
-        apply.setRect(4, pos, (WIDTH - 10) / 2f, 18);
+        apply.setRect(4, pos, 68, 18);
         add(apply);
 
         RedButton cancel = new RedButton("Cancel") {
-            @Override
-            protected void onClick() {
-                hide();
-            }
+            @Override protected void onClick() { hide(); }
         };
-        cancel.setRect(apply.right() + 2, pos, (WIDTH - 10) / 2f, 18);
+        cancel.setRect(78, pos, 68, 18);
         add(cancel);
 
-        resize(WIDTH, (int)(pos + 22));
-        // TextInput needs its bounds refreshed after the window camera is resized.
-        float inputY = title.bottom() + 5;
-        for (TextInput input : inputs) {
-            input.setRect(WIDTH - 54, inputY, 48, INPUT_HEIGHT);
-            inputY += ROW_HEIGHT;
+        for (CheatBuffEntry.ParamSpec spec : entry.params) {
+            values.add(spec.defaultValue.toString());
         }
+
+        resize(WIDTH, (int)(pos + 22));
+        input.setRect(4, title.bottom() + 22, WIDTH - 8, INPUT_HEIGHT);
+        showCurrent();
+    }
+
+    private void saveCurrent() {
+        if (!values.isEmpty()) values.set(selected, input.getText());
+    }
+
+    private void showCurrent() {
+        if (entry.params.isEmpty()) return;
+        CheatBuffEntry.ParamSpec spec = entry.params.get(selected);
+        parameterLabel.text(spec.label + " (" + (selected + 1) + "/" + entry.params.size() + ")");
+        input.setText(values.get(selected));
     }
 
     private void applyBuff() {
-        List<Number> values = new ArrayList<>();
+        saveCurrent();
+        List<Number> parsed = new ArrayList<>();
         for (int i = 0; i < entry.params.size(); i++) {
             CheatBuffEntry.ParamSpec spec = entry.params.get(i);
-            String raw = inputs.get(i).getText();
+            String raw = values.get(i);
             if (!spec.validate(raw)) {
+                selected = i;
+                showCurrent();
                 error.text("Invalid " + spec.label + " (min " + spec.minValue + ")");
                 return;
             }
             try {
-                values.add(spec.parse(raw));
+                parsed.add(spec.parse(raw));
             } catch (RuntimeException e) {
+                selected = i;
+                showCurrent();
                 error.text("Invalid " + spec.label);
                 return;
             }
         }
 
-        if (Dungeon.hero == null || !entry.apply(Dungeon.hero, values)) {
+        if (Dungeon.hero == null || !entry.apply(Dungeon.hero, parsed)) {
             error.text("Could not apply buff.");
             return;
         }
