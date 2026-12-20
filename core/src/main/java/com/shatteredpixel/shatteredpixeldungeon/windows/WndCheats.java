@@ -98,7 +98,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatWeaponList(CheatWeaponEntry.Category.MELEE));
             }
         };
-        meleeWeapons.setRect(4, 4, width - 8, 18);
+        meleeWeapons.setRect(4, 4, width - 8, 16);
         itemsPanel.add(meleeWeapons);
 
         RedButton missileWeapons = new RedButton("Missile Weapons") {
@@ -107,7 +107,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatWeaponList(CheatWeaponEntry.Category.MISSILE));
             }
         };
-        missileWeapons.setRect(4, 26, width - 8, 18);
+        missileWeapons.setRect(4, 22, width - 8, 16);
         itemsPanel.add(missileWeapons);
 
         RedButton armor = new RedButton("Armor") {
@@ -116,7 +116,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatArmorList());
             }
         };
-        armor.setRect(4, 48, width - 8, 18);
+        armor.setRect(4, 40, width - 8, 16);
         itemsPanel.add(armor);
 
         RedButton rings = new RedButton("Rings") {
@@ -125,8 +125,17 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatRingList());
             }
         };
-        rings.setRect(4, 70, width - 8, 18);
+        rings.setRect(4, 58, width - 8, 16);
         itemsPanel.add(rings);
+
+        RedButton wands = new RedButton("Wands") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatWandList());
+            }
+        };
+        wands.setRect(4, 76, width - 8, 16);
+        itemsPanel.add(wands);
 
         super.add(itemsPanel);
 
