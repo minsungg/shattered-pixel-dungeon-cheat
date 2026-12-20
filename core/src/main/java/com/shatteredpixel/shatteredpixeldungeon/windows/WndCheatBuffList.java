@@ -70,6 +70,9 @@ public class WndCheatBuffList extends WndTabbed {
         resize(WIDTH, HEIGHT);
         layoutTabs();
 
+        positive.camera = camera;
+        neutral.camera = camera;
+        negative.camera = camera;
         positive.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
         neutral.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
         negative.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
