@@ -41,7 +41,6 @@ public class WndCheatWeaponOptions extends Window {
     private boolean editingQuantity;
     private int enchantMode = 0;
     private Class<? extends Weapon.Enchantment> enchantClass;
-    private String enchantLabel = "None";
     private Weapon.Augment augment = Weapon.Augment.NONE;
     private RedButton enchantButton;
     private RedButton augmentButton;
@@ -109,7 +108,6 @@ public class WndCheatWeaponOptions extends Window {
                                         String label) {
                                     enchantMode = mode;
                                     enchantClass = selectedClass;
-                                    enchantLabel = label;
                                     enchantButton.text("Enchant: " + label);
                                     cursed.checked(mode == 2
                                             || (mode == 3 && selectedClass != null
