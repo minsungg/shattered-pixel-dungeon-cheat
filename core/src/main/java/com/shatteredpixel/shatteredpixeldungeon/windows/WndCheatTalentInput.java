@@ -1,0 +1,116 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.Chrome;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.TextInput;
+
+public class WndCheatTalentInput extends Window {
+
+    private static final int WIDTH = 150;
+    private final int tier;
+    private final TextInput input;
+    private final RenderedTextBlock error;
+
+    public WndCheatTalentInput(int tier) {
+        super();
+        this.tier = tier;
+
+        Hero hero = Dungeon.hero;
+        if (hero == null || !hero.isTalentTierUnlocked(tier)) {
+            hide();
+            return;
+        }
+
+        RenderedTextBlock title = PixelScene.renderTextBlock("Tier " + tier + " Talent Points", 9);
+        title.hardlight(TITLE_COLOR);
+        title.setPos(4, 4);
+        add(title);
+
+        RenderedTextBlock current = PixelScene.renderTextBlock(
+                "Available: " + hero.talentPointsAvailable(tier)
+                        + " (Cheat: +" + hero.cheatTalentBonus(tier) + ")", 7);
+        current.setPos(4, title.bottom() + 5);
+        add(current);
+
+        RenderedTextBlock hint = PixelScene.renderTextBlock("Bonus points (0 - 99)", 7);
+        hint.setPos(4, current.bottom() + 4);
+        add(hint);
+
+        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                (int) PixelScene.uiCamera.zoom * 9);
+        input.setMaxLength(2);
+        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
+        input.setText(Integer.toString(hero.cheatTalentBonus(tier)));
+        add(input);
+
+        error = PixelScene.renderTextBlock(6);
+        error.hardlight(0xFFFF4444);
+        error.maxWidth(WIDTH - 8);
+        error.setPos(4, input.bottom() + 3);
+        add(error);
+
+        float y = input.bottom() + 17;
+        RedButton apply = new RedButton("Apply") {
+            @Override
+            protected void onClick() {
+                applyValue();
+            }
+        };
+        apply.setRect(4, y, 68, 18);
+        add(apply);
+
+        RedButton reset = new RedButton("Reset") {
+            @Override
+            protected void onClick() {
+                if (Dungeon.hero != null) Dungeon.hero.cheatTalentBonus(tier, 0);
+                hide();
+                GameScene.show(new WndCheatTalents());
+            }
+        };
+        reset.setRect(78, y, 68, 18);
+        add(reset);
+
+        resize(WIDTH, (int) (y + 22));
+    }
+
+    private void applyValue() {
+        Hero hero = Dungeon.hero;
+        if (hero == null || !hero.isTalentTierUnlocked(tier)) return;
+
+        String value = input.getText().trim();
+        if (!value.matches("\\d{1,2}")) {
+            error.text("Enter an integer from 0 to 99.");
+            return;
+        }
+
+        try {
+            int bonus = Integer.parseInt(value);
+            if (bonus < 0 || bonus > 99) {
+                error.text("Range: 0 - 99");
+                return;
+            }
+            hero.cheatTalentBonus(tier, bonus);
+        } catch (NumberFormatException e) {
+            error.text("Enter an integer from 0 to 99.");
+            return;
+        }
+
+        hide();
+        GameScene.show(new WndCheatTalents());
+    }
+}
