@@ -30,6 +30,8 @@ public class WndCheatBuffParams extends Window {
     private final TextInput input;
     private final RenderedTextBlock parameterLabel;
     private final RenderedTextBlock error;
+    private RedButton previousButton;
+    private RedButton nextButton;
     private int selected = 0;
 
     public WndCheatBuffParams(CheatBuffEntry entry) {
@@ -56,17 +58,17 @@ public class WndCheatBuffParams extends Window {
         add(input);
         pos += 24;
 
-        RedButton previous = new RedButton("Previous") {
+        previousButton = new RedButton("Previous") {
             @Override protected void onClick() { saveCurrent(); selected = Math.max(0, selected - 1); showCurrent(); }
         };
-        previous.setRect(4, pos, 68, 18);
-        add(previous);
+        previousButton.setRect(4, pos, 68, 18);
+        add(previousButton);
 
-        RedButton next = new RedButton("Next") {
+        nextButton = new RedButton("Next") {
             @Override protected void onClick() { saveCurrent(); selected = Math.min(entry.params.size() - 1, selected + 1); showCurrent(); }
         };
-        next.setRect(78, pos, 68, 18);
-        add(next);
+        nextButton.setRect(78, pos, 68, 18);
+        add(nextButton);
         pos += 22;
 
         error = PixelScene.renderTextBlock(6);
@@ -106,6 +108,8 @@ public class WndCheatBuffParams extends Window {
         CheatBuffEntry.ParamSpec spec = entry.params.get(selected);
         parameterLabel.text(spec.label + " (" + (selected + 1) + "/" + entry.params.size() + ")");
         input.setText(values.get(selected));
+        previousButton.active = selected > 0;
+        nextButton.active = selected < entry.params.size() - 1;
     }
 
     private void applyBuff() {
