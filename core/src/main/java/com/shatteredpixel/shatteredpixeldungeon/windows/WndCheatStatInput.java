@@ -1,0 +1,96 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.Chrome;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CheatStatEntry;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.TextInput;
+
+public class WndCheatStatInput extends Window {
+
+    private static final int WIDTH = 150;
+    private final CheatStatEntry entry;
+    private final TextInput input;
+    private final RenderedTextBlock error;
+
+    public WndCheatStatInput(CheatStatEntry entry) {
+        super();
+        this.entry = entry;
+
+        RenderedTextBlock title = PixelScene.renderTextBlock(entry.label, 9);
+        title.hardlight(TITLE_COLOR);
+        title.setPos(4, 4);
+        add(title);
+
+        RenderedTextBlock current = PixelScene.renderTextBlock(
+                "Current: " + entry.displayValue(Dungeon.hero), 7);
+        current.setPos(4, title.bottom() + 5);
+        add(current);
+
+        RenderedTextBlock range = PixelScene.renderTextBlock(
+                "Range: " + entry.min + " - " + entry.max, 6);
+        range.setPos(4, current.bottom() + 3);
+        add(range);
+
+        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                (int) PixelScene.uiCamera.zoom * 9);
+        input.setMaxLength(16);
+        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
+        input.setText(entry.displayValue(Dungeon.hero));
+        add(input);
+
+        error = PixelScene.renderTextBlock(6);
+        error.hardlight(0xFFFF4444);
+        error.maxWidth(WIDTH - 8);
+        error.setPos(4, input.bottom() + 3);
+        add(error);
+
+        float y = input.bottom() + 17;
+        RedButton apply = new RedButton("Apply") {
+            @Override protected void onClick() { applyValue(); }
+        };
+        apply.setRect(4, y, 68, 18);
+        add(apply);
+
+        RedButton reset = new RedButton("Reset") {
+            @Override protected void onClick() {
+                if (Dungeon.hero != null) entry.reset(Dungeon.hero);
+                hide();
+                GameScene.show(new WndCheatStats());
+            }
+        };
+        reset.setRect(78, y, 68, 18);
+        add(reset);
+
+        resize(WIDTH, (int) (y + 22));
+    }
+
+    private void applyValue() {
+        if (Dungeon.hero == null) return;
+        final float value;
+        try {
+            value = Float.parseFloat(input.getText().trim());
+        } catch (NumberFormatException e) {
+            error.text("Enter a valid number.");
+            return;
+        }
+        if (Float.isNaN(value) || Float.isInfinite(value) || value < entry.min || value > entry.max) {
+            error.text("Range: " + entry.min + " - " + entry.max);
+            return;
+        }
+        entry.apply(Dungeon.hero, value);
+        hide();
+        GameScene.show(new WndCheatStats());
+    }
+}
