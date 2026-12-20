@@ -32,7 +32,7 @@ public class WndCheats extends WndTabbed {
 
     private static final int WIDTH_P = 120;
     private static final int WIDTH_L = 180;
-    private static final int HEIGHT = 92;
+    private static final int HEIGHT = 110;
 
     public WndCheats() {
         super();
@@ -136,6 +136,15 @@ public class WndCheats extends WndTabbed {
         };
         wands.setRect(4, 76, width - 8, 16);
         itemsPanel.add(wands);
+
+        RedButton artifacts = new RedButton("Artifacts") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatArtifactList());
+            }
+        };
+        artifacts.setRect(4, 94, width - 8, 16);
+        itemsPanel.add(artifacts);
 
         super.add(itemsPanel);
 
