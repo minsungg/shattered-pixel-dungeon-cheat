@@ -10,6 +10,9 @@ package com.shatteredpixel.shatteredpixeldungeon.items;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.*;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.*;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.*;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.*;
@@ -25,7 +28,8 @@ public final class CheatConsumableEntry {
         POTIONS("Potions"),
         SCROLLS("Scrolls"),
         STONES("Runestones"),
-        FOOD("Food");
+        FOOD("Food"),
+        SPELLS("Spells");
 
         public final String label;
         Category(String label) { this.label = label; }
@@ -48,7 +52,13 @@ public final class CheatConsumableEntry {
                     PotionOfMastery.class, PotionOfShielding.class, PotionOfMagicalSight.class,
                     PotionOfSnapFreeze.class, PotionOfDragonsBreath.class, PotionOfCorrosiveGas.class,
                     PotionOfStamina.class, PotionOfShroudingFog.class, PotionOfStormClouds.class,
-                    PotionOfEarthenArmor.class, PotionOfCleansing.class, PotionOfDivineInspiration.class
+                    PotionOfEarthenArmor.class, PotionOfCleansing.class, PotionOfDivineInspiration.class,
+                    AquaBrew.class, BlizzardBrew.class, CausticBrew.class, InfernalBrew.class,
+                    ShockingBrew.class, UnstableBrew.class,
+                    ElixirOfAquaticRejuvenation.class, ElixirOfArcaneArmor.class,
+                    ElixirOfDragonsBlood.class, ElixirOfFeatherFall.class,
+                    ElixirOfHoneyedHealing.class, ElixirOfIcyTouch.class,
+                    ElixirOfMight.class, ElixirOfToxicEssence.class
             ));
 
     private static final List<Class<? extends Item>> SCROLLS =
@@ -78,6 +88,14 @@ public final class CheatConsumableEntry {
                     PhantomMeat.class, SmallRation.class, StewedMeat.class, SupplyRation.class
             ));
 
+    private static final List<Class<? extends Item>> SPELLS =
+            Collections.unmodifiableList(Arrays.<Class<? extends Item>>asList(
+                    Alchemize.class, BeaconOfReturning.class, CurseInfusion.class,
+                    MagicalInfusion.class, PhaseShift.class, ReclaimTrap.class,
+                    Recycle.class, SummonElemental.class, TelekineticGrab.class,
+                    UnstableSpell.class, WildEnergy.class
+            ));
+
     public static List<CheatConsumableEntry> all(Category category) {
         List<Class<? extends Item>> classes;
         switch (category) {
@@ -85,6 +103,7 @@ public final class CheatConsumableEntry {
             case SCROLLS: classes = SCROLLS; break;
             case STONES: classes = STONES; break;
             case FOOD: classes = FOOD; break;
+            case SPELLS: classes = SPELLS; break;
             default: return Collections.emptyList();
         }
 
