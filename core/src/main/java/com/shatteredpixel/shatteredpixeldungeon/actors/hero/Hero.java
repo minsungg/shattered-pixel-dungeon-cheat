@@ -337,6 +337,8 @@ public class Hero extends Char {
 			for (String id : cheatStatOriginals.keySet()) {
 				cheatStats.put(id, cheatStatOriginals.get(id));
 				cheatStats.put(id + "_delta", cheatStatDeltas.containsKey(id) ? cheatStatDeltas.get(id) : 0f);
+				CheatStatEntry entry = CheatStatEntry.all().stream().filter(e -> e.id.equals(id)).findFirst().orElse(null);
+				if (entry != null) cheatStats.put(id + "_value", entry.value(this));
 			}
 			bundle.put("cheat_stats", cheatStats);
 		}
@@ -372,6 +374,9 @@ public class Hero extends Char {
 				if (cheatStats.contains(entry.id)) {
 					cheatStatOriginals.put(entry.id, cheatStats.getFloat(entry.id));
 					cheatStatDeltas.put(entry.id, cheatStats.getFloat(entry.id + "_delta"));
+					if (cheatStats.contains(entry.id + "_value")) {
+						entry.restoreValue(this, cheatStats.getFloat(entry.id + "_value"));
+					}
 				}
 			}
 		}
