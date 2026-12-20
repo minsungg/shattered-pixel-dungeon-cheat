@@ -15,16 +15,15 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 public class WndCheatConsumableCategories extends Window {
 
     private static final int WIDTH = 160;
-    private static final int HEIGHT = 100;
+    private static final int HEIGHT = 114;
 
     public WndCheatConsumableCategories() {
         super();
-        String[] labels = {"Potions", "Scrolls", "Runestones", "Food"};
         CheatConsumableEntry.Category[] categories = CheatConsumableEntry.Category.values();
 
         for (int i = 0; i < categories.length; i++) {
             final CheatConsumableEntry.Category category = categories[i];
-            RedButton button = new RedButton(labels[i]) {
+            RedButton button = new RedButton(category.label) {
                 @Override protected void onClick() {
                     WndCheatConsumableCategories.this.hide();
                     GameScene.show(new WndCheatConsumableList(category));
