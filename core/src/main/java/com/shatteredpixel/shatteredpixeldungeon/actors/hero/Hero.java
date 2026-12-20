@@ -593,7 +593,6 @@ public class Hero extends Char {
 		return result;
 	}
 
-	@Override
 	public int cheatAttackSkill() { return attackSkill; }
 	public void cheatAttackSkill(int value) { attackSkill = value; }
 
