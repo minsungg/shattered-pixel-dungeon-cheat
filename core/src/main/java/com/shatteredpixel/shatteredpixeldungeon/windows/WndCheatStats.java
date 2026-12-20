@@ -25,11 +25,12 @@ public class WndCheatStats extends Window {
 
     public WndCheatStats() {
         super();
-        list.addTitle("Survival");
+        String lastGroup = null;
         for (CheatStatEntry entry : CheatStatEntry.all()) {
-            if (entry.group.equals("Growth")) list.addTitle("Growth");
-            else if (entry.group.equals("Combat")) list.addTitle("Combat");
-            else if (entry.group.equals("Exploration")) list.addTitle("Exploration");
+            if (!entry.group.equals(lastGroup)) {
+                list.addTitle(entry.group);
+                lastGroup = entry.group;
+            }
             list.addItem(new StatItem(entry));
         }
         add(list);
@@ -53,6 +54,11 @@ public class WndCheatStats extends Window {
             }
         };
         reset.setRect(80, HEIGHT - 22, 76, 18);
+        boolean hasChanges = false;
+        for (CheatStatEntry entry : CheatStatEntry.all()) {
+            if (entry.changed(Dungeon.hero)) hasChanges = true;
+        }
+        reset.active = hasChanges;
         add(reset);
         resize(WIDTH, HEIGHT);
     }
