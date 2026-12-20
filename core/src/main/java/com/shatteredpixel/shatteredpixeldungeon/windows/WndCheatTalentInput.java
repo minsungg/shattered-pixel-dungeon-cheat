@@ -23,8 +23,8 @@ public class WndCheatTalentInput extends Window {
 
     private static final int WIDTH = 150;
     private final int tier;
-    private final TextInput input;
-    private final RenderedTextBlock error;
+    private TextInput input;
+    private RenderedTextBlock error;
 
     public WndCheatTalentInput(int tier) {
         super();
