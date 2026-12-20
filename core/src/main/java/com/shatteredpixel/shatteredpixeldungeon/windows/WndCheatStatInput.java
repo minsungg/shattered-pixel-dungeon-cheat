@@ -38,9 +38,17 @@ public class WndCheatStatInput extends Window {
         current.setPos(4, title.bottom() + 5);
         add(current);
 
+        RenderedTextBlock original = PixelScene.renderTextBlock(
+                "Original: " + (entry.changed(Dungeon.hero)
+                        ? (entry.integer ? Integer.toString(Math.round(Dungeon.hero.cheatStatOriginal(entry.id)))
+                        : String.format(java.util.Locale.US, "%.2f", Dungeon.hero.cheatStatOriginal(entry.id)))
+                        : "—"), 6);
+        original.setPos(4, current.bottom() + 3);
+        add(original);
+
         RenderedTextBlock range = PixelScene.renderTextBlock(
-                "Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero)Value(Dungeon.hero), 6);
-        range.setPos(4, current.bottom() + 3);
+                "Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero), 6);
+        range.setPos(4, original.bottom() + 2);
         add(range);
 
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
@@ -86,7 +94,7 @@ public class WndCheatStatInput extends Window {
             return;
         }
         if (Float.isNaN(value) || Float.isInfinite(value) || value < entry.min || value > entry.maxValue(Dungeon.hero)) {
-            error.text("Range: " + entry.min + " - " + entry.max);
+            error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
             return;
         }
         entry.apply(Dungeon.hero, value);
