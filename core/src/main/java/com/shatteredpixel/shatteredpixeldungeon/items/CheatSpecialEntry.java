@@ -89,7 +89,8 @@ public final class CheatSpecialEntry {
 
     private static final List<Class<? extends Item>> JOURNAL = immutable(
             AlchemyPage.class, DocumentPage.class, GuidePage.class,
-            Guidebook.class, RegionLorePage.class
+            Guidebook.class, RegionLorePage.Sewers.class, RegionLorePage.Prison.class,
+            RegionLorePage.Caves.class, RegionLorePage.City.class, RegionLorePage.Halls.class
     );
 
     // LostBackpack is intentionally excluded. WondrousResin and TrinketCatalyst
