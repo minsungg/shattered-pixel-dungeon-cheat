@@ -9,32 +9,71 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.ColorBlock;
+import com.watabou.utils.Reflection;
 
-public class WndCheatBuffList extends Window {
+public class WndCheatBuffList extends WndTabbed {
 
-    private static final int WIDTH = 140;
+    private static final int WIDTH = 150;
     private static final int HEIGHT = 150;
 
-    private final ScrollingListPane list;
+    private final ScrollingListPane positive = new ScrollingListPane();
+    private final ScrollingListPane neutral = new ScrollingListPane();
+    private final ScrollingListPane negative = new ScrollingListPane();
 
     public WndCheatBuffList() {
         super();
 
-        list = new ScrollingListPane();
-        add(list);
+        super.add(positive);
+        super.add(neutral);
+        super.add(negative);
 
         for (CheatBuffEntry entry : CheatBuffEntry.addable()) {
-            list.addItem(new BuffListItem(entry));
+            Buff buff = Reflection.newInstance(entry.buffClass);
+            switch (buff.type) {
+                case POSITIVE:
+                    positive.addItem(new BuffListItem(entry));
+                    break;
+                case NEGATIVE:
+                    negative.addItem(new BuffListItem(entry));
+                    break;
+                case NEUTRAL:
+                default:
+                    neutral.addItem(new BuffListItem(entry));
+                    break;
+            }
         }
 
-        // Resize the window first, then lay out the scroll pane against its final camera.
+        add(new LabeledTab("Positive") {
+            @Override protected void select(boolean value) {
+                super.select(value);
+                positive.visible = positive.active = value;
+            }
+        });
+        add(new LabeledTab("Neutral") {
+            @Override protected void select(boolean value) {
+                super.select(value);
+                neutral.visible = neutral.active = value;
+            }
+        });
+        add(new LabeledTab("Negative") {
+            @Override protected void select(boolean value) {
+                super.select(value);
+                negative.visible = negative.active = value;
+            }
+        });
+
         resize(WIDTH, HEIGHT);
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        layoutTabs();
+
+        positive.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        neutral.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        negative.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        select(0);
     }
 
     private class BuffListItem extends ScrollingListPane.ListItem {
@@ -62,9 +101,7 @@ public class WndCheatBuffList extends Window {
 
         @Override
         public boolean onClick(float x, float y) {
-            if (!inside(x, y)) {
-                return false;
-            }
+            if (!inside(x, y)) return false;
 
             WndCheatBuffList.this.hide();
             GameScene.show(new WndCheatBuffParams(entry));
