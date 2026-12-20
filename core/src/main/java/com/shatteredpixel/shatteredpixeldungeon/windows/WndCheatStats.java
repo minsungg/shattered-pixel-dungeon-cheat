@@ -34,7 +34,6 @@ public class WndCheatStats extends Window {
             list.addItem(new StatItem(entry));
         }
         add(list);
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
 
         RedButton heal = new RedButton("Full Heal") {
             @Override protected void onClick() {
@@ -61,6 +60,7 @@ public class WndCheatStats extends Window {
         reset.active = hasChanges;
         add(reset);
         resize(WIDTH, HEIGHT);
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
     }
 
     private class StatItem extends ScrollingListPane.ListItem {
