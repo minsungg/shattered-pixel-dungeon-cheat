@@ -21,6 +21,7 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerability;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndCheatWeaponCategories;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
@@ -90,6 +91,25 @@ public class WndCheats extends WndTabbed {
 
         Component itemsPanel = new Component();
         itemsPanel.setSize(width, HEIGHT);
+
+        RedButton meleeWeapons = new RedButton("Melee Weapons") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatWeaponCategories());
+            }
+        };
+        meleeWeapons.setRect(4, 4, width - 8, 18);
+        itemsPanel.add(meleeWeapons);
+
+        RedButton missileWeapons = new RedButton("Missile Weapons") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatWeaponCategories());
+            }
+        };
+        missileWeapons.setRect(4, 26, width - 8, 18);
+        itemsPanel.add(missileWeapons);
+
         super.add(itemsPanel);
 
         Component sandboxPanel = new Component();
