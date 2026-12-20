@@ -25,8 +25,8 @@ import com.watabou.noosa.TextInput;
 public class WndCheatWeaponOptions extends Window {
 
     private static final int WIDTH = 160;
-    private static final int MIN_LEVEL = -10;
-    private static final int MAX_LEVEL = 20;
+    private static final int MIN_LEVEL = -1000;
+    private static final int MAX_LEVEL = 1000;
     private static final int MAX_QUANTITY = 999;
 
     private final CheatWeaponEntry entry;
