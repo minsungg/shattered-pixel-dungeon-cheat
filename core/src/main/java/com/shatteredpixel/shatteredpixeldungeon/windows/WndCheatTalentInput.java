@@ -18,6 +18,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.TextInput;
+import com.watabou.input.PointerEvent;
 
 public class WndCheatTalentInput extends Window {
 
@@ -54,9 +55,10 @@ public class WndCheatTalentInput extends Window {
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
                 (int) PixelScene.uiCamera.zoom * 9);
         input.setMaxLength(2);
-        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
         input.setText(Integer.toString(hero.cheatTalentBonus(tier)));
+        // Add first, then lay out after the Window has its final camera size.
         add(input);
+        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
@@ -86,6 +88,11 @@ public class WndCheatTalentInput extends Window {
         add(reset);
 
         resize(WIDTH, (int) (y + 22));
+
+        // Match WndTextInput: refresh Stage coordinates after Window resize,
+        // then prevent the opening pointer press from clearing keyboard focus.
+        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
+        PointerEvent.clearKeyboardThisPress = false;
     }
 
     private void applyValue() {
