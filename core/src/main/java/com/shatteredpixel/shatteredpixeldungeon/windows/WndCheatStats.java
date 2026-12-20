@@ -1,0 +1,77 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CheatStatEntry;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+
+public class WndCheatStats extends Window {
+
+    private static final int WIDTH = 160;
+    private static final int HEIGHT = 166;
+    private final ScrollingListPane list = new ScrollingListPane();
+
+    public WndCheatStats() {
+        super();
+        list.addTitle("Survival");
+        for (CheatStatEntry entry : CheatStatEntry.all()) {
+            if (entry.group.equals("Growth")) list.addTitle("Growth");
+            else if (entry.group.equals("Combat")) list.addTitle("Combat");
+            else if (entry.group.equals("Exploration")) list.addTitle("Exploration");
+            list.addItem(new StatItem(entry));
+        }
+        add(list);
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+
+        RedButton heal = new RedButton("Full Heal") {
+            @Override protected void onClick() {
+                if (Dungeon.hero != null) Dungeon.hero.HP = Dungeon.hero.HT;
+            }
+        };
+        heal.setRect(4, HEIGHT - 22, 70, 18);
+        add(heal);
+
+        RedButton reset = new RedButton("Reset All") {
+            @Override protected void onClick() {
+                if (Dungeon.hero != null) {
+                    for (CheatStatEntry entry : CheatStatEntry.all()) entry.reset(Dungeon.hero);
+                }
+                hide();
+                GameScene.show(new WndCheatStats());
+            }
+        };
+        reset.setRect(80, HEIGHT - 22, 76, 18);
+        add(reset);
+        resize(WIDTH, HEIGHT);
+    }
+
+    private class StatItem extends ScrollingListPane.ListItem {
+        private final CheatStatEntry entry;
+
+        StatItem(CheatStatEntry entry) {
+            super(null, entry.label + ": " + entry.displayValue(Dungeon.hero)
+                    + (entry.changed(Dungeon.hero) ? " *" : ""));
+            this.entry = entry;
+        }
+
+        @Override
+        public boolean onClick(float x, float y) {
+            if (!inside(x, y)) return false;
+            WndCheatStats.this.hide();
+            GameScene.show(new WndCheatStatInput(entry));
+            return true;
+        }
+    }
+}
