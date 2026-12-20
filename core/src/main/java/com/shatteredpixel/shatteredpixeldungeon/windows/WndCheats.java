@@ -31,7 +31,7 @@ public class WndCheats extends WndTabbed {
 
     private static final int WIDTH_P = 120;
     private static final int WIDTH_L = 180;
-    private static final int HEIGHT = 90;
+    private static final int HEIGHT = 112;
 
     public WndCheats() {
         super();
@@ -76,6 +76,15 @@ public class WndCheats extends WndTabbed {
         };
         editStats.setRect(4, 50, width - 8, 20);
         characterPanel.add(editStats);
+
+        RedButton talentPoints = new RedButton("Talent Points") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatTalents());
+            }
+        };
+        talentPoints.setRect(4, 72, width - 8, 18);
+        characterPanel.add(talentPoints);
 
         super.add(characterPanel);
 
