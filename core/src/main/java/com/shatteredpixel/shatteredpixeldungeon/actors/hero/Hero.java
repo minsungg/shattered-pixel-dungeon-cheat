@@ -193,6 +193,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 
 public class Hero extends Char {
@@ -235,6 +236,9 @@ public class Hero extends Char {
 	public int STR;
 	
 	public float awareness;
+
+	private final HashMap<String, Float> cheatStatOriginals = new HashMap<>();
+	private final HashMap<String, Float> cheatStatDeltas = new HashMap<>();
 	
 	public int lvl = 1;
 	public int exp = 0;
@@ -327,6 +331,15 @@ public class Hero extends Char {
 		bundle.put( HTBOOST, HTBoost );
 
 		belongings.storeInBundle( bundle );
+
+		if (!cheatStatOriginals.isEmpty()) {
+			Bundle cheatStats = new Bundle();
+			for (String id : cheatStatOriginals.keySet()) {
+				cheatStats.put(id, cheatStatOriginals.get(id));
+				cheatStats.put(id + "_delta", cheatStatDeltas.containsKey(id) ? cheatStatDeltas.get(id) : 0f);
+			}
+			bundle.put("cheat_stats", cheatStats);
+		}
 	}
 	
 	@Override
@@ -350,6 +363,18 @@ public class Hero extends Char {
 		STR = bundle.getInt( STRENGTH );
 
 		belongings.restoreFromBundle( bundle );
+
+		cheatStatOriginals.clear();
+		cheatStatDeltas.clear();
+		if (bundle.contains("cheat_stats")) {
+			Bundle cheatStats = bundle.getBundle("cheat_stats");
+			for (CheatStatEntry entry : CheatStatEntry.all()) {
+				if (cheatStats.contains(entry.id)) {
+					cheatStatOriginals.put(entry.id, cheatStats.getFloat(entry.id));
+					cheatStatDeltas.put(entry.id, cheatStats.getFloat(entry.id + "_delta"));
+				}
+			}
+		}
 	}
 	
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
@@ -513,6 +538,24 @@ public class Hero extends Char {
 	}
 
 	@Override
+	public int cheatAttackSkill() { return attackSkill; }
+	public void cheatAttackSkill(int value) { attackSkill = value; }
+
+	public int cheatDefenseSkill() { return defenseSkill; }
+	public void cheatDefenseSkill(int value) { defenseSkill = value; }
+
+	public boolean hasCheatStatOriginal(String id) { return cheatStatOriginals.containsKey(id); }
+	public float cheatStatOriginal(String id) { return cheatStatOriginals.get(id); }
+	public float cheatStatDelta(String id) { return cheatStatDeltas.containsKey(id) ? cheatStatDeltas.get(id) : 0f; }
+	public void setCheatStatOriginal(String id, float value) { cheatStatOriginals.put(id, value); }
+	public void addCheatStatDelta(String id, float value) {
+		cheatStatDeltas.put(id, cheatStatDelta(id) + value);
+	}
+	public void clearCheatStat(String id) {
+		cheatStatOriginals.remove(id);
+		cheatStatDeltas.remove(id);
+	}
+
 	public int attackSkill( Char target ) {
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
