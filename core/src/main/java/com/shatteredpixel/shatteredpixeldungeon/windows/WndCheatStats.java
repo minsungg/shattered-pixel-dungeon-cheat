@@ -40,7 +40,7 @@ public class WndCheatStats extends Window {
                 if (Dungeon.hero != null) Dungeon.hero.HP = Dungeon.hero.HT;
             }
         };
-        heal.setRect(4, HEIGHT - 22, 70, 18);
+        heal.setRect(4, HEIGHT - 22, 74, 18);
         add(heal);
 
         RedButton reset = new RedButton("Reset All") {
@@ -52,7 +52,7 @@ public class WndCheatStats extends Window {
                 GameScene.show(new WndCheatStats());
             }
         };
-        reset.setRect(80, HEIGHT - 22, 76, 18);
+        reset.setRect(82, HEIGHT - 22, 74, 18);
         boolean hasChanges = false;
         for (CheatStatEntry entry : CheatStatEntry.all()) {
             if (entry.changed(Dungeon.hero)) hasChanges = true;
