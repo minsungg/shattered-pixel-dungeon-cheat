@@ -1,0 +1,99 @@
+/*
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+package com.shatteredpixel.shatteredpixeldungeon.windows;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.ColorBlock;
+
+public class WndCheatTalents extends Window {
+
+    private static final int WIDTH = 160;
+    private static final int HEIGHT = 150;
+
+    private final ScrollingListPane list = new ScrollingListPane();
+
+    public WndCheatTalents() {
+        super();
+
+        Hero hero = Dungeon.hero;
+        for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS; tier++) {
+            list.addItem(new TierItem(tier, hero));
+        }
+        add(list);
+
+        RedButton reset = new RedButton("Reset All") {
+            @Override
+            protected void onClick() {
+                if (Dungeon.hero != null) Dungeon.hero.resetCheatTalentBonuses();
+                hide();
+                GameScene.show(new WndCheatTalents());
+            }
+        };
+        reset.setRect(4, HEIGHT - 22, WIDTH - 8, 18);
+        boolean hasBonus = false;
+        if (hero != null) {
+            for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS; tier++) {
+                if (hero.cheatTalentBonus(tier) != 0) hasBonus = true;
+            }
+        }
+        reset.active = hasBonus;
+        add(reset);
+
+        resize(WIDTH, HEIGHT);
+        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+    }
+
+    private class TierItem extends ScrollingListPane.ListItem {
+        private final int tier;
+        private final boolean unlocked;
+        private final ColorBlock background;
+
+        TierItem(int tier, Hero hero) {
+            super(null, rowText(tier, hero));
+            this.tier = tier;
+            unlocked = hero != null && hero.isTalentTierUnlocked(tier);
+            background = new ColorBlock(1, 1, unlocked ? 0xFF9B2525 : 0xFF444444);
+            background.alpha(0.95f);
+            addToBack(background);
+            label.hardlight(unlocked ? 0xFFFFFF : 0x999999);
+        }
+
+        private String rowText(int tier, Hero hero) {
+            if (hero == null || !hero.isTalentTierUnlocked(tier)) {
+                return "Tier " + tier + " | Locked";
+            }
+            int bonus = hero.cheatTalentBonus(tier);
+            return "Tier " + tier + " | " + hero.talentPointsAvailable(tier)
+                    + " available (+" + bonus + ")";
+        }
+
+        @Override
+        protected void layout() {
+            super.layout();
+            background.size(width, height - 1);
+            background.x = x;
+            background.y = y + 1;
+        }
+
+        @Override
+        public boolean onClick(float x, float y) {
+            if (!unlocked || !inside(x, y)) return false;
+            WndCheatTalents.this.hide();
+            GameScene.show(new WndCheatTalentInput(tier));
+            return true;
+        }
+    }
+}
