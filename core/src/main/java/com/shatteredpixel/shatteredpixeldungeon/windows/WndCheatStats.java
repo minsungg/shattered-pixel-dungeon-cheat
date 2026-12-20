@@ -25,6 +25,10 @@ public class WndCheatStats extends Window {
 
     public WndCheatStats() {
         super();
+        // Attach the pane before adding items. ScrollPane.layout() may access
+        // its camera while ScrollingListPane.addItem()/addTitle() is running.
+        add(list);
+
         String lastGroup = null;
         for (CheatStatEntry entry : CheatStatEntry.all()) {
             if (!entry.group.equals(lastGroup)) {
@@ -33,7 +37,6 @@ public class WndCheatStats extends Window {
             }
             list.addItem(new StatItem(entry));
         }
-        add(list);
 
         RedButton heal = new RedButton("Full Heal") {
             @Override protected void onClick() {
