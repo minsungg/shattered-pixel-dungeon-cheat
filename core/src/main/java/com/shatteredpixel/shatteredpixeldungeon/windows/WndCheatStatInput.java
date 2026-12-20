@@ -86,17 +86,40 @@ public class WndCheatStatInput extends Window {
 
     private void applyValue() {
         if (Dungeon.hero == null) return;
+
+        String text = input.getText().trim();
         final float value;
+
         try {
-            value = Float.parseFloat(input.getText().trim());
+            if (entry.integer) {
+                if (!text.matches("[+-]?\\d+")) {
+                    error.text("Enter a whole number.");
+                    return;
+                }
+                long parsed = Long.parseLong(text);
+                if (parsed < entry.min || parsed > entry.maxValue(Dungeon.hero)) {
+                    error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
+                    return;
+                }
+                value = parsed;
+            } else {
+                if (!text.matches("[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?")) {
+                    error.text("Enter a valid number.");
+                    return;
+                }
+                double parsed = Double.parseDouble(text);
+                if (Double.isNaN(parsed) || Double.isInfinite(parsed)
+                        || parsed < entry.min || parsed > entry.maxValue(Dungeon.hero)) {
+                    error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
+                    return;
+                }
+                value = (float) parsed;
+            }
         } catch (NumberFormatException e) {
-            error.text("Enter a valid number.");
+            error.text(entry.integer ? "Enter a valid whole number." : "Enter a valid number.");
             return;
         }
-        if (Float.isNaN(value) || Float.isInfinite(value) || value < entry.min || value > entry.maxValue(Dungeon.hero)) {
-            error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
-            return;
-        }
+
         entry.apply(Dungeon.hero, value);
         hide();
         GameScene.show(new WndCheatStats());
