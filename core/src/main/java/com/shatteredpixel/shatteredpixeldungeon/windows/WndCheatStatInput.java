@@ -39,7 +39,7 @@ public class WndCheatStatInput extends Window {
         add(current);
 
         RenderedTextBlock range = PixelScene.renderTextBlock(
-                "Range: " + entry.min + " - " + entry.max, 6);
+                "Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero)Value(Dungeon.hero), 6);
         range.setPos(4, current.bottom() + 3);
         add(range);
 
@@ -85,7 +85,7 @@ public class WndCheatStatInput extends Window {
             error.text("Enter a valid number.");
             return;
         }
-        if (Float.isNaN(value) || Float.isInfinite(value) || value < entry.min || value > entry.max) {
+        if (Float.isNaN(value) || Float.isInfinite(value) || value < entry.min || value > entry.maxValue(Dungeon.hero)) {
             error.text("Range: " + entry.min + " - " + entry.max);
             return;
         }
