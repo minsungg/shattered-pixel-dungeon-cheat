@@ -25,6 +25,15 @@ public class WndCheatTalents extends Window {
 
     private final ScrollingListPane list = new ScrollingListPane();
 
+    private static String tierRowText(int tier, Hero hero) {
+        if (hero == null || !hero.isTalentTierUnlocked(tier)) {
+            return "Tier " + tier + " | Locked";
+        }
+        int bonus = hero.cheatTalentBonus(tier);
+        return "Tier " + tier + " | " + hero.talentPointsAvailable(tier)
+                + " available (+" + bonus + ")";
+    }
+
     public WndCheatTalents() {
         super();
 
@@ -62,7 +71,7 @@ public class WndCheatTalents extends Window {
         private final ColorBlock background;
 
         TierItem(int tier, Hero hero) {
-            super(null, rowText(tier, hero));
+            super(null, tierRowText(tier, hero));
             this.tier = tier;
             unlocked = hero != null && hero.isTalentTierUnlocked(tier);
             background = new ColorBlock(1, 1, unlocked ? 0xFF9B2525 : 0xFF444444);
@@ -71,14 +80,7 @@ public class WndCheatTalents extends Window {
             label.hardlight(unlocked ? 0xFFFFFF : 0x999999);
         }
 
-        private String rowText(int tier, Hero hero) {
-            if (hero == null || !hero.isTalentTierUnlocked(tier)) {
-                return "Tier " + tier + " | Locked";
-            }
-            int bonus = hero.cheatTalentBonus(tier);
-            return "Tier " + tier + " | " + hero.talentPointsAvailable(tier)
-                    + " available (+" + bonus + ")";
-        }
+
 
         @Override
         protected void layout() {
