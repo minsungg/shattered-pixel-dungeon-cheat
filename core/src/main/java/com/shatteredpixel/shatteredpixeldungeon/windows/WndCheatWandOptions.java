@@ -63,26 +63,26 @@ public class WndCheatWandOptions extends Window {
 
         float y = input.bottom() + 4;
 
-        RedButton levelButton = new RedButton("Level") {
+        RedButton levelButton = new RedButton(Messages.get(WndCheats.class, "level")) {
             @Override protected void onClick() { switchParameter(false); }
         };
         levelButton.setRect(4, y, 72, 18);
         add(levelButton);
 
-        RedButton chargesButton = new RedButton("Charges") {
+        RedButton chargesButton = new RedButton(Messages.get(WndCheats.class, "charges")) {
             @Override protected void onClick() { switchParameter(true); }
         };
         chargesButton.setRect(80, y, 76, 18);
         add(chargesButton);
         y += 22;
 
-        identified = new CheckBox("Identified");
+        identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
         identified.setRect(4, y, WIDTH - 8, 18);
         add(identified);
         y += 22;
 
-        cursed = new CheckBox("Cursed");
+        cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
         cursed.setRect(4, y, WIDTH - 8, 18);
         add(cursed);
@@ -95,13 +95,13 @@ public class WndCheatWandOptions extends Window {
         add(error);
         y += 13;
 
-        RedButton give = new RedButton("Give") {
+        RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveWand(); }
         };
         give.setRect(4, y, 74, 18);
         add(give);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(82, y, 74, 18);
@@ -123,17 +123,17 @@ public class WndCheatWandOptions extends Window {
 
     private void updateParameter() {
         if (editingCharges) {
-            parameterLabel.text("Charges (0 to max)");
+            parameterLabel.text(Messages.get(WndCheats.class, "charges_max"));
             input.setText(chargesText);
         } else {
-            parameterLabel.text("Level (" + MIN_LEVEL + " to " + MAX_LEVEL + ")");
+            parameterLabel.text(Messages.get(WndCheats.class, "level_range", MIN_LEVEL, MAX_LEVEL));
             input.setText(levelText);
         }
     }
 
     private void giveWand() {
         if (Dungeon.hero == null || Dungeon.level == null) {
-            error.text("No active hero or level.");
+            error.text(Messages.get(WndCheats.class, "no_active_hero"));
             return;
         }
 
@@ -144,36 +144,36 @@ public class WndCheatWandOptions extends Window {
         final int charges;
         try {
             if (!levelText.trim().matches("[+-]?\\d+")) {
-                error.text("Level must be an integer.");
+                error.text(Messages.get(WndCheats.class, "level_integer"));
                 return;
             }
             long parsedLevel = Long.parseLong(levelText.trim());
             if (parsedLevel < MIN_LEVEL || parsedLevel > MAX_LEVEL) {
-                error.text("Level range: " + MIN_LEVEL + " to " + MAX_LEVEL);
+                error.text(Messages.get(WndCheats.class, "level_range_error", MIN_LEVEL, MAX_LEVEL));
                 return;
             }
             level = (int) parsedLevel;
 
             if (!chargesText.trim().matches("[+-]?\\d+")) {
-                error.text("Charges must be an integer.");
+                error.text(Messages.get(WndCheats.class, "charges_integer"));
                 return;
             }
             long parsedCharges = Long.parseLong(chargesText.trim());
             int initialCharges = Reflection.newInstance(entry.wandClass).initialCharges();
             int maxCharges = Math.min(initialCharges + level, 10);
             if (parsedCharges < 0 || parsedCharges > maxCharges) {
-                error.text("Charges range: 0 to " + Math.max(0, maxCharges));
+                error.text(Messages.get(WndCheats.class, "charges_range_error", 0, Math.max(0, maxCharges)));
                 return;
             }
             charges = (int) parsedCharges;
         } catch (NumberFormatException e) {
-            error.text("Invalid number.");
+            error.text(Messages.get(WndCheats.class, "invalid_number"));
             return;
         }
 
         if (!CheatWandFactory.give(entry, level, charges,
                 identified.checked(), cursed.checked())) {
-            error.text("Could not create wand.");
+            error.text(Messages.get(WndCheats.class, "create_wand_failed"));
             return;
         }
 
