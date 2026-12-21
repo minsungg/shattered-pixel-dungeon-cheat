@@ -24,7 +24,7 @@ public class WndCheatArtifactList extends Window {
     public WndCheatArtifactList() {
         super();
         add(list);
-        list.addTitle("Artifacts");
+        list.addTitle(Messages.get(WndCheats.class, "artifacts"));
         for (CheatArtifactEntry entry : CheatArtifactEntry.all()) {
             list.addItem(new ArtifactItem(entry));
         }
