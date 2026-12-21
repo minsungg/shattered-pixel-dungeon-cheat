@@ -1,6 +1,11 @@
 # Built application files
 *.apk
 
+# Android signing credentials
+*.jks
+*.keystore
+*.base64
+
 # Files for the Dalvik VM
 *.dex
 
