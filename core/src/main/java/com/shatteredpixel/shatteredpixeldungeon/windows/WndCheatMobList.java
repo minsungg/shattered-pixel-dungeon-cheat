@@ -28,7 +28,7 @@ public class WndCheatMobList extends Window {
         this.randomPosition = randomPosition;
 
         add(list);
-        list.addTitle(randomPosition ? "Summon Mob (Random)" : "Summon Mob");
+        list.addTitle(randomPosition ? Messages.get(WndCheats.class, "summon_mob_random") : Messages.get(WndCheats.class, "summon_mob"));
         for (Class<? extends Mob> mobClass : CheatMobEntry.all()) {
             list.addItem(new MobItem(mobClass));
         }
