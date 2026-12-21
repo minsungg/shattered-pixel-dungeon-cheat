@@ -11,7 +11,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -85,7 +84,7 @@ public class CheatTeleporter extends Item {
             }
 
             hero.interrupt();
-            ScrollOfTeleportation.appear(hero, cell);
+            // Move directly: Char.move() calls occupyCell(), which would trigger traps/plants.\n            hero.sprite.interruptMotion();\n            hero.pos = cell;\n            hero.sprite.place(cell);
             Dungeon.observe();
             GameScene.updateFog();
             GLog.p(Messages.get(CheatTeleporter.class, "teleported"));
