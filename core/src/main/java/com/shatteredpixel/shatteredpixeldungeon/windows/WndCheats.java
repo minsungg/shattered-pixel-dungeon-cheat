@@ -69,7 +69,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatBuffList());
             }
         };
-        giveBuff.setRect(4, 26, width - 8, 18);
+        giveBuff.setRect(4, 26, width - 8, 16);
         characterPanel.add(giveBuff);
 
         RedButton editStats = new RedButton(Messages.get(WndCheats.class, "edit_stats")) {
@@ -78,7 +78,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatStats());
             }
         };
-        editStats.setRect(4, 48, width - 8, 18);
+        editStats.setRect(4, 46, width - 8, 16);
         characterPanel.add(editStats);
 
         RedButton talentPoints = new RedButton(Messages.get(WndCheats.class, "talent_points")) {
@@ -87,7 +87,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatTalents());
             }
         };
-        talentPoints.setRect(4, 70, width - 8, 18);
+        talentPoints.setRect(4, 66, width - 8, 16);
         characterPanel.add(talentPoints);
 
         super.add(characterPanel);
@@ -110,7 +110,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatWeaponList(CheatWeaponEntry.Category.MISSILE));
             }
         };
-        missileWeapons.setRect(4, 22, width - 8, 16);
+        missileWeapons.setRect(4, 24, width - 8, 16);
         itemsPanel.add(missileWeapons);
 
         RedButton armor = new RedButton(Messages.get(WndCheats.class, "armor")) {
@@ -119,7 +119,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatArmorList());
             }
         };
-        armor.setRect(4, 40, width - 8, 16);
+        armor.setRect(4, 44, width - 8, 16);
         itemsPanel.add(armor);
 
         RedButton rings = new RedButton(Messages.get(WndCheats.class, "rings")) {
@@ -128,7 +128,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatRingList());
             }
         };
-        rings.setRect(4, 58, width - 8, 16);
+        rings.setRect(4, 64, width - 8, 16);
         itemsPanel.add(rings);
 
         RedButton wands = new RedButton(Messages.get(WndCheats.class, "wands")) {
@@ -137,7 +137,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatWandList());
             }
         };
-        wands.setRect(4, 76, width - 8, 16);
+        wands.setRect(4, 84, width - 8, 16);
         itemsPanel.add(wands);
 
         RedButton artifacts = new RedButton(Messages.get(WndCheats.class, "artifacts")) {
@@ -146,7 +146,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatArtifactList());
             }
         };
-        artifacts.setRect(4, 94, width - 8, 16);
+        artifacts.setRect(4, 104, width - 8, 16);
         itemsPanel.add(artifacts);
 
         RedButton consumables = new RedButton(Messages.get(WndCheats.class, "consumables")) {
@@ -155,7 +155,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatConsumableCategories());
             }
         };
-        consumables.setRect(4, 112, width - 8, 16);
+        consumables.setRect(4, 124, width - 8, 16);
         itemsPanel.add(consumables);
 
         RedButton specialItems = new RedButton(Messages.get(WndCheats.class, "special_items")) {
@@ -164,7 +164,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatSpecialCategories());
             }
         };
-        specialItems.setRect(4, 130, width - 8, 16);
+        specialItems.setRect(4, 144, width - 8, 16);
         itemsPanel.add(specialItems);
 
         super.add(itemsPanel);
@@ -196,7 +196,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatMobList(false));
             }
         };
-        summonMob.setRect(4, 22, width - 8, 16);
+        summonMob.setRect(4, 24, width - 8, 16);
         sandboxPanel.add(summonMob);
 
         RedButton summonMobRandom = new RedButton(Messages.get(WndCheats.class, "summon_mob_random")) {
@@ -205,7 +205,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatMobList(true));
             }
         };
-        summonMobRandom.setRect(4, 40, width - 8, 16);
+        summonMobRandom.setRect(4, 44, width - 8, 16);
         sandboxPanel.add(summonMobRandom);
 
         super.add(sandboxPanel);
