@@ -45,7 +45,7 @@ public class WndCheats extends WndTabbed {
         Component characterPanel = new Component();
         characterPanel.setSize(width, HEIGHT);
 
-        CheckBox invincibility = new CheckBox("Invincible") {
+        CheckBox invincibility = new CheckBox(Messages.get(WndCheats.class, "invincible")) {
             @Override
             protected void onClick() {
                 super.onClick();
@@ -63,7 +63,7 @@ public class WndCheats extends WndTabbed {
         invincibility.setRect(4, 4, width - 8, 18);
         characterPanel.add(invincibility);
 
-        RedButton giveBuff = new RedButton("Give Buff") {
+        RedButton giveBuff = new RedButton(Messages.get(WndCheats.class, "give_buff")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatBuffList());
@@ -72,7 +72,7 @@ public class WndCheats extends WndTabbed {
         giveBuff.setRect(4, 26, width - 8, 18);
         characterPanel.add(giveBuff);
 
-        RedButton editStats = new RedButton("Edit Stats") {
+        RedButton editStats = new RedButton(Messages.get(WndCheats.class, "edit_stats")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatStats());
@@ -81,7 +81,7 @@ public class WndCheats extends WndTabbed {
         editStats.setRect(4, 48, width - 8, 18);
         characterPanel.add(editStats);
 
-        RedButton talentPoints = new RedButton("Talent Points") {
+        RedButton talentPoints = new RedButton(Messages.get(WndCheats.class, "talent_points")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatTalents());
@@ -95,7 +95,7 @@ public class WndCheats extends WndTabbed {
         Component itemsPanel = new Component();
         itemsPanel.setSize(width, HEIGHT);
 
-        RedButton meleeWeapons = new RedButton("Melee Weapons") {
+        RedButton meleeWeapons = new RedButton(Messages.get(WndCheats.class, "melee_weapons")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatWeaponList(CheatWeaponEntry.Category.MELEE));
@@ -104,7 +104,7 @@ public class WndCheats extends WndTabbed {
         meleeWeapons.setRect(4, 4, width - 8, 16);
         itemsPanel.add(meleeWeapons);
 
-        RedButton missileWeapons = new RedButton("Missile Weapons") {
+        RedButton missileWeapons = new RedButton(Messages.get(WndCheats.class, "missile_weapons")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatWeaponList(CheatWeaponEntry.Category.MISSILE));
@@ -113,7 +113,7 @@ public class WndCheats extends WndTabbed {
         missileWeapons.setRect(4, 22, width - 8, 16);
         itemsPanel.add(missileWeapons);
 
-        RedButton armor = new RedButton("Armor") {
+        RedButton armor = new RedButton(Messages.get(WndCheats.class, "armor")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatArmorList());
@@ -122,7 +122,7 @@ public class WndCheats extends WndTabbed {
         armor.setRect(4, 40, width - 8, 16);
         itemsPanel.add(armor);
 
-        RedButton rings = new RedButton("Rings") {
+        RedButton rings = new RedButton(Messages.get(WndCheats.class, "rings")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatRingList());
@@ -131,7 +131,7 @@ public class WndCheats extends WndTabbed {
         rings.setRect(4, 58, width - 8, 16);
         itemsPanel.add(rings);
 
-        RedButton wands = new RedButton("Wands") {
+        RedButton wands = new RedButton(Messages.get(WndCheats.class, "wands")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatWandList());
@@ -140,7 +140,7 @@ public class WndCheats extends WndTabbed {
         wands.setRect(4, 76, width - 8, 16);
         itemsPanel.add(wands);
 
-        RedButton artifacts = new RedButton("Artifacts") {
+        RedButton artifacts = new RedButton(Messages.get(WndCheats.class, "artifacts")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatArtifactList());
@@ -149,7 +149,7 @@ public class WndCheats extends WndTabbed {
         artifacts.setRect(4, 94, width - 8, 16);
         itemsPanel.add(artifacts);
 
-        RedButton consumables = new RedButton("Consumables") {
+        RedButton consumables = new RedButton(Messages.get(WndCheats.class, "consumables")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatConsumableCategories());
@@ -158,7 +158,7 @@ public class WndCheats extends WndTabbed {
         consumables.setRect(4, 112, width - 8, 16);
         itemsPanel.add(consumables);
 
-        RedButton specialItems = new RedButton("Special Items") {
+        RedButton specialItems = new RedButton(Messages.get(WndCheats.class, "special_items")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatSpecialCategories());
@@ -172,7 +172,7 @@ public class WndCheats extends WndTabbed {
         Component sandboxPanel = new Component();
         sandboxPanel.setSize(width, HEIGHT);
 
-        RedButton giveTeleportItem = new RedButton("Give Teleport Item") {
+        RedButton giveTeleportItem = new RedButton(Messages.get(WndCheats.class, "give_teleport_item")) {
             @Override
             protected void onClick() {
                 if (Dungeon.hero.belongings.getItem(CheatTeleporter.class) != null) {
@@ -190,7 +190,7 @@ public class WndCheats extends WndTabbed {
         giveTeleportItem.setRect(4, 4, width - 8, 16);
         sandboxPanel.add(giveTeleportItem);
 
-        RedButton summonMob = new RedButton("Summon Mob") {
+        RedButton summonMob = new RedButton(Messages.get(WndCheats.class, "summon_mob")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatMobList(false));
@@ -199,7 +199,7 @@ public class WndCheats extends WndTabbed {
         summonMob.setRect(4, 22, width - 8, 16);
         sandboxPanel.add(summonMob);
 
-        RedButton summonMobRandom = new RedButton("Summon Mob (Random)") {
+        RedButton summonMobRandom = new RedButton(Messages.get(WndCheats.class, "summon_mob_random")) {
             @Override
             protected void onClick() {
                 GameScene.show(new WndCheatMobList(true));
@@ -210,7 +210,7 @@ public class WndCheats extends WndTabbed {
 
         super.add(sandboxPanel);
 
-        add(new LabeledTab("Hero") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "hero")) {
             @Override
             protected void select(boolean value) {
                 super.select(value);
@@ -218,7 +218,7 @@ public class WndCheats extends WndTabbed {
             }
         });
 
-        add(new LabeledTab("Items") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "items")) {
             @Override
             protected void select(boolean value) {
                 super.select(value);
@@ -226,7 +226,7 @@ public class WndCheats extends WndTabbed {
             }
         });
 
-        add(new LabeledTab("MISC") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "misc")) {
             @Override
             protected void select(boolean value) {
                 super.select(value);
