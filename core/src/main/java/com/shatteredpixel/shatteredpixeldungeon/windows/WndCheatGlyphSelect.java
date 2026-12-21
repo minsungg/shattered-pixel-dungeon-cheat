@@ -7,6 +7,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
@@ -31,14 +33,14 @@ public class WndCheatGlyphSelect extends Window {
         this.selection = selection;
         add(list);
 
-        addOption("None", 0, null);
-        addOption("Random (Good)", 1, null);
-        addTitle("Good Glyphs");
+        addOption(Messages.get(WndCheats.class, "none"), 0, null);
+        addOption(Messages.get(WndCheats.class, "random_good"), 1, null);
+        addTitle(Messages.get(WndCheats.class, "good_glyphs"));
         addClasses(Armor.Glyph.common);
         addClasses(Armor.Glyph.uncommon);
         addClasses(Armor.Glyph.rare);
-        addTitle("Curse Glyphs");
-        addOption("Random (Curse)", 2, null);
+        addTitle(Messages.get(WndCheats.class, "curse_glyphs"));
+        addOption(Messages.get(WndCheats.class, "random_curse"), 2, null);
         addClasses(Armor.Glyph.curses);
 
         resize(WIDTH, HEIGHT);
