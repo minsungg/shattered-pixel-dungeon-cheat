@@ -44,7 +44,7 @@ public class WndCheatRingOptions extends Window {
         add(title);
 
         RenderedTextBlock levelLabel = PixelScene.renderTextBlock(
-                "Level (" + MIN_LEVEL + " to " + MAX_LEVEL + ")", 7);
+                Messages.get(WndCheats.class, "level_range", MIN_LEVEL, MAX_LEVEL), 7);
         levelLabel.maxWidth(WIDTH - 8);
         levelLabel.setPos(4, title.bottom() + 5);
         add(levelLabel);
@@ -58,13 +58,13 @@ public class WndCheatRingOptions extends Window {
 
         float y = input.bottom() + 5;
 
-        identified = new CheckBox("Identified");
+        identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
         identified.setRect(4, y, WIDTH - 8, 18);
         add(identified);
         y += 22;
 
-        cursed = new CheckBox("Cursed");
+        cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
         cursed.setRect(4, y, WIDTH - 8, 18);
         add(cursed);
@@ -77,13 +77,13 @@ public class WndCheatRingOptions extends Window {
         add(error);
         y += 13;
 
-        RedButton give = new RedButton("Give") {
+        RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveRing(); }
         };
         give.setRect(4, y, 74, 18);
         add(give);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(82, y, 74, 18);
@@ -96,7 +96,7 @@ public class WndCheatRingOptions extends Window {
 
     private void giveRing() {
         if (Dungeon.hero == null || Dungeon.level == null) {
-            error.text("No active hero or level.");
+            error.text(Messages.get(WndCheats.class, "no_active_hero"));
             return;
         }
 
@@ -104,22 +104,22 @@ public class WndCheatRingOptions extends Window {
         try {
             String value = input.getText().trim();
             if (!value.matches("[+-]?\\d+")) {
-                error.text("Level must be an integer.");
+                error.text(Messages.get(WndCheats.class, "level_integer"));
                 return;
             }
             long parsed = Long.parseLong(value);
             if (parsed < MIN_LEVEL || parsed > MAX_LEVEL) {
-                error.text("Level range: " + MIN_LEVEL + " to " + MAX_LEVEL);
+                error.text(Messages.get(WndCheats.class, "level_range_error", MIN_LEVEL, MAX_LEVEL));
                 return;
             }
             level = (int) parsed;
         } catch (NumberFormatException e) {
-            error.text("Invalid number.");
+            error.text(Messages.get(WndCheats.class, "invalid_number"));
             return;
         }
 
         if (!CheatRingFactory.give(entry, level, identified.checked(), cursed.checked())) {
-            error.text("Could not create ring.");
+            error.text(Messages.get(WndCheats.class, "create_ring_failed"));
             return;
         }
 
