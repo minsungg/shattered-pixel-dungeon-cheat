@@ -24,7 +24,7 @@ public class WndCheatWandList extends Window {
     public WndCheatWandList() {
         super();
         add(list);
-        list.addTitle("Wands");
+        list.addTitle(Messages.get(WndCheats.class, "wands"));
         for (CheatWandEntry entry : CheatWandEntry.all()) {
             list.addItem(new WandItem(entry));
         }
