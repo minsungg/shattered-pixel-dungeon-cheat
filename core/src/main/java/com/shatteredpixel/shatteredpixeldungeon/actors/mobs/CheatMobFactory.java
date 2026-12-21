@@ -9,6 +9,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -80,7 +81,8 @@ public final class CheatMobFactory {
 
         try {
             Mob mob = create(mobClass);
-            if (mob == null || mob.properties.contains(Mob.Property.BOSS)) {
+            if (mob == null || Char.hasProp(mob, Char.Property.BOSS)
+                    || Char.hasProp(mob, Char.Property.BOSS_MINION)) {
                 GLog.w("This mob cannot be summoned.");
                 return;
             }
