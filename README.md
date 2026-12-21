@@ -1,68 +1,68 @@
-# 녹픽던 치트 모드
+# Shattered Pixel Dungeon Cheat Mod
 
-Shattered Pixel Dungeon 기반의 개인용 싱글 플레이 치트 모드입니다. 게임 내 치트 패널에서 캐릭터 상태를 조정하거나 아이템을 지급하고, 샌드박스 기능을 사용할 수 있습니다.
+A personal single-player cheat mod based on Shattered Pixel Dungeon. Use the in-game cheat panel to customize your character, grant items, and access sandbox features.
 
-## 기능
+## Features
 
-게임 화면 왼쪽 위의 별 모양 버튼을 눌러 치트 패널을 엽니다. 패널은 **Hero**, **Items**, **MISC** 세 탭으로 구성되어 있습니다.
+Click the star icon in the upper-left corner of the game screen to open the cheat panel. The panel contains three tabs: **Hero**, **Items**, and **MISC**.
 
-### 1. 캐릭터 (Hero)
+### 1. Hero
 
-- **특성 포인트 추가**
-  - 티어별 특성 포인트 보너스를 설정할 수 있습니다.
-  - 해금되지 않은 티어는 수정할 수 없습니다.
-  - 티어별 초기화 및 전체 초기화를 지원합니다.
-- **무적 토글**
-  - 무적 상태를 켜거나 끌 수 있습니다.
-- **상태이상 부여 및 삭제**
-  - 등록된 버프/디버프 목록에서 상태를 선택해 부여할 수 있습니다.
-  - 활성 상태의 삭제 가능한 상태는 해당 상태 정보 창에서 제거할 수 있습니다.
-  - 일부 상태는 필요한 매개변수를 입력해야 합니다.
-- **스탯 변경**
-  - HP, 최대 HP, 레벨, 경험치, 힘, 공격 숙련도, 방어 숙련도, 기본 이동 속도, 시야 거리, 감지 능력을 수정할 수 있습니다.
-  - 각 항목은 허용 범위와 입력 형식을 검사합니다.
-  - 변경 사항 초기화를 지원하며, 성장형 스탯은 치트 적용분을 되돌리는 방식으로 일반적인 이후 성장치를 보존합니다.
+- **Talent Points**
+  - Set bonus talent points for each tier.
+  - Locked tiers cannot be modified.
+  - Supports resetting individual tiers or all tiers.
+- **Invincibility Toggle**
+  - Enable or disable the hero's invincibility.
+- **Add and Remove Buffs**
+  - Apply effects by selecting them from the registered buff/debuff list.
+  - Removable active effects can be removed from their buff information window.
+  - Some effects require additional parameters.
+- **Edit Stats**
+  - Modify HP, Max HP, Level, EXP, Strength, Attack Skill, Defense Skill, Base Speed, View Distance, and Awareness.
+  - Input values are validated against each stat's allowed range and format.
+  - Supports resetting changes. For progression-related stats, reset reverses the cheat-applied changes while preserving subsequent normal progression.
 
-### 2. 아이템 (Items)
+### 2. Items
 
-카테고리와 아이템을 선택한 뒤 설정을 지정해 새 아이템을 지급합니다. 기존 인벤토리 아이템을 직접 수정하는 기능은 아닙니다.
+Select a category and an item, configure the available options, and grant a new item. Existing items in the inventory cannot be modified directly.
 
-- **무기**: 근접 무기와 투척 무기
-- **방어구**
-- **반지**
-- **마법 막대**
-- **유물**
-- **소모품**: 물약, 주문서, 마법석, 음식, 주문
-- **특수 아이템**: 폭탄, 씨앗, 장신구(Trinket), 가방, 열쇠, 퀘스트 아이템, 유해(Remains), 일지, 기타 아이템
+- **Weapons**: Melee weapons and missile weapons
+- **Armor**
+- **Rings**
+- **Wands**
+- **Artifacts**
+- **Consumables**: Potions, scrolls, runestones, food, and spells
+- **Special Items**: Bombs, seeds, trinkets, bags, keys, quest items, remains, journal items, and miscellaneous items
 
-지원되는 아이템 종류에 따라 다음 옵션을 설정할 수 있습니다.
+Depending on the item type, the following options may be available:
 
-- 감정 여부
-- 수량
-- 강화 수치
-- 저주 여부
-- 무기 마법 부여 또는 방어구 문양
-- 무기/방어구 개조(Augment)
-- 마법 막대 충전량
+- Identification status
+- Quantity
+- Upgrade level
+- Curse status
+- Weapon enchantments or armor glyphs
+- Weapon or armor augments
+- Wand charges
 
-강화 수치와 수량 등 숫자 입력은 유효성 검사를 거칩니다. 유물처럼 별도의 충전·성장 구조를 가진 아이템은 일반 장비와 다른 지급 옵션을 사용합니다. 일부 고유 아이템은 중복 지급을 방지합니다.
+Numeric inputs, such as upgrade levels and quantities, are validated. Artifacts and other items with special progression or charge mechanics use item-specific grant options. Duplicate grants are prevented for certain unique items.
 
-### 3. 샌드박스 (MISC)
+### 3. Sandbox (MISC)
 
-- **텔레포트 아이템 지급**
-  - 전용 텔레포트 아이템을 지급합니다.
-  - 아이템을 사용하고 이동할 칸을 선택하면 해당 위치로 이동합니다.
-  - 사용 횟수를 소모하지 않으며, 이동 가능한 빈 칸만 선택할 수 있습니다.
-- **몬스터 소환**
-  - 목록에서 몬스터를 선택한 다음 맵에서 소환할 칸을 지정합니다.
-- **몬스터 랜덤 소환**
-  - 몬스터를 선택하면 현재 층의 이동 가능하고 비어 있는 칸 중 하나에 무작위로 소환합니다.
+- **Grant Teleport Item**
+  - Grants a dedicated teleport item.
+  - Use the item and select a destination tile to teleport there.
+  - The item has unlimited uses and only allows valid, unoccupied tiles.
+- **Summon Mob**
+  - Select a mob from the list, then choose a tile on the map where it will spawn.
+- **Summon Mob (Random)**
+  - Select a mob to spawn it at a random passable, unoccupied tile on the current floor.
 
-보스 및 보스 관련 개체, NPC, 추상 클래스 등 일반적인 소환 대상으로 적합하지 않은 항목은 몬스터 목록에서 제외합니다. 석상이나 미믹처럼 별도 초기화가 필요한 몬스터는 전용 생성 처리를 거칩니다.
+Bosses and boss-related entities, NPCs, and abstract or otherwise unsuitable classes are excluded from the summon list. Mobs that require special initialization, such as statues and mimics, are created using dedicated handling.
 
-## 빌드
+## Building
 
-Gradle Wrapper를 사용합니다.
+Use the Gradle Wrapper.
 
 Windows:
 
@@ -70,14 +70,14 @@ Windows:
 gradlew.bat desktop:debug
 ```
 
-Android 디버그 APK:
+Android debug APK:
 
 ```bat
 gradlew.bat android:assembleDebug
 ```
 
-## 참고
+## Notes
 
-- 이 프로젝트는 개인용 싱글 플레이 치트 모드입니다.
-- 치트 기능은 게임 내 패널에서 사용자가 직접 실행해야 합니다.
-- 원본 Shattered Pixel Dungeon의 라이선스 및 저작권 고지를 유지합니다. 원본 프로젝트는 GPL-3.0을 따릅니다.
+- This is a personal single-player cheat mod.
+- Cheat features are activated manually by the player through the in-game panel.
+- Retain the original Shattered Pixel Dungeon license and copyright notices. The original project is licensed under GPL-3.0.
