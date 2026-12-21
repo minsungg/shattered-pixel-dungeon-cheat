@@ -9,6 +9,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -37,18 +39,17 @@ public class WndCheatTalentInput extends Window {
             return;
         }
 
-        RenderedTextBlock title = PixelScene.renderTextBlock("Tier " + tier + " Talent Points", 9);
+        RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(WndCheats.class, "tier_talent_points", tier), 9);
         title.hardlight(TITLE_COLOR);
         title.setPos(4, 4);
         add(title);
 
         RenderedTextBlock current = PixelScene.renderTextBlock(
-                "Available: " + hero.talentPointsAvailable(tier)
-                        + " (Cheat: +" + hero.cheatTalentBonus(tier) + ")", 7);
+                Messages.get(WndCheats.class, "talent_points_available", hero.talentPointsAvailable(tier), hero.cheatTalentBonus(tier)), 7);
         current.setPos(4, title.bottom() + 5);
         add(current);
 
-        RenderedTextBlock hint = PixelScene.renderTextBlock("Bonus points (0 - 99)", 7);
+        RenderedTextBlock hint = PixelScene.renderTextBlock(Messages.get(WndCheats.class, "bonus_points_hint"), 7);
         hint.setPos(4, current.bottom() + 4);
         add(hint);
 
@@ -67,7 +68,7 @@ public class WndCheatTalentInput extends Window {
         add(error);
 
         float y = input.bottom() + 17;
-        RedButton apply = new RedButton("Apply") {
+        RedButton apply = new RedButton(Messages.get(WndCheats.class, "apply")) {
             @Override
             protected void onClick() {
                 applyValue();
@@ -76,7 +77,7 @@ public class WndCheatTalentInput extends Window {
         apply.setRect(4, y, 68, 18);
         add(apply);
 
-        RedButton reset = new RedButton("Reset") {
+        RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset")) {
             @Override
             protected void onClick() {
                 if (Dungeon.hero != null) Dungeon.hero.cheatTalentBonus(tier, 0);
@@ -101,14 +102,14 @@ public class WndCheatTalentInput extends Window {
 
         String value = input.getText().trim();
         if (!value.matches("\\d{1,2}")) {
-            error.text("Enter an integer from 0 to 99.");
+            error.text(Messages.get(WndCheats.class, "talent_points_invalid"));
             return;
         }
 
         try {
             int bonus = Integer.parseInt(value);
             if (bonus < 0 || bonus > 99) {
-                error.text("Range: 0 - 99");
+                error.text(Messages.get(WndCheats.class, "talent_points_range"));
                 return;
             }
             hero.cheatTalentBonus(tier, bonus);
