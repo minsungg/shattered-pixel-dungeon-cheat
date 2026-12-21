@@ -7,6 +7,9 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.watabou.utils.Reflection;
+
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultDM100;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultDM200;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultElemental;
@@ -56,7 +59,15 @@ public final class CheatMobEntry {
             if (Modifier.isAbstract(mobClass.getModifiers())) continue;
             if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC.class
                     .isAssignableFrom(mobClass)) continue;
-            result.add(mobClass);
+            try {
+                Mob mob = Reflection.newInstance(mobClass);
+                if (Char.hasProp(mob, Char.Property.BOSS)
+                        || Char.hasProp(mob, Char.Property.BOSS_MINION)) continue;
+                result.add(mobClass);
+            } catch (Exception ignored) {
+                // Classes requiring special initialization are handled by the summon factory.
+                result.add(mobClass);
+            }
         }
         return Collections.unmodifiableList(result);
     }
