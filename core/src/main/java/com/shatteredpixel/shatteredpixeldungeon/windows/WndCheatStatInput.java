@@ -7,6 +7,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CheatStatEntry;
@@ -36,22 +38,22 @@ public class WndCheatStatInput extends Window {
         add(title);
 
         RenderedTextBlock current = PixelScene.renderTextBlock(
-                "Current: " + entry.displayValue(Dungeon.hero), 7);
+                Messages.get(WndCheats.class, "current_value", entry.displayValue(Dungeon.hero)), 7);
         current.maxWidth(WIDTH - 8);
         current.setPos(4, title.bottom() + 5);
         add(current);
 
         RenderedTextBlock original = PixelScene.renderTextBlock(
-                "Original: " + (entry.changed(Dungeon.hero)
+                Messages.get(WndCheats.class, "original_value", (entry.changed(Dungeon.hero)
                         ? (entry.integer ? Integer.toString(Math.round(Dungeon.hero.cheatStatOriginal(entry.id)))
                         : String.format(java.util.Locale.US, "%.2f", Dungeon.hero.cheatStatOriginal(entry.id)))
-                        : "—"), 6);
+                        : "—")), 6);
         original.maxWidth(WIDTH - 8);
         original.setPos(4, current.bottom() + 3);
         add(original);
 
         RenderedTextBlock range = PixelScene.renderTextBlock(
-                "Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero), 6);
+                Messages.get(WndCheats.class, "range", entry.min, entry.maxValue(Dungeon.hero)), 6);
         range.maxWidth(WIDTH - 8);
         range.setPos(4, original.bottom() + 2);
         add(range);
@@ -71,13 +73,13 @@ public class WndCheatStatInput extends Window {
         add(error);
 
         float y = input.bottom() + 17;
-        RedButton apply = new RedButton("Apply") {
+        RedButton apply = new RedButton(Messages.get(WndCheats.class, "apply")) {
             @Override protected void onClick() { applyValue(); }
         };
         apply.setRect(4, y, 68, 18);
         add(apply);
 
-        RedButton reset = new RedButton("Reset") {
+        RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset")) {
             @Override protected void onClick() {
                 if (Dungeon.hero != null) entry.reset(Dungeon.hero);
                 hide();
@@ -104,18 +106,18 @@ public class WndCheatStatInput extends Window {
         try {
             if (entry.integer) {
                 if (!text.matches("[+-]?\\d+")) {
-                    error.text("Enter a whole number.");
+                    error.text(Messages.get(WndCheats.class, "enter_whole_number"));
                     return;
                 }
                 long parsed = Long.parseLong(text);
                 if (parsed < entry.min || parsed > entry.maxValue(Dungeon.hero)) {
-                    error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
+                    error.text(Messages.get(WndCheats.class, "range", entry.min, entry.maxValue(Dungeon.hero)));
                     return;
                 }
                 value = parsed;
             } else {
                 if (!text.matches("[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?")) {
-                    error.text("Enter a valid number.");
+                    error.text(Messages.get(WndCheats.class, "enter_valid_number"));
                     return;
                 }
                 double parsed = Double.parseDouble(text);
@@ -127,7 +129,7 @@ public class WndCheatStatInput extends Window {
                 value = (float) parsed;
             }
         } catch (NumberFormatException e) {
-            error.text(entry.integer ? "Enter a valid whole number." : "Enter a valid number.");
+            error.text(entry.integer ? Messages.get(WndCheats.class, "enter_valid_whole_number") : "Enter a valid number.");
             return;
         }
 
