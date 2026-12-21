@@ -31,7 +31,7 @@ public class WndCheatStatInput extends Window {
         super();
         this.entry = entry;
 
-        RenderedTextBlock title = PixelScene.renderTextBlock(entry.label, 9);
+        RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(WndCheats.class, "stat_" + entry.id), 9);
         title.hardlight(TITLE_COLOR);
         title.maxWidth(WIDTH - 8);
         title.setPos(4, 4);
