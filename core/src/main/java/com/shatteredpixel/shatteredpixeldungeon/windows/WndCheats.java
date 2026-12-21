@@ -190,6 +190,24 @@ public class WndCheats extends WndTabbed {
         giveTeleportItem.setRect(4, 4, width - 8, 16);
         sandboxPanel.add(giveTeleportItem);
 
+        RedButton summonMob = new RedButton("Summon Mob") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatMobList(false));
+            }
+        };
+        summonMob.setRect(4, 22, width - 8, 16);
+        sandboxPanel.add(summonMob);
+
+        RedButton summonMobRandom = new RedButton("Summon Mob (Random)") {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatMobList(true));
+            }
+        };
+        summonMobRandom.setRect(4, 40, width - 8, 16);
+        sandboxPanel.add(summonMobRandom);
+
         super.add(sandboxPanel);
 
         add(new LabeledTab("Hero") {
