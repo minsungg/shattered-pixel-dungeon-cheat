@@ -40,7 +40,7 @@ public class WndCheatBuffParams extends Window {
         super();
         this.entry = entry;
 
-        RenderedTextBlock title = PixelScene.renderTextBlock(entry.buffClass.getSimpleName(), 9);
+        RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(entry.buffClass, "name"), 9);
         title.hardlight(TITLE_COLOR);
         title.maxWidth(WIDTH - 8);
         title.setPos((WIDTH - title.width()) / 2f, 3);
@@ -101,6 +101,10 @@ public class WndCheatBuffParams extends Window {
         showCurrent();
     }
 
+    private String parameterName(String label) {
+        return Messages.get(WndCheats.class, "param_" + label.toLowerCase().replace(" / ", "_").replace(" ", "_"));
+    }
+
     private void saveCurrent() {
         if (!values.isEmpty()) values.set(selected, input.getText());
     }
@@ -108,7 +112,7 @@ public class WndCheatBuffParams extends Window {
     private void showCurrent() {
         if (entry.params.isEmpty()) return;
         CheatBuffEntry.ParamSpec spec = entry.params.get(selected);
-        parameterLabel.text(spec.label + " (" + (selected + 1) + "/" + entry.params.size() + ")");
+        parameterLabel.text(Messages.get(WndCheats.class, "parameter_format", parameterName(spec.label), selected + 1, entry.params.size()));
         input.setText(values.get(selected));
         previousButton.active = selected > 0;
         nextButton.active = selected < entry.params.size() - 1;
@@ -123,7 +127,7 @@ public class WndCheatBuffParams extends Window {
             if (!spec.validate(raw)) {
                 selected = i;
                 showCurrent();
-                error.text(Messages.get(WndCheats.class, "invalid_parameter", spec.label, spec.minValue));
+                error.text(Messages.get(WndCheats.class, "invalid_parameter", parameterName(spec.label), spec.minValue));
                 return;
             }
             try {
@@ -131,7 +135,7 @@ public class WndCheatBuffParams extends Window {
             } catch (RuntimeException e) {
                 selected = i;
                 showCurrent();
-                error.text(Messages.get(WndCheats.class, "invalid_parameter_short", spec.label));
+                error.text(Messages.get(WndCheats.class, "invalid_parameter_short", parameterName(spec.label)));
                 return;
             }
         }
