@@ -24,7 +24,7 @@ public class WndCheatRingList extends Window {
     public WndCheatRingList() {
         super();
         add(list);
-        list.addTitle("Rings");
+        list.addTitle(Messages.get(WndCheats.class, "rings"));
         for (CheatRingEntry entry : CheatRingEntry.all()) {
             list.addItem(new RingItem(entry));
         }
