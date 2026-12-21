@@ -25,7 +25,7 @@ public class WndCheatSpecialCategories extends Window {
         CheatSpecialEntry.Category[] categories = CheatSpecialEntry.Category.values();
         for (int i = 0; i < categories.length; i++) {
             final CheatSpecialEntry.Category category = categories[i];
-            RedButton button = new RedButton(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase())) {
+            RedButton button = new RedButton(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase(java.util.Locale.ROOT))) {
                 @Override protected void onClick() {
                     WndCheatSpecialCategories.this.hide();
                     GameScene.show(new WndCheatSpecialList(category));
