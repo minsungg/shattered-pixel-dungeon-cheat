@@ -39,20 +39,20 @@ public class WndCheatArtifactOptions extends Window {
         add(title);
 
         RenderedTextBlock note = PixelScene.renderTextBlock(
-                "Artifacts start at their default level.", 7);
+                Messages.get(WndCheats.class, "artifact_default_level"), 7);
         note.maxWidth(WIDTH - 8);
         note.setPos(4, title.bottom() + 5);
         add(note);
 
         float y = note.bottom() + 7;
 
-        identified = new CheckBox("Identified");
+        identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
         identified.setRect(4, y, WIDTH - 8, 18);
         add(identified);
         y += 22;
 
-        cursed = new CheckBox("Cursed");
+        cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
         cursed.setRect(4, y, WIDTH - 8, 18);
         add(cursed);
@@ -65,13 +65,13 @@ public class WndCheatArtifactOptions extends Window {
         add(error);
         y += 13;
 
-        RedButton give = new RedButton("Give") {
+        RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveArtifact(); }
         };
         give.setRect(4, y, 74, 18);
         add(give);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(82, y, 74, 18);
@@ -83,12 +83,12 @@ public class WndCheatArtifactOptions extends Window {
 
     private void giveArtifact() {
         if (Dungeon.hero == null || Dungeon.level == null) {
-            error.text("No active hero or level.");
+            error.text(Messages.get(WndCheats.class, "no_active_hero"));
             return;
         }
 
         if (!CheatArtifactFactory.give(entry, identified.checked(), cursed.checked())) {
-            error.text("Artifact already owned or could not be created.");
+            error.text(Messages.get(WndCheats.class, "artifact_give_failed"));
             return;
         }
 
