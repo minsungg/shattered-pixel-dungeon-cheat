@@ -57,7 +57,7 @@ public class WndInfoBuff extends Window {
 		float height = txtInfo.bottom() + 2;
 
 		if (CheatBuffEntry.canDelete(buff)) {
-			RedButton deleteButton = new RedButton("Delete") {
+			RedButton deleteButton = new RedButton(Messages.get(WndCheats.class, "delete")) {
 				@Override
 				protected void onClick() {
 					if (CheatBuffEntry.delete(buff)) {
