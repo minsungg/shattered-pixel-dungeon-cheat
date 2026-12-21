@@ -71,13 +71,13 @@ public class WndCheatWeaponOptions extends Window {
 
         float y = input.bottom() + 4;
         if (hasQuantity) {
-            RedButton levelButton = new RedButton("Level") {
+            RedButton levelButton = new RedButton(Messages.get(WndCheats.class, "level")) {
                 @Override protected void onClick() { switchParameter(false); }
             };
             levelButton.setRect(4, y, 72, 18);
             add(levelButton);
 
-            RedButton quantityButton = new RedButton("Quantity") {
+            RedButton quantityButton = new RedButton(Messages.get(WndCheats.class, "quantity")) {
                 @Override protected void onClick() { switchParameter(true); }
             };
             quantityButton.setRect(80, y, 76, 18);
@@ -85,20 +85,20 @@ public class WndCheatWeaponOptions extends Window {
             y += 22;
         }
 
-        identified = new CheckBox("Identified");
+        identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
         identified.setRect(4, y, WIDTH - 8, 18);
         add(identified);
         y += 22;
 
-        cursed = new CheckBox("Cursed");
+        cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
         cursed.setRect(4, y, WIDTH - 8, 18);
         add(cursed);
         y += 22;
 
         if (entry.isMelee()) {
-            enchantButton = new RedButton("Enchant: None") {
+            enchantButton = new RedButton(Messages.get(WndCheats.class, "enchant_none")) {
                 @Override protected void onClick() {
                     GameScene.show(new WndCheatEnchantSelect(
                             new WndCheatEnchantSelect.Selection() {
@@ -108,7 +108,7 @@ public class WndCheatWeaponOptions extends Window {
                                         String label) {
                                     enchantMode = mode;
                                     enchantClass = selectedClass;
-                                    enchantButton.text("Enchant: " + label);
+                                    enchantButton.text(Messages.get(WndCheats.class, "enchant_selected", label));
                                     cursed.checked(mode == 2
                                             || (mode == 3 && selectedClass != null
                                             && isCurse(selectedClass)));
@@ -120,7 +120,7 @@ public class WndCheatWeaponOptions extends Window {
             add(enchantButton);
             y += 22;
 
-            augmentButton = new RedButton("Augment: NONE") {
+            augmentButton = new RedButton(Messages.get(WndCheats.class, "augment_none")) {
                 @Override protected void onClick() {
                     if (augment == Weapon.Augment.NONE) {
                         augment = Weapon.Augment.SPEED;
@@ -129,7 +129,7 @@ public class WndCheatWeaponOptions extends Window {
                     } else {
                         augment = Weapon.Augment.NONE;
                     }
-                    augmentButton.text("Augment: " + augment.name());
+                    augmentButton.text(Messages.get(WndCheats.class, "augment_selected", augment.name()));
                 }
             };
             augmentButton.setRect(4, y, WIDTH - 8, 18);
@@ -144,13 +144,13 @@ public class WndCheatWeaponOptions extends Window {
         add(error);
         y += 13;
 
-        RedButton give = new RedButton("Give") {
+        RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveWeapon(); }
         };
         give.setRect(4, y, 74, 18);
         add(give);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(82, y, 74, 18);
@@ -177,17 +177,17 @@ public class WndCheatWeaponOptions extends Window {
 
     private void updateParameter() {
         if (editingQuantity) {
-            parameterLabel.text("Quantity (1 - " + MAX_QUANTITY + ")");
+            parameterLabel.text(Messages.get(WndCheats.class, "quantity_range", 1, MAX_QUANTITY));
             input.setText(quantityText);
         } else {
-            parameterLabel.text("Level (" + MIN_LEVEL + " to " + MAX_LEVEL + ")");
+            parameterLabel.text(Messages.get(WndCheats.class, "level_range", MIN_LEVEL, MAX_LEVEL));
             input.setText(levelText);
         }
     }
 
     private void giveWeapon() {
         if (Dungeon.hero == null || Dungeon.level == null) {
-            error.text("No active hero or level.");
+            error.text(Messages.get(WndCheats.class, "no_active_hero"));
             return;
         }
 
@@ -198,24 +198,24 @@ public class WndCheatWeaponOptions extends Window {
         final int quantity;
         try {
             if (!levelText.trim().matches("[+-]?\\d+")) {
-                error.text("Level must be an integer.");
+                error.text(Messages.get(WndCheats.class, "level_integer"));
                 return;
             }
             long parsedLevel = Long.parseLong(levelText.trim());
             if (parsedLevel < MIN_LEVEL || parsedLevel > MAX_LEVEL) {
-                error.text("Level range: " + MIN_LEVEL + " to " + MAX_LEVEL);
+                error.text(Messages.get(WndCheats.class, "level_range_error", MIN_LEVEL, MAX_LEVEL));
                 return;
             }
             level = (int) parsedLevel;
 
             if (hasQuantity) {
                 if (!quantityText.trim().matches("[+-]?\\d+")) {
-                    error.text("Quantity must be an integer.");
+                    error.text(Messages.get(WndCheats.class, "quantity_integer"));
                     return;
                 }
                 long parsedQuantity = Long.parseLong(quantityText.trim());
                 if (parsedQuantity < 1 || parsedQuantity > MAX_QUANTITY) {
-                    error.text("Quantity range: 1 to " + MAX_QUANTITY);
+                    error.text(Messages.get(WndCheats.class, "quantity_range_error", 1, MAX_QUANTITY));
                     return;
                 }
                 quantity = (int) parsedQuantity;
@@ -223,13 +223,13 @@ public class WndCheatWeaponOptions extends Window {
                 quantity = 1;
             }
         } catch (NumberFormatException e) {
-            error.text("Invalid number.");
+            error.text(Messages.get(WndCheats.class, "invalid_number"));
             return;
         }
 
         if (!CheatWeaponFactory.give(entry, level, quantity, identified.checked(),
                 cursed.checked(), enchantMode, enchantClass, augment)) {
-            error.text("Could not create weapon.");
+            error.text(Messages.get(WndCheats.class, "create_weapon_failed"));
             return;
         }
 
