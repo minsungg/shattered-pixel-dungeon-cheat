@@ -110,7 +110,7 @@ public class WndCheatArmorOptions extends Window {
                 } else {
                     augment = Armor.Augment.NONE;
                 }
-                augmentButton.text(Messages.get(WndCheats.class, "augment_selected", augment.name()));
+                augmentButton.text(Messages.get(WndCheats.class, "augment_selected", Messages.get(WndCheats.class, "augment_" + augment.name().toLowerCase(java.util.Locale.ROOT))));
             }
         };
         augmentButton.setRect(4, y, WIDTH - 8, 18);
