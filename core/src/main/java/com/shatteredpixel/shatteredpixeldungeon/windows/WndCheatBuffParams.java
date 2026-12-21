@@ -9,6 +9,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
@@ -58,13 +60,13 @@ public class WndCheatBuffParams extends Window {
         add(input);
         pos += 24;
 
-        previousButton = new RedButton("Previous") {
+        previousButton = new RedButton(Messages.get(WndCheats.class, "previous")) {
             @Override protected void onClick() { saveCurrent(); selected = Math.max(0, selected - 1); showCurrent(); }
         };
         previousButton.setRect(4, pos, 68, 18);
         add(previousButton);
 
-        nextButton = new RedButton("Next") {
+        nextButton = new RedButton(Messages.get(WndCheats.class, "next")) {
             @Override protected void onClick() { saveCurrent(); selected = Math.min(entry.params.size() - 1, selected + 1); showCurrent(); }
         };
         nextButton.setRect(78, pos, 68, 18);
@@ -78,13 +80,13 @@ public class WndCheatBuffParams extends Window {
         add(error);
         pos += 12;
 
-        RedButton apply = new RedButton("Apply") {
+        RedButton apply = new RedButton(Messages.get(WndCheats.class, "apply")) {
             @Override protected void onClick() { applyBuff(); }
         };
         apply.setRect(4, pos, 68, 18);
         add(apply);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(78, pos, 68, 18);
@@ -121,7 +123,7 @@ public class WndCheatBuffParams extends Window {
             if (!spec.validate(raw)) {
                 selected = i;
                 showCurrent();
-                error.text("Invalid " + spec.label + " (min " + spec.minValue + ")");
+                error.text(Messages.get(WndCheats.class, "invalid_parameter", spec.label, spec.minValue));
                 return;
             }
             try {
@@ -129,13 +131,13 @@ public class WndCheatBuffParams extends Window {
             } catch (RuntimeException e) {
                 selected = i;
                 showCurrent();
-                error.text("Invalid " + spec.label);
+                error.text(Messages.get(WndCheats.class, "invalid_parameter_short", spec.label));
                 return;
             }
         }
 
         if (Dungeon.hero == null || !entry.apply(Dungeon.hero, parsed)) {
-            error.text("Could not apply buff.");
+            error.text(Messages.get(WndCheats.class, "buff_apply_failed"));
             return;
         }
         hide();
