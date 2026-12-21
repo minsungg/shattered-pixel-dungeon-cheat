@@ -7,6 +7,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
@@ -33,14 +35,14 @@ public class WndCheatEnchantSelect extends Window {
         // Attach before populating; ScrollPane layout needs its parent camera.
         add(list);
 
-        addOption("None", 0, null);
-        addOption("Random (Good)", 1, null);
-        addTitle("Good Enchantments");
+        addOption(Messages.get(WndCheats.class, "none"), 0, null);
+        addOption(Messages.get(WndCheats.class, "random_good"), 1, null);
+        addTitle(Messages.get(WndCheats.class, "good_enchantments"));
         addClasses(Weapon.Enchantment.common);
         addClasses(Weapon.Enchantment.uncommon);
         addClasses(Weapon.Enchantment.rare);
-        addTitle("Curse Enchantments");
-        addOption("Random (Curse)", 2, null);
+        addTitle(Messages.get(WndCheats.class, "curse_enchantments"));
+        addOption(Messages.get(WndCheats.class, "random_curse"), 2, null);
         addClasses(Weapon.Enchantment.curses);
 
         resize(WIDTH, HEIGHT);
