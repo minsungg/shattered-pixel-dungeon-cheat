@@ -123,13 +123,13 @@ public class WndCheatStatInput extends Window {
                 double parsed = Double.parseDouble(text);
                 if (Double.isNaN(parsed) || Double.isInfinite(parsed)
                         || parsed < entry.min || parsed > entry.maxValue(Dungeon.hero)) {
-                    error.text("Range: " + entry.min + " - " + entry.maxValue(Dungeon.hero));
+                    error.text(Messages.get(WndCheats.class, "range", entry.min, entry.maxValue(Dungeon.hero)));
                     return;
                 }
                 value = (float) parsed;
             }
         } catch (NumberFormatException e) {
-            error.text(entry.integer ? Messages.get(WndCheats.class, "enter_valid_whole_number") : "Enter a valid number.");
+            error.text(entry.integer ? Messages.get(WndCheats.class, "enter_valid_whole_number") : Messages.get(WndCheats.class, "enter_valid_number"));
             return;
         }
 
