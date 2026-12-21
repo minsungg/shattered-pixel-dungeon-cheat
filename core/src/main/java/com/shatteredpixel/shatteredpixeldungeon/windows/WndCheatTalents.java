@@ -9,6 +9,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -27,11 +29,10 @@ public class WndCheatTalents extends Window {
 
     private static String tierRowText(int tier, Hero hero) {
         if (hero == null || !hero.isTalentTierUnlocked(tier)) {
-            return "Tier " + tier + " | Locked";
+            return Messages.get(WndCheats.class, "tier_locked", tier);
         }
         int bonus = hero.cheatTalentBonus(tier);
-        return "Tier " + tier + " | " + hero.talentPointsAvailable(tier)
-                + " available (+" + bonus + ")";
+        return Messages.get(WndCheats.class, "tier_available", tier, hero.talentPointsAvailable(tier), bonus);
     }
 
     public WndCheatTalents() {
@@ -44,7 +45,7 @@ public class WndCheatTalents extends Window {
             list.addItem(new TierItem(tier, hero));
         }
 
-        RedButton reset = new RedButton("Reset All") {
+        RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset_all")) {
             @Override
             protected void onClick() {
                 if (Dungeon.hero != null) Dungeon.hero.resetCheatTalentBonuses();
