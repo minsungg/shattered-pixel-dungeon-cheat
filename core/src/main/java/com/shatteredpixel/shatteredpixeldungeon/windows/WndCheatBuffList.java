@@ -9,6 +9,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatBuffEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -48,19 +50,19 @@ public class WndCheatBuffList extends WndTabbed {
             }
         }
 
-        add(new LabeledTab("Positive") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "positive")) {
             @Override protected void select(boolean value) {
                 super.select(value);
                 positive.visible = positive.active = value;
             }
         });
-        add(new LabeledTab("Neutral") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "neutral")) {
             @Override protected void select(boolean value) {
                 super.select(value);
                 neutral.visible = neutral.active = value;
             }
         });
-        add(new LabeledTab("Negative") {
+        add(new LabeledTab(Messages.get(WndCheats.class, "negative")) {
             @Override protected void select(boolean value) {
                 super.select(value);
                 negative.visible = negative.active = value;
