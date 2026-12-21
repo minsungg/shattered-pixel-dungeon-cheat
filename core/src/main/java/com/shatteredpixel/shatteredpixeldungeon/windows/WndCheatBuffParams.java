@@ -102,7 +102,7 @@ public class WndCheatBuffParams extends Window {
     }
 
     private String parameterName(String label) {
-        return Messages.get(WndCheats.class, "param_" + label.toLowerCase().replace(" / ", "_").replace(" ", "_"));
+        return Messages.get(WndCheats.class, "param_" + label.toLowerCase(java.util.Locale.ROOT).replace(" / ", "_").replace(" ", "_"));
     }
 
     private void saveCurrent() {
