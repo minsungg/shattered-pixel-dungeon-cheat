@@ -25,7 +25,7 @@ public class WndCheatConsumableCategories extends Window {
 
         for (int i = 0; i < categories.length; i++) {
             final CheatConsumableEntry.Category category = categories[i];
-            RedButton button = new RedButton(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase())) {
+            RedButton button = new RedButton(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase(java.util.Locale.ROOT))) {
                 @Override protected void onClick() {
                     WndCheatConsumableCategories.this.hide();
                     GameScene.show(new WndCheatConsumableList(category));
