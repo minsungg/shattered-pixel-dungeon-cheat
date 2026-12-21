@@ -27,7 +27,7 @@ public class WndCheatConsumableList extends Window {
         this.category = category;
 
         add(list);
-        list.addTitle(category.label);
+        list.addTitle(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase()));
         for (CheatConsumableEntry entry : CheatConsumableEntry.all(category)) {
             list.addItem(new ConsumableItem(entry));
         }
