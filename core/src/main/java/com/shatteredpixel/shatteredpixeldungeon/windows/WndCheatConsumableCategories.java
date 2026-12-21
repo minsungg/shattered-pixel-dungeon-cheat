@@ -7,6 +7,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatConsumableEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -23,7 +25,7 @@ public class WndCheatConsumableCategories extends Window {
 
         for (int i = 0; i < categories.length; i++) {
             final CheatConsumableEntry.Category category = categories[i];
-            RedButton button = new RedButton(category.label) {
+            RedButton button = new RedButton(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase())) {
                 @Override protected void onClick() {
                     WndCheatConsumableCategories.this.hide();
                     GameScene.show(new WndCheatConsumableList(category));
