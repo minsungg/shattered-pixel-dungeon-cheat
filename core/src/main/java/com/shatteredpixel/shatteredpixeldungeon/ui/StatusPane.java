@@ -216,7 +216,7 @@ public class StatusPane extends Component {
 		cheatButton = new IconButton(Icons.TALENT.get()) {
 			@Override
 			protected String hoverText() {
-				return "Cheats";
+				return Messages.get(WndCheats.class, "cheats_hover");
 			}
 
 			@Override
