@@ -1,10 +1,13 @@
 # Built application files
 *.apk
 
-# Android signing credentials
+# Android signing credentials (never commit signing keys or local signing config)
 *.jks
 *.keystore
 *.base64
+*.b64
+key.properties
+keystore/
 
 # Files for the Dalvik VM
 *.dex
