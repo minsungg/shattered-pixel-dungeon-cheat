@@ -34,7 +34,7 @@ public class WndCheatStats extends Window {
         String lastGroup = null;
         for (CheatStatEntry entry : CheatStatEntry.all()) {
             if (!entry.group.equals(lastGroup)) {
-                list.addTitle(entry.group);
+                list.addTitle(Messages.get(WndCheats.class, "group_" + entry.group.toLowerCase()));
                 lastGroup = entry.group;
             }
             list.addItem(new StatItem(entry));
@@ -73,7 +73,7 @@ public class WndCheatStats extends Window {
         private final CheatStatEntry entry;
 
         StatItem(CheatStatEntry entry) {
-            super(null, entry.label + ": " + entry.displayValue(Dungeon.hero)
+            super(null, Messages.get(WndCheats.class, "stat_" + entry.id) + ": " + entry.displayValue(Dungeon.hero)
                     + (entry.changed(Dungeon.hero) ? " *" : ""));
             this.entry = entry;
         }
