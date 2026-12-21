@@ -51,7 +51,7 @@ public class WndCheatConsumableOptions extends Window {
         float y = title.bottom() + 5;
         if (stackable) {
             RenderedTextBlock quantityLabel = PixelScene.renderTextBlock(
-                    "Quantity (1 - " + MAX_QUANTITY + ")", 7);
+                    Messages.get(WndCheats.class, "quantity_range", 1, MAX_QUANTITY), 7);
             quantityLabel.maxWidth(WIDTH - 8);
             quantityLabel.setPos(4, y);
             add(quantityLabel);
@@ -71,7 +71,7 @@ public class WndCheatConsumableOptions extends Window {
             input = null;
         }
 
-        identified = new CheckBox("Identified");
+        identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
         identified.setRect(4, y, WIDTH - 8, 18);
         add(identified);
@@ -84,13 +84,13 @@ public class WndCheatConsumableOptions extends Window {
         add(error);
         y += 13;
 
-        RedButton give = new RedButton("Give") {
+        RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveItem(); }
         };
         give.setRect(4, y, 74, 18);
         add(give);
 
-        RedButton cancel = new RedButton("Cancel") {
+        RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
         cancel.setRect(82, y, 74, 18);
@@ -105,7 +105,7 @@ public class WndCheatConsumableOptions extends Window {
 
     private void giveItem() {
         if (Dungeon.hero == null || Dungeon.level == null) {
-            error.text("No active hero or level.");
+            error.text(Messages.get(WndCheats.class, "no_active_hero"));
             return;
         }
 
@@ -114,23 +114,23 @@ public class WndCheatConsumableOptions extends Window {
             try {
                 String value = input.getText().trim();
                 if (!value.matches("[+-]?\\d+")) {
-                    error.text("Quantity must be an integer.");
+                    error.text(Messages.get(WndCheats.class, "quantity_integer"));
                     return;
                 }
                 long parsed = Long.parseLong(value);
                 if (parsed < 1 || parsed > MAX_QUANTITY) {
-                    error.text("Quantity range: 1 to " + MAX_QUANTITY);
+                    error.text(Messages.get(WndCheats.class, "quantity_range_error", 1, MAX_QUANTITY));
                     return;
                 }
                 quantity = (int) parsed;
             } catch (NumberFormatException e) {
-                error.text("Invalid number.");
+                error.text(Messages.get(WndCheats.class, "invalid_number"));
                 return;
             }
         }
 
         if (!CheatConsumableFactory.give(entry, quantity, identified.checked())) {
-            error.text("Could not create item.");
+            error.text(Messages.get(WndCheats.class, "create_item_failed"));
             return;
         }
 
