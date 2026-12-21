@@ -9,6 +9,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CheatStatEntry;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -38,7 +40,7 @@ public class WndCheatStats extends Window {
             list.addItem(new StatItem(entry));
         }
 
-        RedButton heal = new RedButton("Full Heal") {
+        RedButton heal = new RedButton(Messages.get(WndCheats.class, "full_heal")) {
             @Override protected void onClick() {
                 if (Dungeon.hero != null) Dungeon.hero.HP = Dungeon.hero.HT;
             }
@@ -46,7 +48,7 @@ public class WndCheatStats extends Window {
         heal.setRect(4, HEIGHT - 22, 74, 18);
         add(heal);
 
-        RedButton reset = new RedButton("Reset All") {
+        RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset_all")) {
             @Override protected void onClick() {
                 if (Dungeon.hero != null) {
                     for (CheatStatEntry entry : CheatStatEntry.all()) entry.reset(Dungeon.hero);
