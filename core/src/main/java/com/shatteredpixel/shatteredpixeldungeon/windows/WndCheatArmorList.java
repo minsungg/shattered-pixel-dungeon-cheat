@@ -24,7 +24,7 @@ public class WndCheatArmorList extends Window {
     public WndCheatArmorList() {
         super();
         add(list);
-        list.addTitle("Armor");
+        list.addTitle(Messages.get(WndCheats.class, "armor"));
         for (CheatArmorEntry entry : CheatArmorEntry.all()) {
             list.addItem(new ArmorItem(entry));
         }
