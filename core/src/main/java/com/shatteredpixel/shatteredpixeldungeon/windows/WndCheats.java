@@ -167,6 +167,11 @@ public class WndCheats extends WndTabbed {
         specialItems.setRect(4, 130, width - 8, 16);
         itemsPanel.add(specialItems);
 
+        super.add(itemsPanel);
+
+        Component sandboxPanel = new Component();
+        sandboxPanel.setSize(width, HEIGHT);
+
         RedButton giveTeleportItem = new RedButton("Give Teleport Item") {
             @Override
             protected void onClick() {
@@ -182,13 +187,9 @@ public class WndCheats extends WndTabbed {
                 GLog.p(Messages.get(CheatTeleporter.class, "given"));
             }
         };
-        giveTeleportItem.setRect(4, 148, width - 8, 16);
-        itemsPanel.add(giveTeleportItem);
+        giveTeleportItem.setRect(4, 4, width - 8, 16);
+        sandboxPanel.add(giveTeleportItem);
 
-        super.add(itemsPanel);
-
-        Component sandboxPanel = new Component();
-        sandboxPanel.setSize(width, HEIGHT);
         super.add(sandboxPanel);
 
         add(new LabeledTab("Hero") {
