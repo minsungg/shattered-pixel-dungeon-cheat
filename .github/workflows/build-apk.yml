@@ -2,21 +2,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
-    paths:
-      - 'android/**'
-      - 'core/**'
-      - 'SPD-classes/**'
-      - 'services/**'
-      - 'gradle/**'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'gradlew.bat'
-      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
