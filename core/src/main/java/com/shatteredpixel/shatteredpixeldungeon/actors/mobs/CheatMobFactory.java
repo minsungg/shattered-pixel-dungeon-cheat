@@ -7,6 +7,8 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndCheats;
+
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -29,7 +31,7 @@ public final class CheatMobFactory {
             public void onSelect(Integer cell) {
                 if (cell == null) return;
                 if (!validCell(cell)) {
-                    GLog.w("Cannot summon a mob on that tile.");
+                    GLog.w(Messages.get(WndCheats.class, "mob_invalid_tile"));
                     return;
                 }
                 summon(mobClass, cell);
@@ -51,7 +53,7 @@ public final class CheatMobFactory {
         }
 
         if (candidates.isEmpty()) {
-            GLog.w("There is no available tile to summon a mob.");
+            GLog.w(Messages.get(WndCheats.class, "mob_no_available_tile"));
             return;
         }
 
@@ -60,7 +62,7 @@ public final class CheatMobFactory {
 
     private static boolean canSummon() {
         if (Dungeon.hero == null || Dungeon.level == null || !Dungeon.hero.isAlive()) {
-            GLog.w("Cannot summon a mob right now.");
+            GLog.w(Messages.get(WndCheats.class, "mob_cannot_summon"));
             return false;
         }
         return true;
@@ -83,7 +85,7 @@ public final class CheatMobFactory {
             Mob mob = create(mobClass);
             if (mob == null || Char.hasProp(mob, Char.Property.BOSS)
                     || Char.hasProp(mob, Char.Property.BOSS_MINION)) {
-                GLog.w("This mob cannot be summoned.");
+                GLog.w(Messages.get(WndCheats.class, "mob_not_summonable"));
                 return;
             }
 
@@ -92,9 +94,9 @@ public final class CheatMobFactory {
             GameScene.add(mob);
             if (mob.sprite != null) mob.sprite.place(cell);
             Dungeon.observe();
-            GLog.p(Messages.get(mobClass, "name") + " summoned.");
+            GLog.p(Messages.get(WndCheats.class, "mob_summoned", Messages.get(mobClass, "name")));
         } catch (Exception e) {
-            GLog.w("Failed to summon " + mobClass.getSimpleName() + ".");
+            GLog.w(Messages.get(WndCheats.class, "mob_summon_failed", Messages.get(mobClass, "name")));
         }
     }
 
