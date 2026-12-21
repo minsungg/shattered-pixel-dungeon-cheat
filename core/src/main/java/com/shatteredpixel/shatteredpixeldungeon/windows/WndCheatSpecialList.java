@@ -25,7 +25,7 @@ public class WndCheatSpecialList extends Window {
         super();
 
         add(list);
-        list.addTitle(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase()));
+        list.addTitle(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase(java.util.Locale.ROOT)));
         for (CheatSpecialEntry entry : CheatSpecialEntry.all(category)) {
             list.addItem(new SpecialItem(entry));
         }
