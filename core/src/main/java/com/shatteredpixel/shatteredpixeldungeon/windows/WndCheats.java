@@ -22,6 +22,9 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerability;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatWeaponEntry;
+import com.shatteredpixel.shatteredpixeldungeon.items.CheatTeleporter;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
@@ -32,7 +35,7 @@ public class WndCheats extends WndTabbed {
 
     private static final int WIDTH_P = 120;
     private static final int WIDTH_L = 180;
-    private static final int HEIGHT = 148;
+    private static final int HEIGHT = 170;
 
     public WndCheats() {
         super();
@@ -163,6 +166,24 @@ public class WndCheats extends WndTabbed {
         };
         specialItems.setRect(4, 130, width - 8, 16);
         itemsPanel.add(specialItems);
+
+        RedButton giveTeleportItem = new RedButton("Give Teleport Item") {
+            @Override
+            protected void onClick() {
+                if (Dungeon.hero.belongings.getItem(CheatTeleporter.class) != null) {
+                    GLog.i(Messages.get(CheatTeleporter.class, "already_have"));
+                    return;
+                }
+
+                CheatTeleporter item = new CheatTeleporter();
+                if (!item.collect()) {
+                    Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+                }
+                GLog.p(Messages.get(CheatTeleporter.class, "given"));
+            }
+        };
+        giveTeleportItem.setRect(4, 148, width - 8, 16);
+        itemsPanel.add(giveTeleportItem);
 
         super.add(itemsPanel);
 
