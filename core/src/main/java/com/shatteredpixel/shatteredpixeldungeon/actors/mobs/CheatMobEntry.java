@@ -65,8 +65,7 @@ public final class CheatMobEntry {
                         || Char.hasProp(mob, Char.Property.BOSS_MINION)) continue;
                 result.add(mobClass);
             } catch (Exception ignored) {
-                // Classes requiring special initialization are handled by the summon factory.
-                result.add(mobClass);
+                // Skip classes that cannot be safely instantiated for inspection.
             }
         }
         return Collections.unmodifiableList(result);
