@@ -77,7 +77,7 @@ public final class CheatMobFactory {
 
     private static void summon(Class<? extends Mob> mobClass, int cell) {
         if (!canSummon() || !validCell(cell)) {
-            GLog.w("Cannot summon a mob on that tile.");
+            GLog.w(Messages.get(WndCheats.class, "mob_invalid_tile"));
             return;
         }
 
