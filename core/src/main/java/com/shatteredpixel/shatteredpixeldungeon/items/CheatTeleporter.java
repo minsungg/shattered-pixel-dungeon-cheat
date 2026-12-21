@@ -84,7 +84,10 @@ public class CheatTeleporter extends Item {
             }
 
             hero.interrupt();
-            // Move directly: Char.move() calls occupyCell(), which would trigger traps/plants.\n            hero.sprite.interruptMotion();\n            hero.pos = cell;\n            hero.sprite.place(cell);
+            // Move directly: Char.move() calls occupyCell(), which would trigger traps/plants.
+            hero.sprite.interruptMotion();
+            hero.pos = cell;
+            hero.sprite.place(cell);
             Dungeon.observe();
             GameScene.updateFog();
             GLog.p(Messages.get(CheatTeleporter.class, "teleported"));
