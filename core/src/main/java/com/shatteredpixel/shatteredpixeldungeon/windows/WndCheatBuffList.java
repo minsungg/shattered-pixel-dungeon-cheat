@@ -87,7 +87,7 @@ public class WndCheatBuffList extends WndTabbed {
         private final ColorBlock background;
 
         BuffListItem(CheatBuffEntry entry) {
-            super(null, entry.buffClass.getSimpleName());
+            super(null, Messages.get(entry.buffClass, "name"));
             this.entry = entry;
 
             background = new ColorBlock(1, 1, 0xFF783333);
