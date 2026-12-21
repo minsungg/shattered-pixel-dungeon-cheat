@@ -114,7 +114,7 @@ public class WndCheatTalentInput extends Window {
             }
             hero.cheatTalentBonus(tier, bonus);
         } catch (NumberFormatException e) {
-            error.text("Enter an integer from 0 to 99.");
+            error.text(Messages.get(WndCheats.class, "talent_points_invalid"));
             return;
         }
 
