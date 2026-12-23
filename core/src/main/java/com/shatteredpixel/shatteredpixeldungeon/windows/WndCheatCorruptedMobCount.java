@@ -10,37 +10,38 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatCorruptedMobCount extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(140);
+    private final int width;
     private static final int HEIGHT = 112;
 
     public WndCheatCorruptedMobCount(Runnable onSummon) {
         super();
+        width = CheatWindowLayout.width(140);
 
         RedButton one = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_1")) {
             @Override protected void onClick() { choose(1, onSummon); }
         };
-        one.setRect(4, 4, WIDTH - 8, 18);
+        one.setRect(4, 4, width - 8, 18);
         add(one);
 
         RedButton three = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_3")) {
             @Override protected void onClick() { choose(3, onSummon); }
         };
-        three.setRect(4, 26, WIDTH - 8, 18);
+        three.setRect(4, 26, width - 8, 18);
         add(three);
 
         RedButton five = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_5")) {
             @Override protected void onClick() { choose(5, onSummon); }
         };
-        five.setRect(4, 48, WIDTH - 8, 18);
+        five.setRect(4, 48, width - 8, 18);
         add(five);
 
         RedButton ten = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_10")) {
             @Override protected void onClick() { choose(10, onSummon); }
         };
-        ten.setRect(4, 70, WIDTH - 8, 18);
+        ten.setRect(4, 70, width - 8, 18);
         add(ten);
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
     }
 
     private void choose(int count, Runnable onSummon) {
