@@ -24,13 +24,14 @@ import com.watabou.input.PointerEvent;
 
 public class WndCheatTalentInput extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(150);
+    private final int width;
     private final int tier;
     private TextInput input;
     private RenderedTextBlock error;
 
     public WndCheatTalentInput(int tier) {
         super();
+        width = CheatWindowLayout.width(150);
         this.tier = tier;
 
         Hero hero = Dungeon.hero;
@@ -59,11 +60,11 @@ public class WndCheatTalentInput extends Window {
         input.setText(Integer.toString(hero.cheatTalentBonus(tier)));
         // Add first, then lay out after the Window has its final camera size.
         add(input);
-        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
+        input.setRect(4, hint.bottom() + 5, width - 8, 18);
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, input.bottom() + 3);
         add(error);
 
@@ -74,7 +75,7 @@ public class WndCheatTalentInput extends Window {
                 applyValue();
             }
         };
-        apply.setRect(4, y, 68, 18);
+        apply.setRect(4, y, (width - 12) / 2, 18);
         add(apply);
 
         RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset")) {
@@ -85,14 +86,14 @@ public class WndCheatTalentInput extends Window {
                 GameScene.show(new WndCheatTalents());
             }
         };
-        reset.setRect(78, y, 68, 18);
+        reset.setRect(8 + (width - 12) / 2, y, (width - 12) / 2, 18);
         add(reset);
 
-        resize(WIDTH, (int) (y + 22));
+        resize(width, (int) (y + 22));
 
         // Match WndTextInput: refresh Stage coordinates after Window resize,
         // then prevent the opening pointer press from clearing keyboard focus.
-        input.setRect(4, hint.bottom() + 5, WIDTH - 8, 18);
+        input.setRect(4, hint.bottom() + 5, width - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
