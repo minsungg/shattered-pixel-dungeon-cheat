@@ -60,6 +60,8 @@ public final class CheatYogFistFactory {
                 YogFist fist = Reflection.newInstance(type);
                 fist.markCheatAlly();
                 fist.pos = cell;
+                fist.fieldOfView = new boolean[Dungeon.level.length()];
+                Dungeon.level.updateFieldOfView(fist, fist.fieldOfView);
 
                 GameScene.add(fist);
                 if (fist.sprite != null) fist.sprite.place(cell);
