@@ -16,7 +16,7 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatConsumableList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 190;
 
     private final CheatConsumableEntry.Category category;
@@ -24,6 +24,7 @@ public class WndCheatConsumableList extends Window {
 
     public WndCheatConsumableList(CheatConsumableEntry.Category category) {
         super();
+        width = CheatWindowLayout.width(160);
         this.category = category;
 
         add(list);
@@ -32,9 +33,9 @@ public class WndCheatConsumableList extends Window {
             list.addItem(new ConsumableItem(entry));
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private class ConsumableItem extends ScrollingListPane.ListItem {
