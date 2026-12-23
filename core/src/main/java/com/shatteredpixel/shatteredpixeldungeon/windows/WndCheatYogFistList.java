@@ -11,11 +11,12 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatYogFistList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(150);
+    private final int width;
     private static final int HEIGHT = 158;
 
     public WndCheatYogFistList(Runnable onSummon) {
         super();
+        width = CheatWindowLayout.width(150);
 
         addButton(Messages.get(WndCheats.class, "yog_fist_all"), 4, 4, onSummon, null);
 
@@ -32,7 +33,7 @@ public class WndCheatYogFistList extends Window {
         addButton(Messages.get(WndCheats.class, "yog_fist_rusted"), 4, 136, onSummon,
                 YogFist.RustedFist.class);
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
     }
 
     private void addButton(String label, int x, int y, Runnable onSummon,
@@ -46,7 +47,7 @@ public class WndCheatYogFistList extends Window {
                 else CheatYogFistFactory.summon(type);
             }
         };
-        button.setRect(x, y, WIDTH - 8, 18);
+        button.setRect(x, y, width - 8, 18);
         add(button);
     }
 }
