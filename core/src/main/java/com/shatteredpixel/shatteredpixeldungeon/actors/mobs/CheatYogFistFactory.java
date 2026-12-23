@@ -45,7 +45,7 @@ public final class CheatYogFistFactory {
             return;
         }
 
-        List<Integer> cells = availableCells();
+        ArrayList<Integer> cells = availableCells();
         Random.shuffle(cells);
 
         int summoned = 0;
@@ -100,7 +100,7 @@ public final class CheatYogFistFactory {
         return -1;
     }
 
-    private static List<Integer> availableCells() {
+    private static ArrayList<Integer> availableCells() {
         ArrayList<Integer> cells = new ArrayList<>();
         int heroPos = Dungeon.hero.pos;
 
