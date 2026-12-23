@@ -59,7 +59,7 @@ public class WndCheatWeaponOptions extends Window {
 
         parameterLabel = PixelScene.renderTextBlock(7);
         parameterLabel.maxWidth(WIDTH - 8);
-        parameterLabel.setPos(4, title.bottom() + 5);
+        parameterLabel.setPos(4, title.bottom() + 8);
         add(parameterLabel);
 
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
@@ -67,7 +67,7 @@ public class WndCheatWeaponOptions extends Window {
         input.setMaxLength(8);
         input.setText(levelText);
         add(input);
-        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
 
         float y = input.bottom() + 4;
         if (hasQuantity) {
@@ -157,7 +157,7 @@ public class WndCheatWeaponOptions extends Window {
         add(cancel);
 
         resize(WIDTH, (int) (y + 22));
-        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
         updateParameter();
     }
