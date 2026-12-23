@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WndCheatBuffParams extends Window {
-    private static final int WIDTH = CheatWindowLayout.width(150);
+    private final int width;
     private static final int INPUT_HEIGHT = 18;
 
     private final CheatBuffEntry entry;
@@ -38,17 +38,18 @@ public class WndCheatBuffParams extends Window {
 
     public WndCheatBuffParams(CheatBuffEntry entry) {
         super();
+        width = CheatWindowLayout.width(150);
         this.entry = entry;
 
         RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(entry.buffClass, "name"), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
-        title.setPos((WIDTH - title.width()) / 2f, 3);
+        title.maxWidth(width - 8);
+        title.setPos((width - title.width()) / 2f, 3);
         add(title);
 
         float pos = title.bottom() + 8;
         parameterLabel = PixelScene.renderTextBlock(8);
-        parameterLabel.maxWidth(WIDTH - 8);
+        parameterLabel.maxWidth(width - 8);
         parameterLabel.setPos(4, pos);
         add(parameterLabel);
         pos += 14;
@@ -56,26 +57,26 @@ public class WndCheatBuffParams extends Window {
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
                 (int)PixelScene.uiCamera.zoom * 9);
         input.setMaxLength(16);
-        input.setRect(4, pos, WIDTH - 8, INPUT_HEIGHT);
+        input.setRect(4, pos, width - 8, INPUT_HEIGHT);
         add(input);
         pos += 24;
 
         previousButton = new RedButton(Messages.get(WndCheats.class, "previous")) {
             @Override protected void onClick() { saveCurrent(); selected = Math.max(0, selected - 1); showCurrent(); }
         };
-        previousButton.setRect(4, pos, 68, 18);
+        previousButton.setRect(4, pos, (width - 12) / 2, 18);
         add(previousButton);
 
         nextButton = new RedButton(Messages.get(WndCheats.class, "next")) {
             @Override protected void onClick() { saveCurrent(); selected = Math.min(entry.params.size() - 1, selected + 1); showCurrent(); }
         };
-        nextButton.setRect(78, pos, 68, 18);
+        nextButton.setRect(8 + (width - 12) / 2, pos, (width - 12) / 2, 18);
         add(nextButton);
         pos += 22;
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, pos);
         add(error);
         pos += 12;
@@ -83,21 +84,21 @@ public class WndCheatBuffParams extends Window {
         RedButton apply = new RedButton(Messages.get(WndCheats.class, "apply")) {
             @Override protected void onClick() { applyBuff(); }
         };
-        apply.setRect(4, pos, 68, 18);
+        apply.setRect(4, pos, (width - 12) / 2, 18);
         add(apply);
 
         RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
-        cancel.setRect(78, pos, 68, 18);
+        cancel.setRect(8 + (width - 12) / 2, pos, (width - 12) / 2, 18);
         add(cancel);
 
         for (CheatBuffEntry.ParamSpec spec : entry.params) {
             values.add(spec.defaultValue.toString());
         }
 
-        resize(WIDTH, (int)(pos + 22));
-        input.setRect(4, title.bottom() + 22, WIDTH - 8, INPUT_HEIGHT);
+        resize(width, (int)(pos + 22));
+        input.setRect(4, title.bottom() + 22, width - 8, INPUT_HEIGHT);
         showCurrent();
     }
 
