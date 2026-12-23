@@ -4,8 +4,6 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-
 /**
  * Corruption's normal ally conversion and visuals, but without its HP drain.
  * AllyBuff makes the alignment persistent through save/load.
