@@ -23,12 +23,13 @@ public final class CheatYogFistFactory {
     private static final int SPAWN_RADIUS = 5;
 
     private static final List<Class<? extends YogFist>> FISTS = Arrays.asList(
+            // Spawn the large fist first so it can claim a valid open-space tile.
+            YogFist.RustedFist.class,
             YogFist.BurningFist.class,
             YogFist.SoiledFist.class,
             YogFist.RottingFist.class,
             YogFist.BrightFist.class,
-            YogFist.DarkFist.class,
-            YogFist.RustedFist.class
+            YogFist.DarkFist.class
     );
 
     public static void summonAll() {
