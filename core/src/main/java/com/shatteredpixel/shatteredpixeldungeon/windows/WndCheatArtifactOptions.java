@@ -46,7 +46,7 @@ public class WndCheatArtifactOptions extends Window {
         RenderedTextBlock parameterLabel = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "artifact_level_range", MIN_LEVEL, MAX_LEVEL), 7);
         parameterLabel.maxWidth(WIDTH - 8);
-        parameterLabel.setPos(4, title.bottom() + 5);
+        parameterLabel.setPos(4, title.bottom() + 8);
         add(parameterLabel);
 
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
@@ -54,7 +54,7 @@ public class WndCheatArtifactOptions extends Window {
         input.setMaxLength(3);
         input.setText("0");
         add(input);
-        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
 
         float y = input.bottom() + 5;
 
@@ -91,7 +91,7 @@ public class WndCheatArtifactOptions extends Window {
         add(cancel);
 
         resize(WIDTH, (int) (y + 22));
-        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
