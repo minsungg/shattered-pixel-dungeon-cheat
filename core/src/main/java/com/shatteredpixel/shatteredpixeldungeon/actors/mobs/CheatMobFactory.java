@@ -100,7 +100,7 @@ public final class CheatMobFactory {
         }
     }
 
-    private static Mob create(Class<? extends Mob> mobClass) {
+    public static Mob create(Class<? extends Mob> mobClass) {
         if (mobClass == Statue.class) {
             Statue statue = Reflection.newInstance(Statue.class);
             statue.createWeapon(false);
