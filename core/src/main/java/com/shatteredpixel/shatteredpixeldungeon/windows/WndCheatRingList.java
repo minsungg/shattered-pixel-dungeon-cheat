@@ -16,22 +16,23 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatRingList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 150;
 
     private final ScrollingListPane list = new ScrollingListPane();
 
     public WndCheatRingList() {
         super();
+        width = CheatWindowLayout.width(160);
         add(list);
         list.addTitle(Messages.get(WndCheats.class, "rings"));
         for (CheatRingEntry entry : CheatRingEntry.all()) {
             list.addItem(new RingItem(entry));
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private class RingItem extends ScrollingListPane.ListItem {
