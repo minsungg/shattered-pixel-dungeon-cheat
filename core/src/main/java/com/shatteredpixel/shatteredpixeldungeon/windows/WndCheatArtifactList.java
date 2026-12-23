@@ -16,22 +16,23 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatArtifactList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 150;
 
     private final ScrollingListPane list = new ScrollingListPane();
 
     public WndCheatArtifactList() {
         super();
+        width = CheatWindowLayout.width(160);
         add(list);
         list.addTitle(Messages.get(WndCheats.class, "artifacts"));
         for (CheatArtifactEntry entry : CheatArtifactEntry.all()) {
             list.addItem(new ArtifactItem(entry));
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private class ArtifactItem extends ScrollingListPane.ListItem {
