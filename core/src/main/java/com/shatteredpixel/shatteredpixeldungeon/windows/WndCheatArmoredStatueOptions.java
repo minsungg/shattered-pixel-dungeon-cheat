@@ -53,7 +53,6 @@ public class WndCheatArmoredStatueOptions extends Window {
     private final CheckBox haste;
     private final CheckBox bless;
     private final CheckBox magicImmune;
-    private final CheckBox barrier;
     private final Runnable onSummon;
 
     private static final int[] HP_MULTIPLIERS = {1, 5, 10, 50, 100};
@@ -101,7 +100,6 @@ public class WndCheatArmoredStatueOptions extends Window {
         haste = check("armored_haste", y); y += 18;
         bless = check("armored_bless", y); y += 18;
         magicImmune = check("armored_magic_immune", y); y += 18;
-        barrier = check("armored_barrier", y); y += 20;
 
         status = PixelScene.renderTextBlock(6);
         status.hardlight(0xFFFF4444);
@@ -208,7 +206,6 @@ public class WndCheatArmoredStatueOptions extends Window {
             config.haste = haste.checked();
             config.bless = bless.checked();
             config.magicImmune = magicImmune.checked();
-            config.barrier = barrier.checked();
         } catch (NumberFormatException e) {
             status.text(Messages.get(WndCheats.class, "armored_level_error"));
             return;
