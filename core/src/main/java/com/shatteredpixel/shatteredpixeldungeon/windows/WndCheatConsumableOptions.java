@@ -24,7 +24,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatConsumableOptions extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int MAX_QUANTITY = 999;
 
     private final CheatConsumableEntry entry;
