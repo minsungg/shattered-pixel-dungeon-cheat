@@ -39,7 +39,7 @@ public final class CheatMobFactory {
 
             @Override
             public String prompt() {
-                return "Select a tile to summon the mob.";
+                return Messages.get(WndCheats.class, "mob_select_tile");
             }
         });
     }
