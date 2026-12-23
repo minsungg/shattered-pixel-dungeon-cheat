@@ -20,7 +20,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatBuffList extends WndTabbed {
 
-    private static final int WIDTH = CheatWindowLayout.width(150);
+    private final int width;
     private static final int HEIGHT = 150;
 
     private final ScrollingListPane positive = new ScrollingListPane();
@@ -29,6 +29,7 @@ public class WndCheatBuffList extends WndTabbed {
 
     public WndCheatBuffList() {
         super();
+        width = CheatWindowLayout.width(150);
 
         super.add(positive);
         super.add(neutral);
@@ -69,15 +70,15 @@ public class WndCheatBuffList extends WndTabbed {
             }
         });
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         layoutTabs();
 
         positive.camera = camera;
         neutral.camera = camera;
         negative.camera = camera;
-        positive.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
-        neutral.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
-        negative.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        positive.setRect(4, 4, width - 8, HEIGHT - 29);
+        neutral.setRect(4, 4, width - 8, HEIGHT - 29);
+        negative.setRect(4, 4, width - 8, HEIGHT - 29);
         select(0);
     }
 
