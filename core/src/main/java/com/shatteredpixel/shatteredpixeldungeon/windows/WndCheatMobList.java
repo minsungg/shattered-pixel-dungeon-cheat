@@ -17,7 +17,7 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatMobList extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int HEIGHT = 190;
 
     private final ScrollingListPane list = new ScrollingListPane();
