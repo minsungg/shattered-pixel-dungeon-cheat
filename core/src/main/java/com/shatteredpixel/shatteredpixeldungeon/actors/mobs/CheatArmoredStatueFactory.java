@@ -88,7 +88,7 @@ public final class CheatArmoredStatueFactory {
     private static void summon(Config config, int cell) {
         if (!canSummon() || !validCell(cell) || config == null) return;
         try {
-            ArmoredStatue statue = new ArmoredStatue();
+            CheatArmoredStatue statue = new CheatArmoredStatue();
             // Build real equipment objects and assign them through the protected
             // fields exposed to this package; no reflection into private state.
             Weapon weapon = config.weaponClass == null
