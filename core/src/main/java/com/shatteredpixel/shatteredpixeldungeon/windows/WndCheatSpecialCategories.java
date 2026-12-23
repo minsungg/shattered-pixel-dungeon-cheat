@@ -16,7 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatSpecialCategories extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int ROW_HEIGHT = 20;
 
     public WndCheatSpecialCategories() {
