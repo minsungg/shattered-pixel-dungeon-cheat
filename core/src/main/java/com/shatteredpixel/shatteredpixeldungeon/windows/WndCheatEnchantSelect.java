@@ -22,7 +22,7 @@ public class WndCheatEnchantSelect extends Window {
         void onSelect(int mode, Class<? extends Weapon.Enchantment> enchantClass, String label);
     }
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int HEIGHT = 190;
 
     private final ScrollingListPane list = new ScrollingListPane();
