@@ -25,7 +25,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatArmorOptions extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int MIN_LEVEL = -1000;
     private static final int MAX_LEVEL = 1000;
 
@@ -42,18 +42,19 @@ public class WndCheatArmorOptions extends Window {
 
     public WndCheatArmorOptions(CheatArmorEntry entry) {
         super();
+        width = CheatWindowLayout.width(160);
         this.entry = entry;
 
         RenderedTextBlock title = PixelScene.renderTextBlock(
                 Messages.get(entry.armorClass, "name"), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
+        title.maxWidth(width - 8);
         title.setPos(4, 4);
         add(title);
 
         RenderedTextBlock levelLabel = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "level_range", MIN_LEVEL, MAX_LEVEL), 7);
-        levelLabel.maxWidth(WIDTH - 8);
+        levelLabel.maxWidth(width - 8);
         levelLabel.setPos(4, title.bottom() + 8);
         add(levelLabel);
 
@@ -62,19 +63,19 @@ public class WndCheatArmorOptions extends Window {
         input.setMaxLength(8);
         input.setText("0");
         add(input);
-        input.setRect(4, levelLabel.bottom() + 8, WIDTH - 8, 18);
+        input.setRect(4, levelLabel.bottom() + 8, width - 8, 18);
 
         float y = input.bottom() + 5;
 
         identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
-        identified.setRect(4, y, WIDTH - 8, 18);
+        identified.setRect(4, y, width - 8, 18);
         add(identified);
         y += 22;
 
         cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
-        cursed.setRect(4, y, WIDTH - 8, 18);
+        cursed.setRect(4, y, width - 8, 18);
         add(cursed);
         y += 22;
 
@@ -97,7 +98,7 @@ public class WndCheatArmorOptions extends Window {
                         }));
             }
         };
-        glyphButton.setRect(4, y, WIDTH - 8, 18);
+        glyphButton.setRect(4, y, width - 8, 18);
         add(glyphButton);
         y += 22;
 
@@ -113,13 +114,13 @@ public class WndCheatArmorOptions extends Window {
                 augmentButton.text(Messages.get(WndCheats.class, "augment_selected", Messages.get(WndCheats.class, "augment_" + augment.name().toLowerCase(java.util.Locale.ROOT))));
             }
         };
-        augmentButton.setRect(4, y, WIDTH - 8, 18);
+        augmentButton.setRect(4, y, width - 8, 18);
         add(augmentButton);
         y += 22;
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, y);
         add(error);
         y += 13;
@@ -127,17 +128,17 @@ public class WndCheatArmorOptions extends Window {
         RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveArmor(); }
         };
-        give.setRect(4, y, 74, 18);
+        give.setRect(4, y, (width - 12) / 2, 18);
         add(give);
 
         RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
-        cancel.setRect(82, y, 74, 18);
+        cancel.setRect(8 + (width - 12) / 2, y, (width - 12) / 2, 18);
         add(cancel);
 
-        resize(WIDTH, (int) (y + 22));
-        input.setRect(4, levelLabel.bottom() + 8, WIDTH - 8, 18);
+        resize(width, (int) (y + 22));
+        input.setRect(4, levelLabel.bottom() + 8, width - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
