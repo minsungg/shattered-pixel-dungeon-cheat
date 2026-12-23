@@ -119,7 +119,6 @@ public class WndCheatArmoredStatueOptions extends Window {
         random.setRect(8 + bw, y, bw, 18); add(random);
 
         resize(WIDTH, (int)y + 22);
-        levelInput.setRect(4, levelInput.y, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
         updateLabels();
     }
