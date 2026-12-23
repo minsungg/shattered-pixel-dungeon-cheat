@@ -22,7 +22,7 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatTalents extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 110;
 
     private final ScrollingListPane list = new ScrollingListPane();
@@ -37,6 +37,7 @@ public class WndCheatTalents extends Window {
 
     public WndCheatTalents() {
         super();
+        width = CheatWindowLayout.width(160);
 
         Hero hero = Dungeon.hero;
         // Attach before populating: ScrollPane layout needs its Window camera.
@@ -53,7 +54,7 @@ public class WndCheatTalents extends Window {
                 GameScene.show(new WndCheatTalents());
             }
         };
-        reset.setRect(4, HEIGHT - 22, WIDTH - 8, 18);
+        reset.setRect(4, HEIGHT - 22, width - 8, 18);
         boolean hasBonus = false;
         if (hero != null) {
             for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS; tier++) {
@@ -63,9 +64,9 @@ public class WndCheatTalents extends Window {
         reset.active = hasBonus;
         add(reset);
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        list.setRect(4, 4, width - 8, HEIGHT - 29);
     }
 
     private class TierItem extends ScrollingListPane.ListItem {
