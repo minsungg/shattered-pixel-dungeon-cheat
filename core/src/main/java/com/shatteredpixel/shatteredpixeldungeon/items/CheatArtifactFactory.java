@@ -17,7 +17,7 @@ public final class CheatArtifactFactory {
     private CheatArtifactFactory() {
     }
 
-    public static boolean give(CheatArtifactEntry entry,
+    public static boolean give(CheatArtifactEntry entry, int visibleLevel,
                                boolean identified, boolean cursed) {
         Hero hero = Dungeon.hero;
         if (hero == null || Dungeon.level == null || entry == null) return false;
@@ -27,6 +27,10 @@ public final class CheatArtifactFactory {
 
         Artifact artifact = Reflection.newInstance(entry.artifactClass);
         if (artifact == null) return false;
+
+        // Artifact levels are displayed on a 0-10 scale, while each artifact
+        // may use a different internal level cap.
+        artifact.transferUpgrade(visibleLevel);
 
         if (identified) {
             artifact.identify();
