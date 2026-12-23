@@ -22,7 +22,7 @@ import com.watabou.input.PointerEvent;
 
 public class WndCheatStatInput extends Window {
 
-    private static final int WIDTH = 150;
+    private static final int WIDTH = CheatWindowLayout.width(150);
     private final CheatStatEntry entry;
     private final TextInput input;
     private final RenderedTextBlock error;
