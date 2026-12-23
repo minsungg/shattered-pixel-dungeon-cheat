@@ -210,6 +210,18 @@ public class WndCheats extends WndTabbed {
         summonMobRandom.setRect(4, 44, width - 8, 16);
         sandboxPanel.add(summonMobRandom);
 
+
+        RedButton armoredStatue = new RedButton(Messages.get(WndCheats.class, "armored_statue")) {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatArmoredStatueOptions(new Runnable() {
+                    @Override public void run() { WndCheats.this.hide(); }
+                }));
+            }
+        };
+        armoredStatue.setRect(4, 64, width - 8, 16);
+        sandboxPanel.add(armoredStatue);
+
         super.add(sandboxPanel);
 
         add(new LabeledTab(Messages.get(WndCheats.class, "hero")) {
