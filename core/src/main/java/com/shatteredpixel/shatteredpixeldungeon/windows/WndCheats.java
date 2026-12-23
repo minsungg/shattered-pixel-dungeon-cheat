@@ -252,6 +252,17 @@ public class WndCheats extends WndTabbed {
         summonCorruptedMobs.setRect(4, 104, width - 8, 16);
         sandboxPanel.add(summonCorruptedMobs);
 
+        RedButton summonYogFists = new RedButton(Messages.get(WndCheats.class, "summon_yog_fists")) {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatYogFistList(new Runnable() {
+                    @Override public void run() { WndCheats.this.hide(); }
+                }));
+            }
+        };
+        summonYogFists.setRect(4, 124, width - 8, 16);
+        sandboxPanel.add(summonYogFists);
+
         super.add(sandboxPanel);
 
         add(new LabeledTab(Messages.get(WndCheats.class, "hero")) {
