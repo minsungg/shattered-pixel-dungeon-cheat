@@ -19,6 +19,7 @@ public class CheatTimeFreeze extends Buff {
 
     {
         type = buffType.POSITIVE;
+        revivePersists = true;
     }
 
     @Override
