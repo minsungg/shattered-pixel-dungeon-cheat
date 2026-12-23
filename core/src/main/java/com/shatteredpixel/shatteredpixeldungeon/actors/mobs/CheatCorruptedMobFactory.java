@@ -24,20 +24,20 @@ public final class CheatCorruptedMobFactory {
 
     public static void summon(int requested) {
         if (Dungeon.hero == null || Dungeon.level == null || !Dungeon.hero.isAlive()) {
-            GLog.w(Messages.get(WndCheats.class, "cannot_summon"));
+            GLog.w(Messages.get(WndCheats.class, "corrupted_mob_cannot_summon"));
             return;
         }
 
         int count = Math.max(1, Math.min(MAX_COUNT, requested));
         List<Integer> cells = availableCells();
         if (cells.isEmpty()) {
-            GLog.w(Messages.get(WndCheats.class, "no_tile"));
+            GLog.w(Messages.get(WndCheats.class, "corrupted_mob_no_tile"));
             return;
         }
 
         List<Class<? extends Mob>> mobTypes = CheatMobEntry.all();
         if (mobTypes.isEmpty()) {
-            GLog.w(Messages.get(WndCheats.class, "no_mob"));
+            GLog.w(Messages.get(WndCheats.class, "corrupted_mob_no_mob"));
             return;
         }
 
@@ -69,11 +69,11 @@ public final class CheatCorruptedMobFactory {
         Dungeon.observe();
 
         if (summoned == 0) {
-            GLog.w(Messages.get(WndCheats.class, "failed"));
+            GLog.w(Messages.get(WndCheats.class, "corrupted_mob_failed"));
         } else if (summoned < count) {
-            GLog.i(Messages.get(WndCheats.class, "partial", summoned, count));
+            GLog.i(Messages.get(WndCheats.class, "corrupted_mob_partial", summoned, count));
         } else {
-            GLog.p(Messages.get(WndCheats.class, "summoned", summoned));
+            GLog.p(Messages.get(WndCheats.class, "corrupted_mob_summoned", summoned));
         }
     }
 
