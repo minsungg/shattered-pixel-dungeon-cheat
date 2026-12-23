@@ -22,7 +22,7 @@ import com.watabou.noosa.TextInput;
 
 public class WndCheatArtifactOptions extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int MIN_LEVEL = 0;
     private static final int MAX_LEVEL = 10;
 
