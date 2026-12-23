@@ -193,7 +193,9 @@ public class WndCheats extends WndTabbed {
         RedButton summonMob = new RedButton(Messages.get(WndCheats.class, "summon_mob")) {
             @Override
             protected void onClick() {
-                GameScene.show(new WndCheatMobList(false));
+                GameScene.show(new WndCheatMobList(false, new Runnable() {
+                    @Override public void run() { WndCheats.this.hide(); }
+                }));
             }
         };
         summonMob.setRect(4, 24, width - 8, 16);
