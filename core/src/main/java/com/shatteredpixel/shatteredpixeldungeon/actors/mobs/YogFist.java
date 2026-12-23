@@ -93,6 +93,7 @@ public abstract class YogFist extends Mob {
 		state = HUNTING;
 		EXP = 0;
 		lootChance = 0;
+		properties.remove(Property.BOSS);
 	}
 
 	/** Basic single-target attack used by cheat allies instead of boss-specific patterns. */
@@ -247,6 +248,7 @@ public abstract class YogFist extends Mob {
 			alignment = Alignment.ALLY;
 			EXP = 0;
 			lootChance = 0;
+			properties.remove(Property.BOSS);
 		}
 	}
 
