@@ -22,7 +22,7 @@ import com.watabou.noosa.TextInput;
 
 public class WndCheatArtifactOptions extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int MIN_LEVEL = 0;
     private static final int MAX_LEVEL = 10;
 
@@ -34,18 +34,19 @@ public class WndCheatArtifactOptions extends Window {
 
     public WndCheatArtifactOptions(CheatArtifactEntry entry) {
         super();
+        width = CheatWindowLayout.width(160);
         this.entry = entry;
 
         RenderedTextBlock title = PixelScene.renderTextBlock(
                 Messages.get(entry.artifactClass, "name"), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
+        title.maxWidth(width - 8);
         title.setPos(4, 4);
         add(title);
 
         RenderedTextBlock parameterLabel = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "artifact_level_range", MIN_LEVEL, MAX_LEVEL), 7);
-        parameterLabel.maxWidth(WIDTH - 8);
+        parameterLabel.maxWidth(width - 8);
         parameterLabel.setPos(4, title.bottom() + 8);
         add(parameterLabel);
 
@@ -54,30 +55,30 @@ public class WndCheatArtifactOptions extends Window {
         input.setMaxLength(3);
         input.setText("0");
         add(input);
-        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
+        input.setRect(4, parameterLabel.bottom() + 8, width - 8, 18);
 
         float y = input.bottom() + 5;
 
         identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
-        identified.setRect(4, y, WIDTH - 8, 18);
+        identified.setRect(4, y, width - 8, 18);
         add(identified);
         y += 22;
 
         cursed = new CheckBox(Messages.get(WndCheats.class, "cursed"));
         cursed.checked(false);
-        cursed.setRect(4, y, WIDTH - 8, 18);
+        cursed.setRect(4, y, width - 8, 18);
         add(cursed);
         y += 22;
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, y);
         add(error);
         y += 13;
 
-        int buttonWidth = (WIDTH - 12) / 2;
+        int buttonWidth = (width - 12) / 2;
         RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveArtifact(); }
         };
@@ -90,8 +91,8 @@ public class WndCheatArtifactOptions extends Window {
         cancel.setRect(8 + buttonWidth, y, buttonWidth, 18);
         add(cancel);
 
-        resize(WIDTH, (int) (y + 22));
-        input.setRect(4, parameterLabel.bottom() + 8, WIDTH - 8, 18);
+        resize(width, (int) (y + 22));
+        input.setRect(4, parameterLabel.bottom() + 8, width - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
