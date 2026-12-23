@@ -490,7 +490,7 @@ public class YogDzewa extends Mob {
 
 	private YogFist findFist(){
 		for ( Char c : Actor.chars() ){
-			if (c instanceof YogFist){
+			if (c instanceof YogFist && !((YogFist)c).isCheatAlly()){
 				return (YogFist) c;
 			}
 		}
