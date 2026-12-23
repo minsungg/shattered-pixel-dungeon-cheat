@@ -25,7 +25,7 @@ import java.util.List;
 
 public class WndCheatArmoredStatueOptions extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(168);
+    private final int width;
     private static final int HEIGHT = 220;
 
     private final CheatArmoredStatueFactory.Config config = new CheatArmoredStatueFactory.Config();
@@ -59,41 +59,42 @@ public class WndCheatArmoredStatueOptions extends Window {
 
     public WndCheatArmoredStatueOptions(Runnable onSummon) {
         super();
+        width = CheatWindowLayout.width(168);
         this.onSummon = onSummon;
         float y = 4;
 
         RenderedTextBlock title = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "armored_statue_options"), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
+        title.maxWidth(width - 8);
         title.setPos(4, y);
         add(title);
         y = title.bottom() + 5;
 
-        weaponButton = button(Messages.get(WndCheats.class, "armored_weapon_random"), 4, y, WIDTH - 8, 18,
+        weaponButton = button(Messages.get(WndCheats.class, "armored_weapon_random"), 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { cycleWeapon(); }});
         y += 20;
-        armorButton = button(Messages.get(WndCheats.class, "armored_armor_random"), 4, y, WIDTH - 8, 18,
+        armorButton = button(Messages.get(WndCheats.class, "armored_armor_random"), 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { cycleArmor(); }});
         y += 20;
-        levelTargetButton = button("", 4, y, WIDTH - 8, 18,
+        levelTargetButton = button("", 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { switchLevelTarget(); }});
         y += 20;
         levelInputY = y;
         levelInput = input("99", y); y += 20;
 
-        enchantButton = button("", 4, y, WIDTH - 8, 18,
+        enchantButton = button("", 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { enchantIndex = 1 - enchantIndex; updateLabels(); }});
         y += 20;
 
-        glyphButton = button("", 4, y, WIDTH - 8, 18,
+        glyphButton = button("", 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { glyphIndex = 1 - glyphIndex; updateLabels(); }});
         y += 20;
 
-        hpButton = button("", 4, y, WIDTH - 8, 18,
+        hpButton = button("", 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { hpIndex = (hpIndex + 1) % HP_MULTIPLIERS.length; updateLabels(); }});
         y += 20;
-        alignmentButton = button("", 4, y, WIDTH - 8, 18,
+        alignmentButton = button("", 4, y, width - 8, 18,
                 new Runnable() { @Override public void run() { alignmentIndex = 1 - alignmentIndex; updateLabels(); }});
         y += 20;
 
@@ -103,12 +104,12 @@ public class WndCheatArmoredStatueOptions extends Window {
 
         status = PixelScene.renderTextBlock(6);
         status.hardlight(0xFFFF4444);
-        status.maxWidth(WIDTH - 8);
+        status.maxWidth(width - 8);
         status.setPos(4, y);
         add(status);
         y += 13;
 
-        int bw = (WIDTH - 12) / 2;
+        int bw = (width - 12) / 2;
         RedButton summon = new RedButton(Messages.get(WndCheats.class, "armored_summon_tile")) {
             @Override protected void onClick() { summon(false); }
         };
@@ -118,8 +119,8 @@ public class WndCheatArmoredStatueOptions extends Window {
         };
         random.setRect(8 + bw, y, bw, 18); add(random);
 
-        resize(WIDTH, (int)y + 22);
-        levelInput.setRect(4, levelInputY, WIDTH - 8, 18);
+        resize(width, (int)y + 22);
+        levelInput.setRect(4, levelInputY, width - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
         updateLabels();
     }
@@ -138,7 +139,7 @@ public class WndCheatArmoredStatueOptions extends Window {
         input.setMaxLength(3);
         input.setText(value);
         add(input);
-        input.setRect(4, y, WIDTH - 8, 18);
+        input.setRect(4, y, width - 8, 18);
         return input;
     }
 
@@ -153,7 +154,7 @@ public class WndCheatArmoredStatueOptions extends Window {
 
     private CheckBox check(String key, float y) {
         CheckBox box = new CheckBox(Messages.get(WndCheats.class, key));
-        box.setRect(4, y, WIDTH - 8, 16);
+        box.setRect(4, y, width - 8, 16);
         add(box);
         return box;
     }
