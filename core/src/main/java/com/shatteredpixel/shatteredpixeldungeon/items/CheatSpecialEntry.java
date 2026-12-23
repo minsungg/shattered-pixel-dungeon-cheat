@@ -97,7 +97,7 @@ public final class CheatSpecialEntry {
     // are crafting materials, not generated trinket choices.
     private static final List<Class<? extends Item>> OTHER = immutable(
             Amulet.class, Ankh.class, ArcaneResin.class, BrokenSeal.class,
-            Dewdrop.class, EnergyCrystal.class, Gold.class, Honeypot.class,
+            CheatHourglass.class, Dewdrop.class, EnergyCrystal.class, Gold.class, Honeypot.class,
             KingsCrown.class, LiquidMetal.class, Stylus.class, TengusMask.class,
             Torch.class, Waterskin.class, TrinketCatalyst.class, WondrousResin.class
     );
