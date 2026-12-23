@@ -23,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerability;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatWeaponEntry;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatTeleporter;
+import com.shatteredpixel.shatteredpixeldungeon.items.CheatHourglass;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -190,6 +191,24 @@ public class WndCheats extends WndTabbed {
         giveTeleportItem.setRect(4, 4, width - 8, 16);
         sandboxPanel.add(giveTeleportItem);
 
+        RedButton giveTimeFreezeItem = new RedButton(Messages.get(WndCheats.class, "give_time_freeze_item")) {
+            @Override
+            protected void onClick() {
+                if (Dungeon.hero.belongings.getItem(CheatHourglass.class) != null) {
+                    GLog.i(Messages.get(WndCheats.class, "time_freeze_item_already_have"));
+                    return;
+                }
+
+                CheatHourglass item = new CheatHourglass();
+                if (!item.collect()) {
+                    Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+                }
+                GLog.p(Messages.get(WndCheats.class, "time_freeze_item_given"));
+            }
+        };
+        giveTimeFreezeItem.setRect(4, 24, width - 8, 16);
+        sandboxPanel.add(giveTimeFreezeItem);
+
         RedButton summonMob = new RedButton(Messages.get(WndCheats.class, "summon_mob")) {
             @Override
             protected void onClick() {
@@ -198,7 +217,7 @@ public class WndCheats extends WndTabbed {
                 }));
             }
         };
-        summonMob.setRect(4, 24, width - 8, 16);
+        summonMob.setRect(4, 44, width - 8, 16);
         sandboxPanel.add(summonMob);
 
         RedButton summonMobRandom = new RedButton(Messages.get(WndCheats.class, "summon_mob_random")) {
@@ -207,7 +226,7 @@ public class WndCheats extends WndTabbed {
                 GameScene.show(new WndCheatMobList(true));
             }
         };
-        summonMobRandom.setRect(4, 44, width - 8, 16);
+        summonMobRandom.setRect(4, 64, width - 8, 16);
         sandboxPanel.add(summonMobRandom);
 
 
@@ -219,7 +238,7 @@ public class WndCheats extends WndTabbed {
                 }));
             }
         };
-        armoredStatue.setRect(4, 64, width - 8, 16);
+        armoredStatue.setRect(4, 84, width - 8, 16);
         sandboxPanel.add(armoredStatue);
 
         super.add(sandboxPanel);
