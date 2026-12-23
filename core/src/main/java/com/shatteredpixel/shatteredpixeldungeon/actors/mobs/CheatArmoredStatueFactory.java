@@ -6,7 +6,6 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
@@ -37,7 +36,6 @@ public final class CheatArmoredStatueFactory {
         public boolean haste;
         public boolean bless;
         public boolean magicImmune;
-        public boolean barrier;
     }
 
     private CheatArmoredStatueFactory() {}
@@ -127,7 +125,6 @@ public final class CheatArmoredStatueFactory {
             if (config.haste) Buff.prolong(statue, Haste.class, 999999f);
             if (config.bless) Buff.prolong(statue, Bless.class, 999999f);
             if (config.magicImmune) Buff.prolong(statue, MagicImmune.class, 999999f);
-            if (config.barrier) Buff.affect(statue, Barrier.class).setShield(999999);
 
             statue.pos = cell;
             statue.state = statue.WANDERING;
