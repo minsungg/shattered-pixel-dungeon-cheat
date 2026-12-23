@@ -38,6 +38,7 @@ public class WndCheatArmoredStatueOptions extends Window {
     private int enchantIndex = 1;
     private int glyphIndex = 1;
     private final TextInput levelInput;
+    private final float levelInputY;
     private final RedButton levelTargetButton;
     private String weaponLevelValue = "99";
     private String armorLevelValue = "99";
@@ -79,6 +80,7 @@ public class WndCheatArmoredStatueOptions extends Window {
         levelTargetButton = button("", 4, y, WIDTH - 8, 18,
                 new Runnable() { @Override public void run() { switchLevelTarget(); }});
         y += 20;
+        levelInputY = y;
         levelInput = input("99", y); y += 20;
 
         enchantButton = button("", 4, y, WIDTH - 8, 18,
@@ -119,6 +121,7 @@ public class WndCheatArmoredStatueOptions extends Window {
         random.setRect(8 + bw, y, bw, 18); add(random);
 
         resize(WIDTH, (int)y + 22);
+        levelInput.setRect(4, levelInputY, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
         updateLabels();
     }
