@@ -22,7 +22,7 @@ public class WndCheatGlyphSelect extends Window {
         void onSelect(int mode, Class<? extends Armor.Glyph> glyphClass, String label);
     }
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 190;
 
     private final ScrollingListPane list = new ScrollingListPane();
@@ -30,6 +30,7 @@ public class WndCheatGlyphSelect extends Window {
 
     public WndCheatGlyphSelect(Selection selection) {
         super();
+        width = CheatWindowLayout.width(160);
         this.selection = selection;
         add(list);
 
@@ -43,9 +44,9 @@ public class WndCheatGlyphSelect extends Window {
         addOption(Messages.get(WndCheats.class, "random_curse"), 2, null);
         addClasses(Armor.Glyph.curses);
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private void addTitle(String title) {
