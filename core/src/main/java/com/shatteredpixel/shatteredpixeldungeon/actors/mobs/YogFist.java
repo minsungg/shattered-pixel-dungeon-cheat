@@ -117,7 +117,17 @@ public abstract class YogFist extends Mob {
 	@Override
 	protected boolean act() {
 		if (paralysed <= 0 && rangedCooldown > 0) rangedCooldown--;
-		if (cheatAlly) return super.act();
+		if (cheatAlly) {
+			Char visibleEnemy = chooseEnemy();
+			boolean enemyInFOV = visibleEnemy != null && visibleEnemy.isAlive()
+					&& fieldOfView != null && fieldOfView[visibleEnemy.pos]
+					&& visibleEnemy.invisible <= 0;
+			if (!enemyInFOV && Dungeon.hero != null
+					&& Dungeon.level.distance(pos, Dungeon.hero.pos) > 2) {
+				beckon(Dungeon.hero.pos);
+			}
+			return super.act();
+		}
 
 		if (Dungeon.hero.invisible <= 0 && state == WANDERING){
 			beckon(Dungeon.hero.pos);
