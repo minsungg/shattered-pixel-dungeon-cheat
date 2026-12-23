@@ -16,11 +16,12 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatConsumableCategories extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 114;
 
     public WndCheatConsumableCategories() {
         super();
+        width = CheatWindowLayout.width(160);
         CheatConsumableEntry.Category[] categories = CheatConsumableEntry.Category.values();
 
         for (int i = 0; i < categories.length; i++) {
@@ -31,10 +32,10 @@ public class WndCheatConsumableCategories extends Window {
                     GameScene.show(new WndCheatConsumableList(category));
                 }
             };
-            button.setRect(4, 4 + i * 22, WIDTH - 8, 18);
+            button.setRect(4, 4 + i * 22, width - 8, 18);
             add(button);
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
     }
 }
