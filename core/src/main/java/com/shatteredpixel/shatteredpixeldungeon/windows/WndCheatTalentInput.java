@@ -24,7 +24,7 @@ import com.watabou.input.PointerEvent;
 
 public class WndCheatTalentInput extends Window {
 
-    private static final int WIDTH = 150;
+    private static final int WIDTH = CheatWindowLayout.width(150);
     private final int tier;
     private TextInput input;
     private RenderedTextBlock error;
