@@ -24,7 +24,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatConsumableOptions extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int MAX_QUANTITY = 999;
 
     private final CheatConsumableEntry entry;
@@ -36,6 +36,7 @@ public class WndCheatConsumableOptions extends Window {
 
     public WndCheatConsumableOptions(CheatConsumableEntry entry) {
         super();
+        width = CheatWindowLayout.width(160);
         this.entry = entry;
 
         Item prototype = Reflection.newInstance(entry.itemClass);
@@ -44,7 +45,7 @@ public class WndCheatConsumableOptions extends Window {
         RenderedTextBlock title = PixelScene.renderTextBlock(
                 Messages.get(entry.itemClass, "name"), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
+        title.maxWidth(width - 8);
         title.setPos(4, 4);
         add(title);
 
@@ -52,7 +53,7 @@ public class WndCheatConsumableOptions extends Window {
         if (stackable) {
             RenderedTextBlock quantityLabel = PixelScene.renderTextBlock(
                     Messages.get(WndCheats.class, "quantity_range", 1, MAX_QUANTITY), 7);
-            quantityLabel.maxWidth(WIDTH - 8);
+            quantityLabel.maxWidth(width - 8);
             quantityLabel.setPos(4, y);
             add(quantityLabel);
             y = quantityLabel.bottom() + 8;
@@ -65,7 +66,7 @@ public class WndCheatConsumableOptions extends Window {
             input.setText("1");
             add(input);
             inputY = y;
-            input.setRect(4, inputY, WIDTH - 8, 18);
+            input.setRect(4, inputY, width - 8, 18);
             y = input.bottom() + 5;
         } else {
             input = null;
@@ -73,13 +74,13 @@ public class WndCheatConsumableOptions extends Window {
 
         identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
-        identified.setRect(4, y, WIDTH - 8, 18);
+        identified.setRect(4, y, width - 8, 18);
         add(identified);
         y += 22;
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, y);
         add(error);
         y += 13;
@@ -87,18 +88,18 @@ public class WndCheatConsumableOptions extends Window {
         RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveItem(); }
         };
-        give.setRect(4, y, 74, 18);
+        give.setRect(4, y, (width - 12) / 2, 18);
         add(give);
 
         RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
-        cancel.setRect(82, y, 74, 18);
+        cancel.setRect(8 + (width - 12) / 2, y, (width - 12) / 2, 18);
         add(cancel);
 
-        resize(WIDTH, (int) (y + 22));
+        resize(width, (int) (y + 22));
         if (stackable) {
-            input.setRect(4, inputY, WIDTH - 8, 18);
+            input.setRect(4, inputY, width - 8, 18);
             PointerEvent.clearKeyboardThisPress = false;
         }
     }
