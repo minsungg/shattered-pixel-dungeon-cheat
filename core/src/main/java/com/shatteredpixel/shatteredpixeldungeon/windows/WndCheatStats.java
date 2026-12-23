@@ -21,7 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatStats extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int HEIGHT = 166;
     private final ScrollingListPane list = new ScrollingListPane();
 
