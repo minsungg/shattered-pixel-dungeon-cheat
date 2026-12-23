@@ -24,7 +24,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatWandOptions extends Window {
 
-    private static final int WIDTH = 160;
+    private static final int WIDTH = CheatWindowLayout.width(160);
     private static final int MIN_LEVEL = -2;
     private static final int MAX_LEVEL = 1000;
 
