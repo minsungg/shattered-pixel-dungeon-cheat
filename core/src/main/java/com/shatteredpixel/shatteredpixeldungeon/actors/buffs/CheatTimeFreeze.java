@@ -23,6 +23,16 @@ public class CheatTimeFreeze extends Buff {
     }
 
     @Override
+    public boolean act() {
+        // Never let the normal one-shot Buff.act() remove this buff. Keep its
+        // scheduler entry behind the frozen hero without advancing dungeon time.
+        if (target != null) {
+            postpone(Math.max(1f, target.cooldown()));
+        }
+        return true;
+    }
+
+    @Override
     public int icon() {
         return BuffIndicator.TIME;
     }
