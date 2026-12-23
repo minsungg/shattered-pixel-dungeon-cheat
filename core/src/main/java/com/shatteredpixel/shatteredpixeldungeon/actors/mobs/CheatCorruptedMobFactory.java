@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatCorruption;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndCheats;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Random;
@@ -23,7 +24,7 @@ public final class CheatCorruptedMobFactory {
 
     public static void summon(int requested) {
         if (Dungeon.hero == null || Dungeon.level == null || !Dungeon.hero.isAlive()) {
-            GLog.w(Messages.get(CheatCorruptedMobFactory.class, "cannot_summon"));
+            GLog.w(Messages.get(WndCheats.class, "cannot_summon"));
             return;
         }
 
@@ -42,7 +43,7 @@ public final class CheatCorruptedMobFactory {
 
         int summoned = 0;
         while (summoned < count && !cells.isEmpty()) {
-            int cell = cells.remove(Random.index(cells.size()));
+            int cell = cells.remove(Random.Int(cells.size()));
             Class<? extends Mob> mobType = Random.element(mobTypes);
 
             try {
