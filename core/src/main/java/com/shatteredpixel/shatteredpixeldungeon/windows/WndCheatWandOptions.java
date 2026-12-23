@@ -67,13 +67,13 @@ public class WndCheatWandOptions extends Window {
         RedButton levelButton = new RedButton(Messages.get(WndCheats.class, "level")) {
             @Override protected void onClick() { switchParameter(false); }
         };
-        levelButton.setRect(4, y, 72, 18);
+        levelButton.setRect(4, y, (width - 12) / 2, 18);
         add(levelButton);
 
         RedButton chargesButton = new RedButton(Messages.get(WndCheats.class, "charges")) {
             @Override protected void onClick() { switchParameter(true); }
         };
-        chargesButton.setRect(80, y, 76, 18);
+        chargesButton.setRect(8 + (width - 12) / 2, y, (width - 12) / 2, 18);
         add(chargesButton);
         y += 22;
 
