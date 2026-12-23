@@ -81,6 +81,32 @@ public abstract class YogFist extends Mob {
 	}
 
 	private float rangedCooldown;
+	private boolean cheatAlly = false;
+
+	public boolean isCheatAlly() {
+		return cheatAlly;
+	}
+
+	public void markCheatAlly() {
+		cheatAlly = true;
+		alignment = Alignment.ALLY;
+		state = HUNTING;
+		EXP = 0;
+		lootChance = 0;
+	}
+
+	/** Basic single-target attack used by cheat allies instead of boss-specific patterns. */
+	protected final void cheatZap() {
+		spend(1f);
+		Char target = enemy;
+		if (target == null || !target.isAlive()) return;
+		if (hit(this, target, true)) {
+			target.damage(damageRoll(), this);
+		} else if (target.sprite != null) {
+			target.sprite.showStatus(CharSprite.NEUTRAL, target.defenseVerb());
+		}
+	}
+
 	protected boolean canRangedInMelee = true;
 
 	protected void incrementRangedCooldown(){
@@ -89,6 +115,7 @@ public abstract class YogFist extends Mob {
 
 	@Override
 	protected boolean act() {
+		if (cheatAlly) return super.act();
 		if (paralysed <= 0 && rangedCooldown > 0) rangedCooldown--;
 
 		if (Dungeon.hero.invisible <= 0 && state == WANDERING){
@@ -112,12 +139,14 @@ public abstract class YogFist extends Mob {
 	private boolean invulnWarned = false;
 
 	protected boolean isNearYog(){
+		if (cheatAlly || Dungeon.level == null) return false;
 		int yogPos = Dungeon.level.exit() + 3*Dungeon.level.width();
 		return Dungeon.level.distance(pos, yogPos) <= 4;
 	}
 
 	@Override
 	public boolean isInvulnerable(Class effect) {
+		if (cheatAlly) return super.isInvulnerable(effect);
 		if (isNearYog() && !invulnWarned){
 			invulnWarned = true;
 			GLog.w(Messages.get(this, "invuln_warn"));
@@ -151,7 +180,7 @@ public abstract class YogFist extends Mob {
 		super.damage(dmg, src);
 		int dmgTaken = preHP - HP;
 
-		LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
+		LockedFloor lock = !cheatAlly && Dungeon.hero != null ? Dungeon.hero.buff(LockedFloor.class) : null;
 		if (dmgTaken > 0 && lock != null && !isImmune(src.getClass()) && !isInvulnerable(src.getClass())){
 			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES))   lock.addTime(dmgTaken/4f);
 			else                                                    lock.addTime(dmgTaken/2f);
@@ -161,6 +190,7 @@ public abstract class YogFist extends Mob {
 	@Override
 	public void die(Object cause) {
 		super.die(cause);
+		if (cheatAlly) return;
 		for ( Char c : Actor.chars() ){
 			if (c instanceof YogDzewa){
 				((YogDzewa) c).processFistDeath();
@@ -205,12 +235,19 @@ public abstract class YogFist extends Mob {
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(RANGED_COOLDOWN, rangedCooldown);
+		bundle.put("cheat_ally", cheatAlly);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		rangedCooldown = bundle.getFloat(RANGED_COOLDOWN);
+		cheatAlly = bundle.getBoolean("cheat_ally");
+		if (cheatAlly) {
+			alignment = Alignment.ALLY;
+			EXP = 0;
+			lootChance = 0;
+		}
 	}
 
 	public static class BurningFist extends YogFist {
@@ -225,6 +262,7 @@ public abstract class YogFist extends Mob {
 		public boolean act() {
 
 			boolean result = super.act();
+			if (isCheatAlly()) return result;
 
 			if (Dungeon.level.map[pos] == Terrain.WATER){
 				Level.set( pos, Terrain.EMPTY);
@@ -256,6 +294,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 
 			if (Dungeon.level.map[enemy.pos] == Terrain.WATER){
@@ -296,6 +335,7 @@ public abstract class YogFist extends Mob {
 		public boolean act() {
 
 			boolean result = super.act();
+			if (isCheatAlly()) return result;
 
 			//1.33 grass tiles on average
 			int furrowedTiles = Random.chances(new float[]{0, 2, 1});
@@ -358,6 +398,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 
 			Invisibility.dispel(this);
@@ -406,6 +447,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected boolean act() {
+			if (isCheatAlly()) return super.act();
 			//ensures toxic gas acts at the appropriate time when added
 			GameScene.add(Blob.seed(pos, 0, ToxicGas.class));
 
@@ -441,6 +483,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 			GameScene.add(Blob.seed(enemy.pos, 100, ToxicGas.class));
 		}
@@ -492,6 +535,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 			Buff.affect(enemy, Cripple.class, 4f);
 		}
@@ -518,6 +562,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 
 			Invisibility.dispel(this);
@@ -542,6 +587,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		public void damage(int dmg, Object src) {
+			if (isCheatAlly()) { super.damage(dmg, src); return; }
 			int beforeHP = HP;
 			super.damage(dmg, src);
 			if (isAlive() && beforeHP > HT/2 && HP <= HT/2){
@@ -584,6 +630,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		protected void zap() {
+			if (isCheatAlly()) { cheatZap(); return; }
 			spend( 1f );
 
 			Invisibility.dispel(this);
@@ -612,6 +659,7 @@ public abstract class YogFist extends Mob {
 
 		@Override
 		public void damage(int dmg, Object src) {
+			if (isCheatAlly()) { super.damage(dmg, src); return; }
 			int beforeHP = HP;
 			super.damage(dmg, src);
 			if (isAlive() && beforeHP > HT/2 && HP <= HT/2){
