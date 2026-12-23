@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WndCheatBuffParams extends Window {
-    private static final int WIDTH = 150;
+    private static final int WIDTH = CheatWindowLayout.width(150);
     private static final int INPUT_HEIGHT = 18;
 
     private final CheatBuffEntry entry;
