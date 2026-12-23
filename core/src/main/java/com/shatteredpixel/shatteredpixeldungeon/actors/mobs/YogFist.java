@@ -116,8 +116,8 @@ public abstract class YogFist extends Mob {
 
 	@Override
 	protected boolean act() {
-		if (cheatAlly) return super.act();
 		if (paralysed <= 0 && rangedCooldown > 0) rangedCooldown--;
+		if (cheatAlly) return super.act();
 
 		if (Dungeon.hero.invisible <= 0 && state == WANDERING){
 			beckon(Dungeon.hero.pos);
