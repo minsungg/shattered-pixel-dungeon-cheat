@@ -16,13 +16,14 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatSpecialList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 190;
 
     private final ScrollingListPane list = new ScrollingListPane();
 
     public WndCheatSpecialList(CheatSpecialEntry.Category category) {
         super();
+        width = CheatWindowLayout.width(160);
 
         add(list);
         list.addTitle(Messages.get(WndCheats.class, "category_" + category.name().toLowerCase(java.util.Locale.ROOT)));
@@ -30,9 +31,9 @@ public class WndCheatSpecialList extends Window {
             list.addItem(new SpecialItem(entry));
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private class SpecialItem extends ScrollingListPane.ListItem {
