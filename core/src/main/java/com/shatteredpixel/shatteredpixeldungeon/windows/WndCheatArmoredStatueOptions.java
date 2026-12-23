@@ -37,8 +37,11 @@ public class WndCheatArmoredStatueOptions extends Window {
     private int alignmentIndex;
     private int enchantIndex = 1;
     private int glyphIndex = 1;
-    private final TextInput weaponLevel;
-    private final TextInput armorLevel;
+    private final TextInput levelInput;
+    private final RedButton levelTargetButton;
+    private String weaponLevelValue = "99";
+    private String armorLevelValue = "99";
+    private boolean editingWeaponLevel = true;
     private final RenderedTextBlock status;
     private final RedButton weaponButton;
     private final RedButton armorButton;
@@ -70,16 +73,17 @@ public class WndCheatArmoredStatueOptions extends Window {
         weaponButton = button(Messages.get(WndCheats.class, "armored_weapon_random"), 4, y, WIDTH - 8, 18,
                 new Runnable() { @Override public void run() { cycleWeapon(); }});
         y += 20;
-        weaponLevel = input("99", y); y += 20;
+        armorButton = button(Messages.get(WndCheats.class, "armored_armor_random"), 4, y, WIDTH - 8, 18,
+                new Runnable() { @Override public void run() { cycleArmor(); }});
+        y += 20;
+        levelTargetButton = button("", 4, y, WIDTH - 8, 18,
+                new Runnable() { @Override public void run() { switchLevelTarget(); }});
+        y += 20;
+        levelInput = input("99", y); y += 20;
 
         enchantButton = button("", 4, y, WIDTH - 8, 18,
                 new Runnable() { @Override public void run() { enchantIndex = 1 - enchantIndex; updateLabels(); }});
         y += 20;
-
-        armorButton = button(Messages.get(WndCheats.class, "armored_armor_random"), 4, y, WIDTH - 8, 18,
-                new Runnable() { @Override public void run() { cycleArmor(); }});
-        y += 20;
-        armorLevel = input("99", y); y += 20;
 
         glyphButton = button("", 4, y, WIDTH - 8, 18,
                 new Runnable() { @Override public void run() { glyphIndex = 1 - glyphIndex; updateLabels(); }});
@@ -115,9 +119,16 @@ public class WndCheatArmoredStatueOptions extends Window {
         random.setRect(8 + bw, y, bw, 18); add(random);
 
         resize(WIDTH, (int)y + 22);
-        weaponLevel.setRect(4, weaponLevel.y, WIDTH - 8, 18);
-        armorLevel.setRect(4, armorLevel.y, WIDTH - 8, 18);
+        levelInput.setRect(4, levelInput.y, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
+        updateLabels();
+    }
+
+    private void switchLevelTarget() {
+        if (editingWeaponLevel) weaponLevelValue = levelInput.getText();
+        else armorLevelValue = levelInput.getText();
+        editingWeaponLevel = !editingWeaponLevel;
+        levelInput.setText(editingWeaponLevel ? weaponLevelValue : armorLevelValue);
         updateLabels();
     }
 
@@ -171,11 +182,15 @@ public class WndCheatArmoredStatueOptions extends Window {
         hpButton.text(Messages.get(WndCheats.class, "armored_hp", HP_MULTIPLIERS[hpIndex]));
         alignmentButton.text(Messages.get(WndCheats.class,
                 alignmentIndex == 0 ? "armored_alignment_enemy" : "armored_alignment_ally"));
+        levelTargetButton.text(Messages.get(WndCheats.class,
+                editingWeaponLevel ? "armored_edit_weapon_level" : "armored_edit_armor_level"));
     }
 
     private void summon(boolean random) {
-        String wl = weaponLevel.getText().trim();
-        String al = armorLevel.getText().trim();
+        if (editingWeaponLevel) weaponLevelValue = levelInput.getText();
+        else armorLevelValue = levelInput.getText();
+        String wl = weaponLevelValue.trim();
+        String al = armorLevelValue.trim();
         try {
             if (!wl.matches("\\d+") || !al.matches("\\d+")) throw new NumberFormatException();
             int w = Integer.parseInt(wl), a = Integer.parseInt(al);
