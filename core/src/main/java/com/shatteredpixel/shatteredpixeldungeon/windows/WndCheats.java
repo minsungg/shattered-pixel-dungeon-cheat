@@ -40,7 +40,7 @@ public class WndCheats extends WndTabbed {
     public WndCheats() {
         super();
 
-        int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
+        int width = CheatWindowLayout.width(PixelScene.landscape() ? WIDTH_L : WIDTH_P);
 
         Component characterPanel = new Component();
         characterPanel.setSize(width, HEIGHT);
