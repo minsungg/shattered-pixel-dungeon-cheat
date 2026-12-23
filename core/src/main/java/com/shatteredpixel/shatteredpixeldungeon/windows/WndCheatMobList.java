@@ -22,10 +22,16 @@ public class WndCheatMobList extends Window {
 
     private final ScrollingListPane list = new ScrollingListPane();
     private final boolean randomPosition;
+    private final Runnable onMobSelected;
 
     public WndCheatMobList(boolean randomPosition) {
+        this(randomPosition, null);
+    }
+
+    public WndCheatMobList(boolean randomPosition, Runnable onMobSelected) {
         super();
         this.randomPosition = randomPosition;
+        this.onMobSelected = onMobSelected;
 
         add(list);
         list.addTitle(randomPosition ? Messages.get(WndCheats.class, "summon_mob_random") : Messages.get(WndCheats.class, "summon_mob"));
@@ -64,6 +70,7 @@ public class WndCheatMobList extends Window {
         public boolean onClick(float x, float y) {
             if (!inside(x, y)) return false;
             WndCheatMobList.this.hide();
+            if (onMobSelected != null) onMobSelected.run();
             if (randomPosition) {
                 CheatMobFactory.summonRandom(mobClass);
             } else {
