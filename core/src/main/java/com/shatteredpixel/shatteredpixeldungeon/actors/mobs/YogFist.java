@@ -118,6 +118,12 @@ public abstract class YogFist extends Mob {
 	protected boolean act() {
 		if (paralysed <= 0 && rangedCooldown > 0) rangedCooldown--;
 		if (cheatAlly) {
+			// Cheat-summoned fists can be added outside the Yog boss encounter,
+			// where their field of view has not necessarily been initialized.
+			if (Dungeon.level != null && (fieldOfView == null || fieldOfView.length != Dungeon.level.length())) {
+				fieldOfView = new boolean[Dungeon.level.length()];
+				Dungeon.level.updateFieldOfView(this, fieldOfView);
+			}
 			Char visibleEnemy = chooseEnemy();
 			boolean enemyInFOV = visibleEnemy != null && visibleEnemy.isAlive()
 					&& fieldOfView != null && fieldOfView[visibleEnemy.pos]
