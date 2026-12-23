@@ -21,12 +21,13 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 public class WndCheatStats extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 166;
     private final ScrollingListPane list = new ScrollingListPane();
 
     public WndCheatStats() {
         super();
+        width = CheatWindowLayout.width(160);
         // Attach the pane before adding items. ScrollPane.layout() may access
         // its camera while ScrollingListPane.addItem()/addTitle() is running.
         add(list);
@@ -45,7 +46,7 @@ public class WndCheatStats extends Window {
                 if (Dungeon.hero != null) Dungeon.hero.HP = Dungeon.hero.HT;
             }
         };
-        heal.setRect(4, HEIGHT - 22, 74, 18);
+        heal.setRect(4, HEIGHT - 22, (width - 12) / 2, 18);
         add(heal);
 
         RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset_all")) {
@@ -57,16 +58,16 @@ public class WndCheatStats extends Window {
                 GameScene.show(new WndCheatStats());
             }
         };
-        reset.setRect(82, HEIGHT - 22, 74, 18);
+        reset.setRect(8 + (width - 12) / 2, HEIGHT - 22, (width - 12) / 2, 18);
         boolean hasChanges = false;
         for (CheatStatEntry entry : CheatStatEntry.all()) {
             if (entry.changed(Dungeon.hero)) hasChanges = true;
         }
         reset.active = hasChanges;
         add(reset);
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 29);
+        list.setRect(4, 4, width - 8, HEIGHT - 29);
     }
 
     private class StatItem extends ScrollingListPane.ListItem {
