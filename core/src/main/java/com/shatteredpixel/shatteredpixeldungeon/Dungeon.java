@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatTimeFreeze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awareness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dread;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light;
@@ -487,6 +488,13 @@ public class Dungeon {
 		Mob.restoreAllies( level, pos );
 
 		Actor.init();
+
+		// Actor.clear() resets the scheduler clock during floor changes. If the
+		// cheat freeze is active, align the hero with the new floor's clock so
+		// newly-created mobs cannot act before the frozen hero.
+		if (hero.buff(CheatTimeFreeze.class) != null) {
+			hero.timeToNow();
+		}
 
 		level.addRespawner();
 		
