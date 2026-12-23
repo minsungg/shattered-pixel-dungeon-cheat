@@ -44,7 +44,7 @@ public final class CheatCorruptedMobFactory {
         int summoned = 0;
         while (summoned < count && !cells.isEmpty()) {
             int cell = cells.remove(Random.Int(cells.size()));
-            Class<? extends Mob> mobType = Random.element(mobTypes);
+            Class<? extends Mob> mobType = mobTypes.get(Random.Int(mobTypes.size()));
 
             try {
                 Mob mob = CheatMobFactory.create(mobType);
