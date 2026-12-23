@@ -16,33 +16,29 @@ public class WndCheatCorruptedMobCount extends Window {
     public WndCheatCorruptedMobCount(Runnable onSummon) {
         super();
 
-        add(new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_title")) {
-            @Override
-            protected void onClick() {
-                choose(1, onSummon);
-            }
-        }).setRect(4, 4, WIDTH - 8, 18);
+        RedButton one = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_1")) {
+            @Override protected void onClick() { choose(1, onSummon); }
+        };
+        one.setRect(4, 4, WIDTH - 8, 18);
+        add(one);
 
-        add(new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_3")) {
-            @Override
-            protected void onClick() {
-                choose(3, onSummon);
-            }
-        }).setRect(4, 26, WIDTH - 8, 18);
+        RedButton three = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_3")) {
+            @Override protected void onClick() { choose(3, onSummon); }
+        };
+        three.setRect(4, 26, WIDTH - 8, 18);
+        add(three);
 
-        add(new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_5")) {
-            @Override
-            protected void onClick() {
-                choose(5, onSummon);
-            }
-        }).setRect(4, 48, WIDTH - 8, 18);
+        RedButton five = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_5")) {
+            @Override protected void onClick() { choose(5, onSummon); }
+        };
+        five.setRect(4, 48, WIDTH - 8, 18);
+        add(five);
 
-        add(new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_10")) {
-            @Override
-            protected void onClick() {
-                choose(10, onSummon);
-            }
-        }).setRect(4, 70, WIDTH - 8, 18);
+        RedButton ten = new RedButton(Messages.get(WndCheats.class, "corrupted_mob_count_10")) {
+            @Override protected void onClick() { choose(10, onSummon); }
+        };
+        ten.setRect(4, 70, WIDTH - 8, 18);
+        add(ten);
 
         resize(WIDTH, HEIGHT);
     }
