@@ -241,6 +241,17 @@ public class WndCheats extends WndTabbed {
         armoredStatue.setRect(4, 84, width - 8, 16);
         sandboxPanel.add(armoredStatue);
 
+        RedButton summonCorruptedMobs = new RedButton(Messages.get(WndCheats.class, "summon_corrupted_mobs")) {
+            @Override
+            protected void onClick() {
+                GameScene.show(new WndCheatCorruptedMobCount(new Runnable() {
+                    @Override public void run() { WndCheats.this.hide(); }
+                }));
+            }
+        };
+        summonCorruptedMobs.setRect(4, 104, width - 8, 16);
+        sandboxPanel.add(summonCorruptedMobs);
+
         super.add(sandboxPanel);
 
         add(new LabeledTab(Messages.get(WndCheats.class, "hero")) {
