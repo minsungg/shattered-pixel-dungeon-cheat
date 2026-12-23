@@ -77,7 +77,7 @@ public final class CheatYogFistFactory {
         } else if (types.size() == FISTS.size()) {
             GLog.p(Messages.get(WndCheats.class, "yog_fist_all_summoned"));
         } else {
-            GLog.p(Messages.get(WndCheats.class, "yog_fist_summoned", Messages.get(typeName(types.get(0)))));
+            GLog.p(Messages.get(WndCheats.class, "yog_fist_summoned", Messages.get(WndCheats.class, typeName(types.get(0)))));
         }
     }
 
