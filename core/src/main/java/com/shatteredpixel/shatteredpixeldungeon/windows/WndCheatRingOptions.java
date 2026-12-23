@@ -46,7 +46,7 @@ public class WndCheatRingOptions extends Window {
         RenderedTextBlock levelLabel = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "level_range", MIN_LEVEL, MAX_LEVEL), 7);
         levelLabel.maxWidth(WIDTH - 8);
-        levelLabel.setPos(4, title.bottom() + 5);
+        levelLabel.setPos(4, title.bottom() + 8);
         add(levelLabel);
 
         input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
@@ -54,7 +54,7 @@ public class WndCheatRingOptions extends Window {
         input.setMaxLength(8);
         input.setText("0");
         add(input);
-        input.setRect(4, levelLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, levelLabel.bottom() + 8, WIDTH - 8, 18);
 
         float y = input.bottom() + 5;
 
@@ -90,7 +90,7 @@ public class WndCheatRingOptions extends Window {
         add(cancel);
 
         resize(WIDTH, (int) (y + 22));
-        input.setRect(4, levelLabel.bottom() + 4, WIDTH - 8, 18);
+        input.setRect(4, levelLabel.bottom() + 8, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
