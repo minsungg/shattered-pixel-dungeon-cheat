@@ -48,14 +48,14 @@ public class WndCheatConsumableOptions extends Window {
         title.setPos(4, 4);
         add(title);
 
-        float y = title.bottom() + 5;
+        float y = title.bottom() + 8;
         if (stackable) {
             RenderedTextBlock quantityLabel = PixelScene.renderTextBlock(
                     Messages.get(WndCheats.class, "quantity_range", 1, MAX_QUANTITY), 7);
             quantityLabel.maxWidth(WIDTH - 8);
             quantityLabel.setPos(4, y);
             add(quantityLabel);
-            y = quantityLabel.bottom() + 4;
+            y = quantityLabel.bottom() + 8;
         }
 
         if (stackable) {
