@@ -20,7 +20,7 @@ import com.watabou.utils.Reflection;
 
 public class WndCheatBuffList extends WndTabbed {
 
-    private static final int WIDTH = 150;
+    private static final int WIDTH = CheatWindowLayout.width(150);
     private static final int HEIGHT = 150;
 
     private final ScrollingListPane positive = new ScrollingListPane();
