@@ -22,24 +22,25 @@ import com.watabou.input.PointerEvent;
 
 public class WndCheatStatInput extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(150);
+    private final int width;
     private final CheatStatEntry entry;
     private final TextInput input;
     private final RenderedTextBlock error;
 
     public WndCheatStatInput(CheatStatEntry entry) {
         super();
+        width = CheatWindowLayout.width(150);
         this.entry = entry;
 
         RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(WndCheats.class, "stat_" + entry.id), 9);
         title.hardlight(TITLE_COLOR);
-        title.maxWidth(WIDTH - 8);
+        title.maxWidth(width - 8);
         title.setPos(4, 4);
         add(title);
 
         RenderedTextBlock current = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "current_value", entry.displayValue(Dungeon.hero)), 7);
-        current.maxWidth(WIDTH - 8);
+        current.maxWidth(width - 8);
         current.setPos(4, title.bottom() + 5);
         add(current);
 
@@ -48,13 +49,13 @@ public class WndCheatStatInput extends Window {
                         ? (entry.integer ? Integer.toString(Math.round(Dungeon.hero.cheatStatOriginal(entry.id)))
                         : String.format(java.util.Locale.US, "%.2f", Dungeon.hero.cheatStatOriginal(entry.id)))
                         : "—")), 6);
-        original.maxWidth(WIDTH - 8);
+        original.maxWidth(width - 8);
         original.setPos(4, current.bottom() + 3);
         add(original);
 
         RenderedTextBlock range = PixelScene.renderTextBlock(
                 Messages.get(WndCheats.class, "range", entry.min, entry.maxValue(Dungeon.hero)), 6);
-        range.maxWidth(WIDTH - 8);
+        range.maxWidth(width - 8);
         range.setPos(4, original.bottom() + 2);
         add(range);
 
@@ -64,11 +65,11 @@ public class WndCheatStatInput extends Window {
         input.setText(entry.displayValue(Dungeon.hero));
         // Add first, then lay out after the Window has its final camera size.
         add(input);
-        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
+        input.setRect(4, range.bottom() + 6, width - 8, 18);
 
         error = PixelScene.renderTextBlock(6);
         error.hardlight(0xFFFF4444);
-        error.maxWidth(WIDTH - 8);
+        error.maxWidth(width - 8);
         error.setPos(4, input.bottom() + 3);
         add(error);
 
@@ -76,7 +77,7 @@ public class WndCheatStatInput extends Window {
         RedButton apply = new RedButton(Messages.get(WndCheats.class, "apply")) {
             @Override protected void onClick() { applyValue(); }
         };
-        apply.setRect(4, y, 68, 18);
+        apply.setRect(4, y, (width - 12) / 2, 18);
         add(apply);
 
         RedButton reset = new RedButton(Messages.get(WndCheats.class, "reset")) {
@@ -86,14 +87,14 @@ public class WndCheatStatInput extends Window {
                 GameScene.show(new WndCheatStats());
             }
         };
-        reset.setRect(78, y, 68, 18);
+        reset.setRect(8 + (width - 12) / 2, y, (width - 12) / 2, 18);
         add(reset);
 
-        resize(WIDTH, (int) (y + 22));
+        resize(width, (int) (y + 22));
 
         // TextInput computes its libGDX Stage coordinates from its parent camera.
         // Re-layout now that resize() has finalized that camera.
-        input.setRect(4, range.bottom() + 6, WIDTH - 8, 18);
+        input.setRect(4, range.bottom() + 6, width - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
