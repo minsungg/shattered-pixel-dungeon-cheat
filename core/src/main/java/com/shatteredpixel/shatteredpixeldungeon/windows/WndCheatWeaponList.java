@@ -16,7 +16,7 @@ import com.watabou.noosa.ColorBlock;
 
 public class WndCheatWeaponList extends Window {
 
-    private static final int WIDTH = CheatWindowLayout.width(160);
+    private final int width;
     private static final int HEIGHT = 190;
 
     private final CheatWeaponEntry.Category category;
@@ -24,6 +24,7 @@ public class WndCheatWeaponList extends Window {
 
     public WndCheatWeaponList(CheatWeaponEntry.Category category) {
         super();
+        width = CheatWindowLayout.width(160);
         this.category = category;
 
         // Attach before populating; ScrollPane layout needs its parent camera.
@@ -34,9 +35,9 @@ public class WndCheatWeaponList extends Window {
             list.addItem(new WeaponItem(entry));
         }
 
-        resize(WIDTH, HEIGHT);
+        resize(width, HEIGHT);
         list.camera = camera;
-        list.setRect(4, 4, WIDTH - 8, HEIGHT - 8);
+        list.setRect(4, 4, width - 8, HEIGHT - 8);
     }
 
     private class WeaponItem extends ScrollingListPane.ListItem {
