@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatTimeFreeze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DemonSpawner;
@@ -308,6 +309,13 @@ public class GameScene extends PixelScene {
 		
 		for (Mob mob : Dungeon.level.mobs) {
 			addMobSprite( mob );
+		}
+
+		// Buffs are restored before sprites are created. Reapply the visual freeze
+		// after the hero and all existing mob sprites have been linked.
+		CheatTimeFreeze cheatFreeze = Dungeon.hero.buff(CheatTimeFreeze.class);
+		if (cheatFreeze != null) {
+			cheatFreeze.fx(true);
 		}
 		
 		raisedTerrain = new RaisedTerrainTilemap();
@@ -1079,6 +1087,9 @@ public class GameScene extends PixelScene {
 		sprite.visible = sprite.visibleOutOfFFOV || Dungeon.level.heroFOV[mob.pos];
 		mobs.add( sprite );
 		sprite.link( mob );
+		if (Dungeon.hero != null && Dungeon.hero.buff(CheatTimeFreeze.class) != null) {
+			sprite.add(CharSprite.State.PARALYSED);
+		}
 		sortMobSprites();
 	}
 
