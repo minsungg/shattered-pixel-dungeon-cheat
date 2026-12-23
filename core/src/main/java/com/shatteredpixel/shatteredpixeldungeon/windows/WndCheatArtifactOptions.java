@@ -7,6 +7,7 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatArtifactEntry;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatArtifactFactory;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -17,15 +18,19 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.input.PointerEvent;
+import com.watabou.noosa.TextInput;
 
 public class WndCheatArtifactOptions extends Window {
 
     private static final int WIDTH = 160;
+    private static final int MIN_LEVEL = 0;
+    private static final int MAX_LEVEL = 10;
 
     private final CheatArtifactEntry entry;
+    private final TextInput input;
+    private final RenderedTextBlock error;
     private final CheckBox identified;
     private final CheckBox cursed;
-    private final RenderedTextBlock error;
 
     public WndCheatArtifactOptions(CheatArtifactEntry entry) {
         super();
@@ -38,13 +43,20 @@ public class WndCheatArtifactOptions extends Window {
         title.setPos(4, 4);
         add(title);
 
-        RenderedTextBlock note = PixelScene.renderTextBlock(
-                Messages.get(WndCheats.class, "artifact_default_level"), 7);
-        note.maxWidth(WIDTH - 8);
-        note.setPos(4, title.bottom() + 5);
-        add(note);
+        RenderedTextBlock parameterLabel = PixelScene.renderTextBlock(
+                Messages.get(WndCheats.class, "artifact_level_range", MIN_LEVEL, MAX_LEVEL), 7);
+        parameterLabel.maxWidth(WIDTH - 8);
+        parameterLabel.setPos(4, title.bottom() + 5);
+        add(parameterLabel);
 
-        float y = note.bottom() + 7;
+        input = new TextInput(Chrome.get(Chrome.Type.TOAST_WHITE), false,
+                (int) PixelScene.uiCamera.zoom * 9);
+        input.setMaxLength(3);
+        input.setText("0");
+        add(input);
+        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
+
+        float y = input.bottom() + 5;
 
         identified = new CheckBox(Messages.get(WndCheats.class, "identified"));
         identified.checked(true);
@@ -65,19 +77,21 @@ public class WndCheatArtifactOptions extends Window {
         add(error);
         y += 13;
 
+        int buttonWidth = (WIDTH - 12) / 2;
         RedButton give = new RedButton(Messages.get(WndCheats.class, "give")) {
             @Override protected void onClick() { giveArtifact(); }
         };
-        give.setRect(4, y, 74, 18);
+        give.setRect(4, y, buttonWidth, 18);
         add(give);
 
         RedButton cancel = new RedButton(Messages.get(WndCheats.class, "cancel")) {
             @Override protected void onClick() { hide(); }
         };
-        cancel.setRect(82, y, 74, 18);
+        cancel.setRect(8 + buttonWidth, y, buttonWidth, 18);
         add(cancel);
 
         resize(WIDTH, (int) (y + 22));
+        input.setRect(4, parameterLabel.bottom() + 4, WIDTH - 8, 18);
         PointerEvent.clearKeyboardThisPress = false;
     }
 
@@ -87,7 +101,25 @@ public class WndCheatArtifactOptions extends Window {
             return;
         }
 
-        if (!CheatArtifactFactory.give(entry, identified.checked(), cursed.checked())) {
+        final int level;
+        try {
+            String value = input.getText().trim();
+            if (!value.matches("[+-]?\\d+")) {
+                error.text(Messages.get(WndCheats.class, "level_integer"));
+                return;
+            }
+            long parsed = Long.parseLong(value);
+            if (parsed < MIN_LEVEL || parsed > MAX_LEVEL) {
+                error.text(Messages.get(WndCheats.class, "artifact_level_range_error", MIN_LEVEL, MAX_LEVEL));
+                return;
+            }
+            level = (int) parsed;
+        } catch (NumberFormatException e) {
+            error.text(Messages.get(WndCheats.class, "invalid_number"));
+            return;
+        }
+
+        if (!CheatArtifactFactory.give(entry, level, identified.checked(), cursed.checked())) {
             error.text(Messages.get(WndCheats.class, "artifact_give_failed"));
             return;
         }
