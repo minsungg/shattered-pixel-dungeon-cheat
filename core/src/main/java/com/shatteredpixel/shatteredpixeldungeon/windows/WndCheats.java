@@ -24,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CheatInvulnerabilit
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatWeaponEntry;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatTeleporter;
 import com.shatteredpixel.shatteredpixeldungeon.items.CheatHourglass;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.CheatRingBag;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -208,6 +209,23 @@ public class WndCheats extends WndTabbed {
         };
         giveTimeFreezeItem.setRect(4, 24, width - 8, 16);
         sandboxPanel.add(giveTimeFreezeItem);
+
+        RedButton giveRingBag = new RedButton(Messages.get(WndCheats.class, "give_ring_bag")) {
+            @Override
+            protected void onClick() {
+                if (Dungeon.hero.belongings.getItem(CheatRingBag.class) != null) {
+                    GLog.i(Messages.get(WndCheats.class, "ring_bag_already_have"));
+                    return;
+                }
+                CheatRingBag bag = new CheatRingBag();
+                if (!bag.collect()) {
+                    Dungeon.level.drop(bag, Dungeon.hero.pos).sprite.drop();
+                }
+                GLog.p(Messages.get(WndCheats.class, "ring_bag_given"));
+            }
+        };
+        giveRingBag.setRect(4, 144, width - 8, 16);
+        sandboxPanel.add(giveRingBag);
 
         RedButton summonMob = new RedButton(Messages.get(WndCheats.class, "summon_mob")) {
             @Override
