@@ -94,8 +94,7 @@ public class CheatRingBag extends Bag {
     public boolean collect(Bag container) {
         // Keep the bag itself in the root backpack so an unblessed Ankh cannot
         // lose it merely because it happened to be nested in another bag.
-        if (container.owner instanceof Hero
-                && ((Hero) container.owner).belongings.backpack != container) {
+        if (!(container instanceof Belongings.Backpack)) {
             return false;
         }
         boolean collected = super.collect(container);
