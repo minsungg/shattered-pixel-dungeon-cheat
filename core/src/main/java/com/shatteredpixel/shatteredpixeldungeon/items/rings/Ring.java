@@ -230,14 +230,20 @@ public class Ring extends KindofMisc {
 	@Override
 	public void doDrop(Hero hero) {
 		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
-		if (bag != null && bag.contains(this)) bag.removeRing(this, hero);
+		if (bag != null && bag.contains(this)) {
+			bag.removeRing(this, hero);
+			if (!hero.belongings.backpack.contains(this)) return;
+		}
 		super.doDrop(hero);
 	}
 
 	@Override
 	public void doThrow(Hero hero) {
 		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
-		if (bag != null && bag.contains(this)) bag.removeRing(this, hero);
+		if (bag != null && bag.contains(this)) {
+			bag.removeRing(this, hero);
+			if (!hero.belongings.backpack.contains(this)) return;
+		}
 		super.doThrow(hero);
 	}
 
