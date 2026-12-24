@@ -211,7 +211,6 @@ public class Belongings implements Iterable<Item> {
 		if (secondWep() != null)    secondWep().activate(owner);
 
 		bundleRestoring = false;
-		com.shatteredpixel.shatteredpixeldungeon.items.bags.CheatRingBag.syncCheatRingBuffs(owner);
 	}
 
 	public void clear(){
