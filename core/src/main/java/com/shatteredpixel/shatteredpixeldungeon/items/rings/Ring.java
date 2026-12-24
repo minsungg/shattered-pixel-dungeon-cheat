@@ -176,6 +176,9 @@ public class Ring extends KindofMisc {
 		deactivate();
 		keptThoughLostInvent = false;
 		super.onDetach();
+		if (Dungeon.hero != null && Dungeon.hero.isAlive()) {
+			CheatRingBag.syncCheatRingBuffs(Dungeon.hero);
+		}
 	}
 
 	private static final String AC_CHEAT_STORE = "CHEAT_STORE";
@@ -189,7 +192,8 @@ public class Ring extends KindofMisc {
 			actions.remove(AC_EQUIP);
 			actions.remove(AC_UNEQUIP);
 			actions.add(AC_CHEAT_REMOVE);
-		} else if (bag != null && hero.belongings.contains(this) && !isEquipped(hero)) {
+		} else if (bag != null && bag.items.size() < bag.capacity()
+				&& hero.belongings.contains(this) && !isEquipped(hero)) {
 			actions.add(AC_CHEAT_STORE);
 		}
 		return actions;
