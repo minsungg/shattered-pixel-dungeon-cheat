@@ -101,12 +101,16 @@ public class CheatRingBag extends Bag {
 
     @Override
     public void onDetach() {
+        Hero previousOwner = owner instanceof Hero ? (Hero) owner : null;
         for (Item item : items) {
             if (item instanceof Ring) {
                 ((Ring) item).deactivate();
             }
         }
         super.onDetach();
+        if (previousOwner != null && previousOwner.isAlive()) {
+            syncCheatRingBuffs(previousOwner);
+        }
     }
 
     @Override
