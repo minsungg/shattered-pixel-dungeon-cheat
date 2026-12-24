@@ -819,6 +819,10 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
+
+		// The hero must be assigned before ring effects are synchronized:
+		// Ring.buffedLvl() and HP recalculation may consult Dungeon.hero.
+		com.shatteredpixel.shatteredpixeldungeon.items.bags.CheatRingBag.syncCheatRingBuffs(hero);
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );
