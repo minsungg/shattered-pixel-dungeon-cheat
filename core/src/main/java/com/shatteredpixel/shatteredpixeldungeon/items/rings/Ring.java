@@ -198,7 +198,7 @@ public class Ring extends KindofMisc {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_CHEAT_STORE) || action.equals(AC_CHEAT_REMOVE)) {
-			return Messages.get(this, "ac_" + action.toLowerCase());
+			return Messages.get(Ring.class, "ac_" + action.toLowerCase());
 		}
 		return super.actionName(action, hero);
 	}
