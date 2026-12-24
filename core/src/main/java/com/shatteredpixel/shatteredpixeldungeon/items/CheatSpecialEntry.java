@@ -68,7 +68,7 @@ public final class CheatSpecialEntry {
     );
 
     private static final List<Class<? extends Item>> BAGS = immutable(
-            Bag.class, MagicalHolster.class, PotionBandolier.class,
+            Bag.class, CheatRingBag.class, MagicalHolster.class, PotionBandolier.class,
             ScrollHolder.class, VelvetPouch.class
     );
 
