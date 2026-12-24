@@ -29,9 +29,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnhancedRings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.SpiritForm;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.CheatRingBag;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.ItemStatusHandler;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindofMisc;
@@ -128,12 +131,102 @@ public class Ring extends KindofMisc {
 	}
 	
 	public void activate( Char ch ) {
-		if (buff != null){
+		// Loading or repeated synchronization must never attach a second copy.
+		RingBuff existing = null;
+		for (RingBuff candidate : ch.buffs(RingBuff.class)) {
+			if (candidate.ring() == this) {
+				if (existing == null) existing = candidate;
+				else candidate.detach();
+			}
+		}
+		if (existing != null) {
+			buff = existing;
+			return;
+		}
+		if (buff != null) {
 			buff.detach();
 			buff = null;
 		}
 		buff = buff();
-		buff.attachTo( ch );
+		buff.attachTo(ch);
+	}
+
+	public void deactivate() {
+		if (buff != null) {
+			buff.detach();
+			buff = null;
+		}
+	}
+
+	@Override
+	public boolean collect(Bag container) {
+		if (container instanceof CheatRingBag) {
+			boolean collected = ((CheatRingBag) container).addRing(this);
+			if (collected && container.owner instanceof Hero && !Belongings.bundleRestoring) {
+				CheatRingBag.syncCheatRingBuffs((Hero) container.owner);
+			}
+			return collected;
+		}
+		return super.collect(container);
+	}
+
+	@Override
+	protected void onDetach() {
+		deactivate();
+		super.onDetach();
+	}
+
+	private static final String AC_CHEAT_STORE = "CHEAT_STORE";
+	private static final String AC_CHEAT_REMOVE = "CHEAT_REMOVE";
+
+	@Override
+	public ArrayList<String> actions(Hero hero) {
+		ArrayList<String> actions = super.actions(hero);
+		CheatRingBag bag = hero == null ? null : hero.belongings.getItem(CheatRingBag.class);
+		if (bag != null && bag.contains(this)) {
+			actions.remove(AC_EQUIP);
+			actions.remove(AC_UNEQUIP);
+			actions.add(AC_CHEAT_REMOVE);
+		} else if (bag != null && hero.belongings.contains(this) && !isEquipped(hero)) {
+			actions.add(AC_CHEAT_STORE);
+		}
+		return actions;
+	}
+
+	@Override
+	public String actionName(String action, Hero hero) {
+		if (action.equals(AC_CHEAT_STORE) || action.equals(AC_CHEAT_REMOVE)) {
+			return Messages.get(this, "ac_" + action.toLowerCase());
+		}
+		return super.actionName(action, hero);
+	}
+
+	@Override
+	public void execute(Hero hero, String action) {
+		if (action.equals(AC_CHEAT_STORE)) {
+			CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+			if (bag != null) bag.storeRing(this, hero);
+			return;
+		} else if (action.equals(AC_CHEAT_REMOVE)) {
+			CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+			if (bag != null) bag.removeRing(this, hero);
+			return;
+		}
+		super.execute(hero, action);
+	}
+
+	@Override
+	public void doDrop(Hero hero) {
+		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+		if (bag != null && bag.contains(this)) bag.removeRing(this, hero);
+		super.doDrop(hero);
+	}
+
+	@Override
+	public void doThrow(Hero hero) {
+		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+		if (bag != null && bag.contains(this)) bag.removeRing(this, hero);
+		super.doThrow(hero);
 	}
 
 	@Override
@@ -370,7 +463,7 @@ public class Ring extends KindofMisc {
 				&& spiritForm.ring().buffClass == type){
 			bonus += spiritForm.ring().soloBonus();
 		}
-		return bonus;
+		return CheatRingBag.clampBonus(target, bonus);
 	}
 
 	public static int getBuffedBonus(Char target, Class<?extends RingBuff> type){
@@ -385,7 +478,7 @@ public class Ring extends KindofMisc {
 				&& target.buff(SpiritForm.SpiritFormBuff.class).ring().buffClass == type){
 			bonus += target.buff(SpiritForm.SpiritFormBuff.class).ring().soloBuffedBonus();
 		}
-		return bonus;
+		return CheatRingBag.clampBonus(target, bonus);
 	}
 
 	//just used for ring descriptions
@@ -456,6 +549,10 @@ public class Ring extends KindofMisc {
 
 		public int buffedLvl(){
 			return Ring.this.soloBuffedBonus();
+		}
+
+		public Ring ring() {
+			return Ring.this;
 		}
 
 	}
