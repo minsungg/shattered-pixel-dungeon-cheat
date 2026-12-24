@@ -108,7 +108,15 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else {
 			if (result != item) {
 				int slot = Dungeon.quickslot.getSlot(item);
-				if (item.isEquipped(Dungeon.hero)) {
+				CheatRingBag cheatRingBag = item instanceof Ring
+						? Dungeon.hero.belongings.getItem(CheatRingBag.class) : null;
+					if (cheatRingBag != null && cheatRingBag.contains(item)) {
+						item.detachAll(cheatRingBag);
+						if (!result.collect(cheatRingBag)) {
+							result.collect(Dungeon.hero.belongings.backpack);
+						}
+						CheatRingBag.syncCheatRingBuffs(Dungeon.hero);
+					} else if (item.isEquipped(Dungeon.hero)) {
 					item.cursed = false; //to allow it to be unequipped
 					if (item instanceof Artifact && result instanceof Ring){
 						//if we turned an equipped artifact into a ring, ring goes into inventory
