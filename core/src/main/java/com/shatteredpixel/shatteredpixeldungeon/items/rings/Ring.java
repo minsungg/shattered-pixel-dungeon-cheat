@@ -140,6 +140,7 @@ public class Ring extends KindofMisc {
 			}
 		}
 		if (existing != null) {
+			if (buff != null && buff != existing && buff.target != ch) buff.detach();
 			buff = existing;
 			return;
 		}
@@ -173,6 +174,7 @@ public class Ring extends KindofMisc {
 	@Override
 	protected void onDetach() {
 		deactivate();
+		keptThoughLostInvent = false;
 		super.onDetach();
 	}
 
