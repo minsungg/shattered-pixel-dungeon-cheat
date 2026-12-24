@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.CheatRingBag;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
@@ -135,6 +136,11 @@ public class ScrollOfUpgrade extends InventoryScroll {
 
 		} else {
 			item = item.upgrade();
+		}
+
+		if (item instanceof Ring) {
+			CheatRingBag bag = Dungeon.hero.belongings.getItem(CheatRingBag.class);
+			if (bag != null && bag.contains(item)) Dungeon.hero.updateHT(false);
 		}
 
 		Badges.validateItemLevelAquired( item );
