@@ -153,11 +153,15 @@ public class CheatRingBag extends Bag {
         hero.updateHT(false);
     }
 
-    public static int clampBonus(Char target, int bonus) {
+    public static int clampBonus(Char target, int bonus, Class<? extends Ring.RingBuff> type) {
         if (target instanceof Hero) {
             CheatRingBag bag = ((Hero) target).belongings.getItem(CheatRingBag.class);
-            if (bag != null && !bag.items.isEmpty()) {
-                return Math.max(-MAX_EFFECTIVE_BONUS, Math.min(MAX_EFFECTIVE_BONUS, bonus));
+            if (bag != null) {
+                for (Item item : bag.items) {
+                    if (item instanceof Ring && ((Ring) item).buffClass() == type) {
+                        return Math.max(-MAX_EFFECTIVE_BONUS, Math.min(MAX_EFFECTIVE_BONUS, bonus));
+                    }
+                }
             }
         }
         return bonus;
