@@ -518,7 +518,7 @@ public class Ring extends KindofMisc {
 		}
 		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
 		if (bag != null) for (Item item : bag.items) if (item instanceof Ring && item.getClass() == getClass()) bonus += ((Ring) item).soloBonus();
-		return bonus;
+		return CheatRingBag.clampBonus(hero, bonus, buffClass);
 	}
 
 	//just used for ring descriptions
@@ -532,7 +532,7 @@ public class Ring extends KindofMisc {
 		}
 		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
 		if (bag != null) for (Item item : bag.items) if (item instanceof Ring && item.getClass() == getClass()) bonus += ((Ring) item).soloBuffedBonus();
-		return bonus;
+		return CheatRingBag.clampBonus(hero, bonus, buffClass);
 	}
 
 	public class RingBuff extends Buff {
