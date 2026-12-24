@@ -16,7 +16,7 @@ import java.util.ArrayList;
 
 public class CheatRingBag extends Bag {
 
-    public static final int MAX_EFFECTIVE_BONUS = 50;
+    public static final int MAX_EFFECTIVE_BONUS = 100;
 
     {
         image = ItemSpriteSheet.RING_HOLDER;
