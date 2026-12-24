@@ -425,7 +425,9 @@ public class Ring extends KindofMisc {
 	}
 	
 	public void onHeroGainExp( float levelPercent, Hero hero ){
-		if (isIdentified() || !isEquipped(hero)) return;
+		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+		boolean storedInCheatBag = bag != null && bag.contains(this);
+		if (isIdentified() || (!isEquipped(hero) && !storedInCheatBag)) return;
 		levelPercent *= Talent.itemIDSpeedFactor(hero, this);
 		//becomes IDed after 1 level
 		levelsToID -= levelPercent;
@@ -510,6 +512,8 @@ public class Ring extends KindofMisc {
 		if (hero.belongings.misc() != null && hero.belongings.misc().getClass() == getClass()){
 			bonus += ((Ring)hero.belongings.misc()).soloBonus();
 		}
+		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+		if (bag != null) for (Item item : bag.items) if (item instanceof Ring && item.getClass() == getClass()) bonus += ((Ring) item).soloBonus();
 		return bonus;
 	}
 
@@ -522,6 +526,8 @@ public class Ring extends KindofMisc {
 		if (hero.belongings.misc() != null && hero.belongings.misc().getClass() == getClass()){
 			bonus += ((Ring)hero.belongings.misc()).soloBuffedBonus();
 		}
+		CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
+		if (bag != null) for (Item item : bag.items) if (item instanceof Ring && item.getClass() == getClass()) bonus += ((Ring) item).soloBuffedBonus();
 		return bonus;
 	}
 
