@@ -168,6 +168,12 @@ public class Ring extends KindofMisc {
 			}
 			return collected;
 		}
+		if (Dungeon.hero != null && !Belongings.bundleRestoring) {
+			CheatRingBag existingBag = Dungeon.hero.belongings.getItem(CheatRingBag.class);
+			if (existingBag != null && existingBag.contains(this)) {
+				return false;
+			}
+		}
 		return super.collect(container);
 	}
 
