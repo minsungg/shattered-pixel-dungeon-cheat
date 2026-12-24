@@ -410,6 +410,10 @@ public class Ring extends KindofMisc {
 		return null;
 	}
 
+	public Class<? extends RingBuff> buffClass() {
+		return buffClass;
+	}
+
 	private static final String LEVELS_TO_ID    = "levels_to_ID";
 
 	@Override
@@ -467,7 +471,7 @@ public class Ring extends KindofMisc {
 				&& spiritForm.ring().buffClass == type){
 			bonus += spiritForm.ring().soloBonus();
 		}
-		return CheatRingBag.clampBonus(target, bonus);
+		return CheatRingBag.clampBonus(target, bonus, type);
 	}
 
 	public static int getBuffedBonus(Char target, Class<?extends RingBuff> type){
