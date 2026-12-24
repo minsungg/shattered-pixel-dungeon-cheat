@@ -502,7 +502,7 @@ public class Ring extends KindofMisc {
 				&& target.buff(SpiritForm.SpiritFormBuff.class).ring().buffClass == type){
 			bonus += target.buff(SpiritForm.SpiritFormBuff.class).ring().soloBuffedBonus();
 		}
-		return CheatRingBag.clampBonus(target, bonus);
+		return CheatRingBag.clampBonus(target, bonus, type);
 	}
 
 	//just used for ring descriptions
