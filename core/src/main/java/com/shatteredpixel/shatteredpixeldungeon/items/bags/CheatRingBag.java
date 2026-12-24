@@ -123,11 +123,11 @@ public class CheatRingBag extends Bag {
         if (hero == null || hero.belongings == null) return;
 
         ArrayList<Ring> expected = new ArrayList<>();
-        if (hero.belongings.ring instanceof Ring) {
-            expected.add(hero.belongings.ring);
+        if (hero.belongings.ring() instanceof Ring) {
+            expected.add(hero.belongings.ring());
         }
-        if (hero.belongings.misc instanceof Ring && !expected.contains(hero.belongings.misc)) {
-            expected.add((Ring) hero.belongings.misc);
+        if (hero.belongings.misc() instanceof Ring && !expected.contains(hero.belongings.misc())) {
+            expected.add((Ring) hero.belongings.misc());
         }
 
         CheatRingBag bag = hero.belongings.getItem(CheatRingBag.class);
